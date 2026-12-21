@@ -64,7 +64,11 @@ Versions are the latest stable releases on 2026-12-21. Exact patches are pinned 
 
 TypeScript 7.1 was released four days before this decision and the content mapper is a 0.x package, so the choice is conditional. Before any other tooling is added, type errors are seeded in `.astro` files (missing prop, wrong prop type, unchecked index access, unknown content field) and the result is compared with `astro check` on TypeScript 6.
 
-If TypeScript 7.1 misses any error that `astro check` reports, use TypeScript 6.0.3 with `@astrojs/check` instead. Oxlint and Oxfmt stay in both cases. Record the result in this ADR.
+If TypeScript 7.1 misses any error that `astro check` reports, use TypeScript 6.0.3 with `@astrojs/check` instead. Oxlint and Oxfmt stay in both cases.
+
+**Result (2026-12-22): TypeScript 7.1 is kept.** With Astro 7.5.2, 14 files with seeded errors and one valid page, both tools reported the same 15 errors at the same positions and none in the valid page. One run took 0.2 s with `tsc` 7.1.2 and 2.1 s with `astro check` 0.9.12 on TypeScript 6.0.3.
+
+One limitation appeared: `oxlint-tsgolint` 7.1.2000 rejects a `tsconfig.json` that declares content mappers. The mapper is therefore declared in `tsconfig.check.json`, which only `tsc` reads. Type-aware lint rules cover `.ts` files, not `.astro` files.
 
 ### Rejected alternatives
 
