@@ -37,8 +37,9 @@ Never weaken, skip or delete a test, lint rule or spec scenario to get a passing
 - Never bypass hooks or rewrite published history.
 
 ## Commands
-Not available yet: they arrive with the toolchain change. Remove this line then.
-- Install: `pnpm install`
+pnpm pins Node.js and every dependency in `package.json`.
+- Install: `pnpm install` (also enables the git hooks)
 - Develop: `pnpm dev`
-- Fast checks (format, lint, types): `pnpm check`
-- Everything CI needs before a review: `pnpm verify`
+- Fix formatting: `pnpm format`
+- Fast checks (format, lint, CSS, types): `pnpm check`; runs before every commit
+- Full verification (checks, build, HTML, tests on `dist/`): `pnpm verify`
