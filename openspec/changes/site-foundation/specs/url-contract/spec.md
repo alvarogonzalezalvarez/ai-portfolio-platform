@@ -1,0 +1,58 @@
+# Spec Delta
+
+## Purpose
+
+Defines the public URLs of the site, so that links and search positions earned by earlier versions keep working.
+
+## ADDED Requirements
+
+### Requirement: Home page URLs
+The site SHALL serve the English home page at `/` and the Spanish home page at `/es/`.
+
+#### Scenario: English home page
+- **WHEN** a client requests `/`
+- **THEN** the site returns the English home page
+
+#### Scenario: Spanish home page
+- **WHEN** a client requests `/es/`
+- **THEN** the site returns the Spanish home page
+
+### Requirement: One URL per page
+Every page URL SHALL end with a slash, and every internal link to a page SHALL use that exact form.
+
+#### Scenario: Internal links
+- **WHEN** the internal links of every built page are collected
+- **THEN** each link to a page is the URL that serves it, without a redirect
+
+#### Scenario: Index file duplicates
+- **WHEN** a client requests `/index.html` or `/es/index.html`
+- **THEN** the site answers with a 301 to `/` or `/es/`
+
+### Requirement: English prefix redirect
+The site SHALL redirect `/en` and every URL below `/en/` to the same path without the prefix, with a 301.
+
+#### Scenario: English prefix root
+- **WHEN** a client requests `/en` or `/en/`
+- **THEN** the site answers with a 301 to `/`
+
+#### Scenario: Path below the prefix
+- **WHEN** a client requests `/en/blog/`
+- **THEN** the site answers with a 301 to `/blog/`
+
+### Requirement: Legacy URLs are accounted for
+The repository SHALL list every page, feed, image and icon URL of the previous site. Each one SHALL be served, redirected with a 301 to a served URL, or marked as pending with a reason.
+
+#### Scenario: Unaccounted legacy URL
+- **WHEN** a listed URL is neither served, redirected nor pending
+- **THEN** verification fails and names the URL
+
+#### Scenario: Outdated pending mark
+- **WHEN** a URL marked as pending is already served or redirected
+- **THEN** verification fails and asks for the mark to be removed
+
+### Requirement: Unknown URLs
+The site SHALL provide an error page for unknown URLs that explains the problem in English and Spanish and links to both home pages.
+
+#### Scenario: Error page content
+- **WHEN** the error page is built
+- **THEN** it has a text in each language, marked with its language, and links to `/` and `/es/`
