@@ -1,0 +1,12 @@
+schema: spec-driven
+skillsScope: project
+
+# Constraints that agents cannot infer from the code. General rules live in AGENTS.md.
+context: |
+  Write all artifacts in English.
+  Specs state observable behaviour of the built site, so that a script can check every scenario.
+rules:
+  proposal:
+    - List every assumption and every fact about the author that needs approval.
+  tasks:
+    - Name the check that proves each task is done.
