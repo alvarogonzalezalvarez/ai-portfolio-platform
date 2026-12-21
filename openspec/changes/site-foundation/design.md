@@ -51,3 +51,4 @@ One JSON-LD `@graph` per page with `Person`, `WebSite` and `ProfilePage`. The pa
 - [Pending URLs could be forgotten] → They are listed with a reason, and switching the domain requires the list to have none.
 - [The home page has less text than the current one] → It must not reach production before the content migration.
 - [Cloudflare can prepend its own rules to `robots.txt`] → According to its documentation, it does not when every AI policy is set to allow. The author checks this in the dashboard before the domain switch.
+- [`www` stops redirecting when the domain is switched, because GitHub Pages sends that 301 today and `_redirects` cannot match a host] → Before the switch, the author adds a `www` to apex 301 that keeps the path in Cloudflare. The domain change must check it.
