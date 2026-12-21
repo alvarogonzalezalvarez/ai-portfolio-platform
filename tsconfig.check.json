@@ -1,0 +1,6 @@
+{
+  // Used only by `pnpm check:types`. Kept apart because oxlint-tsgolint rejects
+  // any tsconfig that declares content mappers.
+  "extends": "./tsconfig.json",
+  "contentMappers": [{ "package": "@astrojs/ts-content-mapper", "extensions": [".astro"] }]
+}

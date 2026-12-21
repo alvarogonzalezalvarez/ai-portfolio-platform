@@ -1,0 +1,48 @@
+{
+  "name": "ai-portfolio-platform",
+  "version": "0.0.0",
+  "private": true,
+  "license": "SEE LICENSE IN README.md",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "format": "oxfmt",
+    "check": "pnpm check:format && pnpm check:lint && pnpm check:css && pnpm check:types",
+    "check:format": "oxfmt --check",
+    "check:lint": "oxlint --type-aware --deny-warnings",
+    "check:css": "stylelint \"src/**/*.{css,astro}\"",
+    "check:types": "astro sync --silent && tsc -p tsconfig.check.json --noEmit --runExternalCode",
+    "check:html": "html-validate \"dist/**/*.html\"",
+    "test": "vitest run",
+    "verify": "pnpm check && pnpm build && pnpm check:html && pnpm test",
+    "prepare": "git config core.hooksPath .githooks"
+  },
+  "dependencies": {
+    "astro": "7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/ts-content-mapper": "0.2.1",
+    "@types/node": "26.6.12",
+    "html-validate": "11.30.0",
+    "node-html-parser": "9.0.22",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "oxlint-tsgolint": "7.1.2000",
+    "postcss-html": "2.0.1",
+    "stylelint": "18.2.0",
+    "stylelint-config-html": "2.0.0",
+    "stylelint-config-standard": "41.1.0",
+    "stylelint-declaration-strict-value": "1.13.0",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "26.15.1",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.30.1"
+}

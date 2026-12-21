@@ -1,0 +1,9 @@
+:root {
+  color-scheme: light dark;
+
+  --color-text: light-dark(#1b1b1f, #ececf0);
+  --color-surface: light-dark(#fff, #16161a);
+  --font-body: system-ui, sans-serif;
+  --font-size-body: 1.0625rem;
+  --space-page: 1.5rem;
+}

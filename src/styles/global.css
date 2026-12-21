@@ -1,0 +1,11 @@
+@import url("./tokens.css");
+
+body {
+  margin: 0;
+  padding: var(--space-page);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  line-height: 1.6;
+}
