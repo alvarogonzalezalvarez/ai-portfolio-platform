@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(.dev.vars*)",
+      "Bash(git push *)",
+      "Bash(git push)",
+      "Bash(git * --no-verify*)"
+    ],
+    "ask": ["Edit(/.claude/settings.json)", "Edit(/.githooks/**)", "Edit(/.github/**)"]
+  },
+  "sandbox": {
+    "enabled": true,
+    "network": {
+      "allowedDomains": ["registry.npmjs.org"]
+    }
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [{ "type": "command", "command": "pnpm check 1>&2 || exit 2", "timeout": 60 }]
+      }
+    ]
+  }
+}
