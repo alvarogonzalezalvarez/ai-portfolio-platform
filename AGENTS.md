@@ -33,7 +33,7 @@ Never weaken, skip or delete a test, lint rule or spec scenario to get a passing
 ## Git
 - Atomic Conventional Commits. Keep specs and ADRs in separate commits from implementation: `docs(spec):`, then `feat:`/`test:`, then `docs(spec):` to archive.
 - Commit locally; the author pushes.
-- Until CI runs on this repository, commit to `main`. After that, use short-lived `<type>/<change-id>` branches and pull requests merged by rebase.
+- Never commit to `main`. Use short-lived `<type>/<change-id>` branches and pull requests, merged by rebase once CI passes.
 - Never bypass hooks or rewrite published history.
 
 ## Commands
