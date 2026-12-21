@@ -1,5 +1,16 @@
 # AGENTS.md — ai-portfolio-platform
 
+## Project
+Personal site, CV and technical portfolio, replacing the current `alvarogonzalezalvarez.com`. Static Astro site in TypeScript, hosted on Cloudflare Workers. Decisions: `docs/adr/0001-technology-stack.md` (stack) and `docs/adr/0002-spec-driven-workflow-with-openspec.md` (workflow).
+
+## Invariants
+- URLs: English lives at `/` and Spanish at `/es/`. `/en/*` redirects to `/*` with a 301. Never remove or move a public URL without a 301.
+- Content pages must be complete without client-side JavaScript.
+- AI crawlers are allowed: `search`, `ai-input` and `ai-train` are all `yes`.
+- Never invent or infer facts about the author. Ask instead.
+- Never change DNS or Cloudflare dashboard settings; the author does it by hand. The zone also carries email (MX) and Search Console verification (TXT).
+- No LLM vendor SDK in this site.
+
 ## Language
 - Repo artifacts (code, docs, specs, ADRs, commits): English.
 - Replies to the user in chat: Spanish.
@@ -8,3 +19,26 @@
 - Development: Windows 11 + WSL2 (Ubuntu), repository in the WSL filesystem, Docker Engine inside WSL (not Docker Desktop), x86-64, 32 GB RAM. Author's time zone: Europe/Madrid.
 - Shared NAS: if deployed on the Synology DS920+, the app shares it with a live site and a MongoDB instance that must keep running, so containers there need explicit resource limits.
 - Domains: the author owns `alvarogonzalezalvarez.com` (planned host of this app) and `mansionderceto.com`.
+
+## Workflow
+1. Propose the change with OpenSpec and stop. Write no implementation until the author approves it.
+2. Implement in a new session that reads only `openspec/changes/<id>/` and the files it needs.
+3. Run `pnpm verify` until it passes. After two failed attempts with the same cause, stop and report.
+4. Review the change against its spec in a clean context, then archive it.
+
+No spec is needed for fixes that restore documented behaviour, refactors that keep it, tooling, or text edits. Structural decisions need an ADR in `docs/adr/` (MADR minimal template); replace an accepted ADR with a new one instead of rewriting its decision.
+
+Never weaken, skip or delete a test, lint rule or spec scenario to get a passing run.
+
+## Git
+- Atomic Conventional Commits. Keep specs and ADRs in separate commits from implementation: `docs(spec):`, then `feat:`/`test:`, then `docs(spec):` to archive.
+- Commit locally; the author pushes.
+- Until CI runs on this repository, commit to `main`. After that, use short-lived `<type>/<change-id>` branches and pull requests merged by rebase.
+- Never bypass hooks or rewrite published history.
+
+## Commands
+Not available yet: they arrive with the toolchain change. Remove this line then.
+- Install: `pnpm install`
+- Develop: `pnpm dev`
+- Fast checks (format, lint, types): `pnpm check`
+- Everything CI needs before a review: `pnpm verify`
