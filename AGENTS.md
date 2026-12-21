@@ -42,4 +42,5 @@ pnpm pins Node.js and every dependency in `package.json`.
 - Develop: `pnpm dev`
 - Fix formatting: `pnpm format`
 - Fast checks (format, lint, CSS, types): `pnpm check`; runs before every commit
-- Full verification (checks, build, HTML, tests on `dist/`): `pnpm verify`
+- Validate OpenSpec specs and changes: `pnpm check:specs`
+- Full verification (checks, specs, build, HTML, tests on `dist/`): `pnpm verify`

@@ -13,9 +13,10 @@
     "check:lint": "oxlint --type-aware --deny-warnings",
     "check:css": "stylelint \"src/**/*.{css,astro}\"",
     "check:types": "astro sync --silent && tsc -p tsconfig.check.json --noEmit --runExternalCode",
+    "check:specs": "OPENSPEC_TELEMETRY=0 openspec validate --all --strict",
     "check:html": "html-validate \"dist/**/*.html\"",
     "test": "vitest run",
-    "verify": "pnpm check && pnpm build && pnpm check:html && pnpm test",
+    "verify": "pnpm check && pnpm check:specs && pnpm build && pnpm check:html && pnpm test",
     "prepare": "git config core.hooksPath .githooks"
   },
   "dependencies": {
@@ -23,6 +24,7 @@
   },
   "devDependencies": {
     "@astrojs/ts-content-mapper": "0.2.1",
+    "@fission-ai/openspec": "2.4.1",
     "@types/node": "26.6.12",
     "html-validate": "11.30.0",
     "node-html-parser": "9.0.22",
