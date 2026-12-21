@@ -1,0 +1,33 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+.dev.vars*
+*.pem
+*.key
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Dependencies and build output
+node_modules/
+dist/
+.astro/
+.wrangler/
+
+# Test output
+coverage/
+playwright-report/
+test-results/
+.lighthouseci/
+
+# Logs
+*.log
+
+# Editors and OS files
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
