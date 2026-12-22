@@ -30,10 +30,18 @@ export async function get(path: string) {
   };
 }
 
-/** True once the host serves this build. */
+/**
+ * True if the host answers with this build, for a file and for an unknown URL. Neither
+ * depends on `_redirects` or `_headers`, so waiting for this cannot hide a broken rule.
+ */
 export async function servesThisBuild(): Promise<boolean> {
   try {
-    return (await get(`/${BUILD_ID_FILE}`)).body === read(BUILD_ID_FILE);
+    // A new path each time, so that no cache answers for the host.
+    const [id, unknown] = await Promise.all([
+      get(`/${BUILD_ID_FILE}`),
+      get(`/not-published-${Date.now()}`),
+    ]);
+    return id.body === read(BUILD_ID_FILE) && unknown.body === read("404.html");
   } catch {
     return false;
   }
