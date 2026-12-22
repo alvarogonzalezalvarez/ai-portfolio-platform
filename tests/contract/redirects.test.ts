@@ -1,24 +1,16 @@
 import { expect, it } from "vitest";
 import { isServed, read } from "./dist.ts";
+import { NOT_REDIRECTED, REDIRECTS } from "./redirect-cases.ts";
 import { parseRedirects, redirectFor } from "./redirects.ts";
 
 // `parseRedirects` throws on any condition, so no rule can depend on language, country or cookie.
 const rules = parseRedirects(read("_redirects"));
 
-it.each([
-  ["/en", "/"],
-  ["/es", "/es/"],
-  ["/en/", "/"],
-  ["/en/blog/", "/blog/"],
-  ["/en/es/", "/es/"],
-  ["/en//example.com", "/example.com"],
-  ["/index.html", "/"],
-  ["/es/index.html", "/es/"],
-])("redirects %s to %s with a 301", (from, to) => {
+it.each(REDIRECTS)("redirects %s to %s with a 301", (from, to) => {
   expect(redirectFor(rules, from)).toEqual({ to, status: 301 });
 });
 
-it.each(["/", "/es/", "/english/"])("leaves %s alone", (path) => {
+it.each(NOT_REDIRECTED)("leaves %s alone", (path) => {
   expect(redirectFor(rules, path)).toBeUndefined();
 });
 
