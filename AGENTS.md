@@ -4,7 +4,7 @@
 Personal site, CV and technical portfolio, replacing the current `alvarogonzalezalvarez.com`. Static Astro site in TypeScript, hosted on Cloudflare Workers. Decisions: `docs/adr/0001-technology-stack.md` (stack) and `docs/adr/0002-spec-driven-workflow-with-openspec.md` (workflow).
 
 ## Invariants
-- URLs: English lives at `/` and Spanish at `/es/`. `/en/*` redirects to `/*` with a 301. Never remove or move a public URL without a 301.
+- URLs: English lives at `/` and Spanish at `/es/`. `/en/*` redirects to `/*` with a 301. Never remove or move a page, or any URL that search engines index, without a 301. This does not cover assets such as CSS, JavaScript and fonts.
 - Content pages must be complete without client-side JavaScript.
 - AI crawlers are allowed: `search`, `ai-input` and `ai-train` are all `yes`.
 - Never invent or infer facts about the author. Ask instead.
