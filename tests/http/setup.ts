@@ -5,7 +5,7 @@ import { baseUrl, servesThisBuild } from "./host.ts";
 // anyway, so that each failure names the URL and the answer.
 export default async function setup() {
   baseUrl();
-  const deadline = Date.now() + 90_000;
+  const deadline = Date.now() + 180_000;
   while (!(await servesThisBuild()) && Date.now() < deadline) {
     await setTimeout(2_000);
   }
