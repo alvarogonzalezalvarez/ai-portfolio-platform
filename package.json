@@ -16,6 +16,7 @@
     "check:specs": "OPENSPEC_TELEMETRY=0 openspec validate --all --strict",
     "check:html": "html-validate \"dist/**/*.html\"",
     "test": "vitest run",
+    "test:worker": "node scripts/with-host.ts worker vitest run --config vitest.http.config.ts",
     "verify": "pnpm check && pnpm check:specs && pnpm build && pnpm check:html && pnpm test",
     "prepare": "git config core.hooksPath .githooks"
   },
