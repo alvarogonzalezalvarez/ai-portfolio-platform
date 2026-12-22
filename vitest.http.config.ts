@@ -7,5 +7,7 @@ export default defineConfig({
     include: ["tests/http/**/*.test.ts"],
     globalSetup: "tests/http/setup.ts",
     testTimeout: 30_000,
+    // Vite sets BASE_URL to "/" in test files, which would hide the address given.
+    env: { BASE_URL: process.env["BASE_URL"] ?? "" },
   },
 });
