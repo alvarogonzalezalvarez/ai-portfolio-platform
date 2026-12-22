@@ -16,7 +16,7 @@ The production domain is not touched in this phase.
 The order matters: content first, domain second, new texts last, so that the effect of each step on ranking can be measured.
 
 1. **Search baseline.** **Author:** export queries and pages from Search Console (16 months).
-2. **Content migration:** the rest of the current home page, the 2016 article, `/blog/`, `feed.xml` and the images, with the current titles and main texts. Blog category pages get a 301. No URL is left pending in the legacy inventory.
+2. **Content migration:** the rest of the current home page, the 2016 article, `/blog/`, `feed.xml` and the images, with the current titles and main texts. Blog category pages get a 301. No URL is left pending in the legacy inventory. Keep `og:image`, the Twitter card tags and the favicon link of the current site. Redirect `/blog/index.html` to `/blog/` with a 301.
 3. **AI-friendly output:** a Markdown version of each page and `llms.txt`.
 4. **Domain switch.** Requires steps 1 and 2, and no `noindex` in production.
    - **Author:** in Cloudflare, add a 301 from `www` to the apex that keeps the path (GitHub Pages sends it today), and check that the Search, Agent and Training policies are set to allow.
