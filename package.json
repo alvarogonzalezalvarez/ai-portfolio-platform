@@ -10,7 +10,7 @@
     "format": "oxfmt",
     "check": "pnpm check:format && pnpm check:lint && pnpm check:css && pnpm check:types",
     "check:format": "oxfmt --check",
-    "check:lint": "oxlint --type-aware --deny-warnings",
+    "check:lint": "astro sync --silent && oxlint --type-aware --deny-warnings",
     "check:css": "stylelint \"src/**/*.{css,astro}\"",
     "check:types": "astro sync --silent && tsc -p tsconfig.check.json --noEmit --runExternalCode",
     "check:specs": "OPENSPEC_TELEMETRY=0 openspec validate --all --strict",
