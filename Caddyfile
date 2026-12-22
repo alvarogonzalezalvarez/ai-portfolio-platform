@@ -1,0 +1,37 @@
+{
+	admin off
+	auto_https off
+	persist_config off
+}
+
+:8080 {
+	root * /srv
+	encode zstd gzip
+
+	# The same redirects as public/_redirects. They match the URI as it was sent, still
+	# percent-encoded and with case, and keep the query string, as Cloudflare does.
+	@en vars_regexp en {uri} ^/en(\?.*)?$
+	redir @en /{re.en.1} 301
+
+	@es vars_regexp es {uri} ^/es(\?.*)?$
+	redir @es /es/{re.es.1} 301
+
+	# Leading slashes and backslashes are dropped, so the target cannot name another host.
+	@under_en vars_regexp under {uri} ^/en/[/\\]*(.*)$
+	redir @under_en /{re.under.1} 301
+
+	@index vars_regexp index {uri} ^/index\.html(\?.*)?$
+	redir @index /{re.index.1} 301
+
+	@es_index vars_regexp es_index {uri} ^/es/index\.html(\?.*)?$
+	redir @es_index /es/{re.es_index.1} 301
+
+	file_server {
+		hide _redirects _headers
+	}
+
+	handle_errors {
+		rewrite * /404.html
+		file_server
+	}
+}
