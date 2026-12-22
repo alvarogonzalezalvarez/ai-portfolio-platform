@@ -16,10 +16,11 @@
     "check:specs": "OPENSPEC_TELEMETRY=0 openspec validate --all --strict",
     "check:html": "html-validate \"dist/**/*.html\"",
     "test": "vitest run",
-    "test:worker": "node scripts/with-host.ts worker vitest run --config vitest.http.config.ts",
+    "test:http": "vitest run --config vitest.http.config.ts",
+    "test:worker": "node scripts/with-host.ts worker pnpm test:http",
     "test:browser": "node scripts/with-host.ts container playwright test",
     "test:lighthouse": "node scripts/with-host.ts container lhci autorun",
-    "test:container": "node scripts/with-host.ts container vitest run --config vitest.http.config.ts",
+    "test:container": "node scripts/with-host.ts container pnpm test:http",
     "verify": "pnpm check && pnpm check:specs && pnpm build && pnpm check:html && pnpm test",
     "prepare": "git config core.hooksPath .githooks"
   },
@@ -45,7 +46,8 @@
     "stylelint-declaration-strict-value": "1.13.0",
     "typescript": "7.1.2",
     "vitest": "5.1.2",
-    "wrangler": "4.173.1"
+    "wrangler": "4.173.1",
+    "yaml": "2.9.1"
   },
   "devEngines": {
     "runtime": {

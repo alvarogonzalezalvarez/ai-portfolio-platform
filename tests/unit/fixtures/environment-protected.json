@@ -1,0 +1,14 @@
+{
+  "name": "production",
+  "can_admins_bypass": false,
+  "protection_rules": [
+    { "id": 1, "type": "branch_policy" },
+    {
+      "id": 2,
+      "type": "required_reviewers",
+      "prevent_self_review": false,
+      "reviewers": [{ "type": "User", "reviewer": { "login": "maintainer" } }]
+    }
+  ],
+  "deployment_branch_policy": { "protected_branches": false, "custom_branch_policies": true }
+}
