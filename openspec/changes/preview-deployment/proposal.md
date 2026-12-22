@@ -34,7 +34,9 @@ Out of scope: the production domain, DNS, content, visual design, security heade
 - Public exposure: the site becomes reachable at two `workers.dev` addresses, which show the `workers.dev` subdomain of the author's account.
 - Current site: none. It stays on GitHub Pages.
 
-## Needs approval
+## Approved by the author
+
+The author approved this proposal and the assumptions below on 2026-12-22.
 
 ### Facts about the author
 
@@ -50,9 +52,9 @@ None is added to the site.
 
 ### Steps for the author
 
-Before the pull request is opened, because its preview deployment needs them:
+Completed by the author on 2026-12-22. The environment rules and the names of both secrets were checked through the GitHub API; the first preview deployment will show whether their values work.
 
 1. In Cloudflare, make sure the account has a `workers.dev` subdomain.
 2. Create an API token limited to that account, with the single permission Workers Scripts: Edit. Give it no zone permission, so that it cannot change DNS.
 3. In GitHub, save it as the repository secret `CLOUDFLARE_API_TOKEN`, and the account ID as the secret `CLOUDFLARE_ACCOUNT_ID`.
-4. Create the environment `production`, with the author as required reviewer, "Prevent self-review" off, and deployments allowed only from `main`.
+4. Create the environment `production`, with the author as required reviewer, "Prevent self-review" off, administrator bypass off, and deployments allowed only from `main`.
