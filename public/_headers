@@ -1,0 +1,4 @@
+# Copies on workers.dev must not be indexed. The rule names the host, so it does nothing
+# on the real domain.
+https://:worker.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex
