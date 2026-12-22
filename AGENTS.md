@@ -24,9 +24,14 @@ Personal site, CV and technical portfolio, replacing the current `alvarogonzalez
 To choose the next change, read `docs/roadmap.md`. Remove its entry when the change is archived.
 
 1. Propose the change with OpenSpec and stop. Write no implementation until the author approves it.
-2. Implement in a new session that reads only `openspec/changes/<id>/` and the files it needs.
-3. Run `pnpm verify` until it passes. After two failed attempts with the same cause, stop and report.
-4. Review the change against its spec in a clean context, then archive it.
+2. Once approved, implement in a new session that reads only `openspec/changes/<id>/` and the files it needs, and continue without stopping until the branch is ready for a pull request.
+3. While working, run only the tests affected by each edit. Run `pnpm verify` once at the end, and again only after a fix. Check in depth what is risky: redirects, SEO metadata and anything about the domain. After two failed attempts with the same cause, stop and report.
+4. Have a reviewer with a clean context check every scenario of the specs and look for bugs, without editing. Fix the findings that you confirm, archive the change and remove its roadmap entry.
+5. Finish with a summary for the author: what changes for visitors, the decisions you made, what the review found, what could not be checked, and what the author has to do. Also explain the most interesting parts of the implementation and why they were solved that way, because this project is also a place to learn.
+
+When the spec leaves something open, choose the simplest option that is easy to undo, continue, and list it in the summary. Stop and ask only if a requirement would have to change, the step is hard to undo, or it needs a fact about the author.
+
+Do what was asked. List other improvements in the summary instead of making them.
 
 No spec is needed for fixes that restore documented behaviour, refactors that keep it, tooling, or text edits. Structural decisions need an ADR in `docs/adr/` (MADR minimal template); replace an accepted ADR with a new one instead of rewriting its decision.
 
