@@ -43,4 +43,4 @@
 
 - Review the change against its specs in a clean context.
 - If the author has the Search Console export by then, review it with the list in `proposal.md` before archiving.
-- Archive the change and remove only step 2 from the roadmap. Unless its export is done, keep step 1, and add to step 4 a link to the Search Console list in the archived proposal, so that the review happens before the domain switch.
+- Archive the change and remove only step 2 from the roadmap. Unless its export is done, keep step 1, and add to step 5 (domain switch) a link to the Search Console list in the archived proposal, so that the review happens before the domain switch.
