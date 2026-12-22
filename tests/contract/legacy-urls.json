@@ -1,0 +1,156 @@
+[
+  {
+    "url": "/"
+  },
+  {
+    "url": "/es/"
+  },
+  {
+    "url": "/blog/",
+    "pending": "Blog page: waits for the content migration."
+  },
+  {
+    "url": "/blog/java/",
+    "pending": "Blog page: waits for the content migration."
+  },
+  {
+    "url": "/blog/javascript/",
+    "pending": "Blog page: waits for the content migration."
+  },
+  {
+    "url": "/blog/web-technologies/",
+    "pending": "Blog page: waits for the content migration."
+  },
+  {
+    "url": "/blog/websphere-commerce/",
+    "pending": "Blog page: waits for the content migration."
+  },
+  {
+    "url": "/blog/image-animation-to-shopping-cart-using-dojo/",
+    "pending": "Blog page: waits for the content migration."
+  },
+  {
+    "url": "/blog/deploying-a-jca-connector-in-websphere-commerce/",
+    "pending": "Blog page: waits for the content migration."
+  },
+  {
+    "url": "/blog/github-pages-cloudflare-and-google-domains-epic-win/",
+    "pending": "Blog page: waits for the content migration."
+  },
+  {
+    "url": "/blog/feed.xml",
+    "pending": "Blog feed: waits for the content migration."
+  },
+  {
+    "url": "/favicon.png",
+    "pending": "Image or icon: waits for the content migration."
+  },
+  {
+    "url": "/images/alvaro-gonzalez-alvarez-1.png",
+    "pending": "Image or icon: waits for the content migration."
+  },
+  {
+    "url": "/images/alvaro-gonzalez-alvarez-2.png",
+    "pending": "Image or icon: waits for the content migration."
+  },
+  {
+    "url": "/images/alvaro-gonzalez-alvarez.jpg",
+    "pending": "Image or icon: waits for the content migration."
+  },
+  {
+    "url": "/images/header-background.png",
+    "pending": "Image or icon: waits for the content migration."
+  },
+  {
+    "url": "/images/loader.gif",
+    "pending": "Image or icon: waits for the content migration."
+  },
+  {
+    "url": "/images/overlay-bg.png",
+    "pending": "Image or icon: waits for the content migration."
+  },
+  {
+    "url": "/images/overlay-zoom.png",
+    "pending": "Image or icon: waits for the content migration."
+  },
+  {
+    "url": "/images/portfolio/bershka.png",
+    "pending": "Image or icon: waits for the content migration."
+  },
+  {
+    "url": "/images/portfolio/feinaactiva.png",
+    "pending": "Image or icon: waits for the content migration."
+  },
+  {
+    "url": "/images/portfolio/haburi.png",
+    "pending": "Image or icon: waits for the content migration."
+  },
+  {
+    "url": "/images/portfolio/lefties.png",
+    "pending": "Image or icon: waits for the content migration."
+  },
+  {
+    "url": "/images/portfolio/massimodutti.png",
+    "pending": "Image or icon: waits for the content migration."
+  },
+  {
+    "url": "/images/portfolio/oysho.png",
+    "pending": "Image or icon: waits for the content migration."
+  },
+  {
+    "url": "/images/portfolio/pullandbear.png",
+    "pending": "Image or icon: waits for the content migration."
+  },
+  {
+    "url": "/images/portfolio/stradivarius.png",
+    "pending": "Image or icon: waits for the content migration."
+  },
+  {
+    "url": "/images/portfolio/uterque.png",
+    "pending": "Image or icon: waits for the content migration."
+  },
+  {
+    "url": "/images/portfolio/zarahome.png",
+    "pending": "Image or icon: waits for the content migration."
+  },
+  {
+    "url": "/blog/img/email-forwarding-google-domains-cloudflare.png",
+    "pending": "Image or icon: waits for the content migration."
+  },
+  {
+    "url": "/blog/img/footer-blog.png",
+    "pending": "Image or icon: waits for the content migration."
+  },
+  {
+    "url": "/blog/img/github-pages-cloudflare-google-domains.png",
+    "pending": "Image or icon: waits for the content migration."
+  },
+  {
+    "url": "/blog/img/google-domains-email-forwarding-dns.png",
+    "pending": "Image or icon: waits for the content migration."
+  },
+  {
+    "url": "/blog/img/h1-bg.png",
+    "pending": "Image or icon: waits for the content migration."
+  },
+  {
+    "url": "/blog/img/header-blog.png",
+    "pending": "Image or icon: waits for the content migration."
+  },
+  {
+    "url": "/blog/img/naked-domain-cloudflare-github-pages.png",
+    "pending": "Image or icon: waits for the content migration."
+  },
+  {
+    "url": "/blog/img/portfolio-02.jpg",
+    "pending": "Image or icon: waits for the content migration."
+  },
+  {
+    "url": "/blog/img/portfolio-03.jpg",
+    "pending": "Image or icon: waits for the content migration."
+  },
+  {
+    "url": "/blog/img/ssl-https-github-pages-cloudflare.png",
+    "pending": "Image or icon: waits for the content migration."
+  }
+]
