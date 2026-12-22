@@ -16,7 +16,7 @@ The new site has only the title, description, `h1` and introduction of the curre
 
 Not migrated, because it depends on JavaScript or on a third party: the contact form (it posts to Formspree), Disqus comments, AddThis buttons and the old Google Analytics code. The link to Google+, a service that closed, and `fb:admins` are not migrated either.
 
-Out of scope: new or updated texts (roadmap step 5), Markdown versions and `llms.txt` (step 3), the domain (step 4), and visual design beyond a readable layout.
+Out of scope: new or updated texts (roadmap step 6), Markdown versions and `llms.txt` (step 3), the domain (step 5), and visual design beyond a readable layout (step 4).
 
 ## Capabilities
 
@@ -69,14 +69,14 @@ Read on the live site on 2026-12-23, and copied without changes. Nothing is adde
 | Projects | Feina Activa, Haburi, Bershka, Lefties, Massimo Dutti, Oysho, Pull and Bear, Stradivarius, Uterqüe, Zara Home |
 | Email | `contact@` on the home pages, `alvaro@` in the blog footer |
 
-### Questions
+### Answered by the author on 2026-12-23
 
-1. **Is `contact@alvarogonzalezalvarez.com` the address to publish?** By default, it is used on every page, and `alvaro@` is no longer shown.
-2. **Are there Disqus comments on the article worth keeping?** They load with JavaScript and were not checked. By default, they are dropped.
+1. **Email:** `contact@alvarogonzalezalvarez.com` is published on every page, and `alvaro@` is no longer shown.
+2. **Disqus comments:** they can be lost.
 
 ### Assumptions
 
-1. **The texts stay as they are, even when outdated.** "Present" at Inditex and the article about Google Domains stay until step 5, so that the effect of the domain switch can be measured on its own.
+1. **The texts stay as they are, even when outdated.** "Present" at Inditex and the article about Google Domains stay until step 6, so that the effect of the domain switch can be measured on its own.
 2. **The contact form becomes an email link**, so the sentence that mentions it has to change:
    - English: "Please feel free to contact me at any time by email. You can also connect with me on social media."
    - Spanish: "Puedes contactar conmigo en cualquier momento por correo electrónico. También puedes visitar cualquiera de mis redes sociales."

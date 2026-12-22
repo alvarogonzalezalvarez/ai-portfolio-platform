@@ -19,7 +19,7 @@ See `proposal.md` for the motivation. What shapes the approach:
 **Non-Goals:**
 
 - Categories, tags, pagination or article translations.
-- Final visual design. The layout uses the existing tokens and must only be readable, accessible and fit 320 pixels.
+- Final visual design, which is step 4 of the roadmap. The layout uses the existing tokens and must only be readable, accessible and fit 320 pixels.
 
 ## Decisions
 
@@ -31,7 +31,7 @@ Before any page is written, a one-off script reads the live pages and records th
 
 ### Content by kind
 - `content/pages/home/{en,es}.md`: the short texts stay in the front matter, which gains the texts of each section.
-- `content/resume/{en,es}.json` or an equivalent collection: jobs, certification, education and skills, as structured data with a Zod schema. Step 5 of the roadmap will edit these.
+- `content/resume/{en,es}.json` or an equivalent collection: jobs, certification, education and skills, as structured data with a Zod schema. Step 6 of the roadmap will edit these.
 - `content/projects.json`: name, link, image and a type translated per language.
 - `content/articles/*.md`: Markdown with title, description, date, tag and image.
 - `content/person.json`: gains the email address. It is shown on the page but not added to the JSON-LD, which stays as it is.
