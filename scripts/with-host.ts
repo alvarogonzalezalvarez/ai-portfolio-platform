@@ -15,6 +15,10 @@ function run(command: string, args: string[]): void {
   if (status !== 0) throw new Error(`\`${command} ${args.join(" ")}\` failed`);
 }
 
+function stopContainer(): void {
+  run("docker", ["compose", "down"]);
+}
+
 const HOSTS: Record<string, Host> = {
   // Cloudflare's own runtime, on this machine and without an account.
   worker: {
@@ -37,17 +41,23 @@ const HOSTS: Record<string, Host> = {
       );
       return {
         stop() {
-          if (child.pid !== undefined && child.exitCode === null) process.kill(-child.pid);
+          const running = child.exitCode === null && child.signalCode === null;
+          if (child.pid !== undefined && running) process.kill(-child.pid);
         },
-        hasExited: () => child.exitCode !== null,
+        hasExited: () => child.exitCode !== null || child.signalCode !== null,
       };
     },
   },
   container: {
     url: "http://127.0.0.1:8080",
     start() {
-      run("docker", ["compose", "up", "--build", "--detach"]);
-      return { stop: () => run("docker", ["compose", "down"]), hasExited: () => false };
+      try {
+        run("docker", ["compose", "up", "--build", "--detach"]);
+      } catch (error) {
+        stopContainer();
+        throw error;
+      }
+      return { stop: stopContainer, hasExited: () => false };
     },
   },
 };
@@ -75,6 +85,13 @@ async function main([name = "", command, ...args]: string[]): Promise<number> {
   }
 
   const server = host.start();
+  // An interrupted run must not leave the host listening.
+  for (const signal of ["SIGINT", "SIGTERM"] as const) {
+    process.once(signal, () => {
+      server.stop();
+      process.exit(130);
+    });
+  }
   try {
     const deadline = Date.now() + 60_000;
     while (!(await answers(host.url))) {
