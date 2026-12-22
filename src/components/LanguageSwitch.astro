@@ -1,0 +1,19 @@
+---
+import { LOCALES, PAGES, type Locale, type PageId } from "../domain/routes.ts";
+import { ui } from "../i18n/ui.ts";
+
+interface Props {
+  page: PageId;
+  current: Locale;
+}
+
+const { page, current } = Astro.props;
+---
+
+<nav aria-label={ui[current].languageSwitchLabel}>
+  {LOCALES.filter((locale) => locale !== current).map((locale) => (
+    <a href={PAGES[page][locale]} hreflang={locale} lang={locale}>
+      {ui[locale].languageName}
+    </a>
+  ))}
+</nav>

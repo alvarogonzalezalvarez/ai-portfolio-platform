@@ -1,0 +1,6 @@
+# Cloudflare format. Only exact paths and one trailing "*"; no conditions.
+/en             /        301
+/en/*           /:splat  301
+# Without these, Workers answers the index.html duplicates with a 307.
+/index.html     /        301
+/es/index.html  /es/     301

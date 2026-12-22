@@ -1,0 +1,27 @@
+---
+import LanguageSwitch from "../components/LanguageSwitch.astro";
+import { getAuthor, getPageTexts } from "../content.ts";
+import { profilePageGraph, serializeJsonLd } from "../domain/jsonld.ts";
+import { pageUrl, type Locale } from "../domain/routes.ts";
+import Base from "../layouts/Base.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { title, description, heading, introduction } = await getPageTexts("home", locale);
+const author = await getAuthor();
+const jsonLd = profilePageGraph({ author, locale, url: pageUrl("home", locale), description });
+---
+
+<Base lang={locale} title={title} seo={{ page: "home", description, siteName: author.name }}>
+  <script is:inline slot="head" type="application/ld+json" set:html={serializeJsonLd(jsonLd)} />
+  <header>
+    <LanguageSwitch page="home" current={locale} />
+  </header>
+  <main>
+    <h1>{heading}</h1>
+    <p>{introduction}</p>
+  </main>
+</Base>

@@ -1,12 +1,16 @@
 ---
+import { alternates, pageUrl, type Locale, type PageId } from "../domain/routes.ts";
 import "../styles/global.css";
 
+/** A page without `seo` asks not to be indexed and declares no URL of its own. */
 interface Props {
+  lang: Locale;
   title: string;
-  lang: "en" | "es";
+  seo?: { page: PageId; description: string; siteName: string };
 }
 
-const { title, lang } = Astro.props;
+const { lang, title, seo } = Astro.props;
+const canonical = seo && pageUrl(seo.page, lang);
 ---
 
 <!doctype html>
@@ -14,8 +18,24 @@ const { title, lang } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
     <title>{title}</title>
+    {seo ? (
+      <>
+        <meta name="description" content={seo.description} />
+        <link rel="canonical" href={canonical} />
+        {alternates(seo.page).map(({ hreflang, href }) => (
+          <link rel="alternate" hreflang={hreflang} href={href} />
+        ))}
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={seo.description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:site_name" content={seo.siteName} />
+      </>
+    ) : (
+      <meta name="robots" content="noindex" />
+    )}
+    <slot name="head" />
   </head>
   <body>
     <slot />
