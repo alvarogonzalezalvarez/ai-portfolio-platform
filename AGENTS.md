@@ -51,3 +51,11 @@ pnpm pins Node.js and every dependency in `package.json`.
 - Fast checks (format, lint, CSS, types): `pnpm check`; runs before every commit
 - Validate OpenSpec specs and changes: `pnpm check:specs`
 - Full verification (checks, specs, build, HTML, tests on `dist/`): `pnpm verify`
+
+The host checks need a fresh `pnpm build`; all but `test:worker` also need Docker.
+- HTTP contract on the local container: `pnpm test:container`
+- HTTP contract on a local Worker: `pnpm test:worker`
+- HTTP contract on a running address: `BASE_URL=<url> pnpm test:http`
+- Accessibility and 320-pixel width: `pnpm test:browser`
+- Lighthouse scores: `pnpm test:lighthouse`
+- Browser for the last two, once per Playwright version: `pnpm exec playwright install chromium`
