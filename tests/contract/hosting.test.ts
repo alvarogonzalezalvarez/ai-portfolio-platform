@@ -1,0 +1,68 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { read } from "./dist.ts";
+
+/** `wrangler.jsonc` without its full-line comments and trailing commas. */
+const wrangler: unknown = JSON.parse(
+  readFileSync("wrangler.jsonc", "utf8")
+    .replaceAll(/^\s*\/\/.*$/gm, "")
+    .replaceAll(/,(?=\s*[}\]])/g, ""),
+);
+
+/** Every key of a JSON value, at any depth. */
+function keysOf(value: unknown): string[] {
+  if (typeof value !== "object" || value === null) return [];
+  return Object.entries(value).flatMap(([key, inner]) => [key, ...keysOf(inner)]);
+}
+
+/** The rules of a `_headers` file: a URL pattern and the header lines indented below it. */
+function headerRules(text: string) {
+  const rules: { pattern: string; headers: string[] }[] = [];
+  for (const line of text.split("\n")) {
+    if (line.trim() === "" || line.trim().startsWith("#")) continue;
+    if (/^\s/.test(line)) rules.at(-1)?.headers.push(line.trim());
+    else rules.push({ pattern: line.trim(), headers: [] });
+  }
+  return rules;
+}
+
+describe("Worker configuration", () => {
+  it("serves the built files, with the error page for unknown URLs", () => {
+    expect(wrangler).toMatchObject({
+      assets: { directory: "./dist", not_found_handling: "404-page" },
+    });
+  });
+
+  it("has a preview and a production Worker", () => {
+    expect(wrangler).toMatchObject({
+      env: {
+        preview: { name: "ai-portfolio-platform-preview" },
+        production: { name: "ai-portfolio-platform" },
+      },
+    });
+  });
+
+  it("declares no route, custom domain or Worker code", () => {
+    const forbidden = ["route", "routes", "custom_domain", "zone_id", "zone_name", "main"];
+    expect(keysOf(wrangler).filter((key) => forbidden.includes(key))).toEqual([]);
+  });
+});
+
+describe("header rules", () => {
+  const robots = headerRules(read("_headers")).filter(({ headers }) =>
+    headers.some((header) => /^x-robots-tag:/i.test(header)),
+  );
+
+  it("asks not to index the workers.dev copies", () => {
+    expect(robots).toEqual([
+      { pattern: "https://:worker.:subdomain.workers.dev/*", headers: ["X-Robots-Tag: noindex"] },
+    ]);
+  });
+
+  it("names a workers.dev host in every rule about indexing", () => {
+    const elsewhere = robots.filter(
+      ({ pattern }) => !/^https:\/\/[^/]+\.workers\.dev\//.test(pattern),
+    );
+    expect(elsewhere).toEqual([]);
+  });
+});

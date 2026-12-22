@@ -1,2 +1,7 @@
 # Exact versions in package.json; upgrades are always explicit.
 savePrefix: ""
+# Wrangler brings these. Their install scripts only check the platform binary, which
+# pnpm already installs as an optional dependency, so they do not need to run.
+allowBuilds:
+  esbuild: false
+  workerd: false

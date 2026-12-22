@@ -1,0 +1,23 @@
+// Two Workers that only hold static files, so `_headers` and `_redirects` apply to every
+// answer. Neither declares a route or a custom domain: they live on workers.dev.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // A deployment without `--env` must not reach production.
+  "name": "ai-portfolio-platform-preview",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+  },
+  "workers_dev": true,
+  "preview_urls": false,
+  "send_metrics": false,
+  "env": {
+    "preview": {
+      "name": "ai-portfolio-platform-preview",
+    },
+    "production": {
+      "name": "ai-portfolio-platform",
+    },
+  },
+}
