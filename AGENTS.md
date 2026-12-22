@@ -21,6 +21,8 @@ Personal site, CV and technical portfolio, replacing the current `alvarogonzalez
 - Domains: the author owns `alvarogonzalezalvarez.com` (planned host of this app) and `mansionderceto.com`.
 
 ## Workflow
+To choose the next change, read `docs/roadmap.md`. Remove its entry when the change is archived.
+
 1. Propose the change with OpenSpec and stop. Write no implementation until the author approves it.
 2. Implement in a new session that reads only `openspec/changes/<id>/` and the files it needs.
 3. Run `pnpm verify` until it passes. After two failed attempts with the same cause, stop and report.
