@@ -1,26 +1,22 @@
-import { existsSync, globSync, readFileSync } from "node:fs";
-import { join } from "node:path";
-import { parse } from "node-html-parser";
 import { describe, expect, it } from "vitest";
 import { SITE_ORIGIN } from "../../src/domain/site.ts";
+import { document, htmlFiles, isServed, read, urlOf } from "./dist.ts";
+import { parseRedirects, redirectFor } from "./redirects.ts";
 
-// These tests read the built site. `pnpm verify` builds it first.
-const DIST = "dist";
-const pages = globSync("**/*.html", { cwd: DIST }).toSorted();
-
-/** Maps a site path to the file that serves it, the way the static host does. */
-function fileFor(pathname: string): string {
-  const path = decodeURIComponent(pathname);
-  return join(DIST, path.endsWith("/") ? `${path}index.html` : path);
-}
+const rules = parseRedirects(read("_redirects"));
 
 it("builds at least one page", () => {
-  expect(pages).not.toHaveLength(0);
+  expect(htmlFiles).not.toHaveLength(0);
 });
 
-describe.each(pages)("%s", (page) => {
-  const root = parse(readFileSync(join(DIST, page), "utf8"));
-  const pageUrl = new URL(page.replace(/index\.html$/, ""), `${SITE_ORIGIN}/`);
+describe.each(htmlFiles)("%s", (file) => {
+  const root = document(file);
+  const internal = (selector: string) =>
+    root
+      .querySelectorAll(selector)
+      .map((element) => element.getAttribute("href") ?? element.getAttribute("src") ?? "")
+      .map((reference) => new URL(reference, urlOf(file)))
+      .filter((url) => url.origin === SITE_ORIGIN);
 
   it("declares a language, a title and exactly one h1", () => {
     expect(root.querySelector("html")?.getAttribute("lang")).toMatch(/^(en|es)$/);
@@ -36,12 +32,21 @@ describe.each(pages)("%s", (page) => {
   });
 
   it("has no broken internal links or assets", () => {
-    const broken = root
-      .querySelectorAll("[href], [src]")
-      .map((element) => element.getAttribute("href") ?? element.getAttribute("src") ?? "")
-      .map((reference) => new URL(reference, pageUrl))
-      .filter((url) => url.origin === SITE_ORIGIN && !existsSync(fileFor(url.pathname)))
+    const broken = internal("[href], [src]")
+      .filter((url) => !isServed(url.pathname) && !isServed(`${url.pathname}/`))
       .map((url) => url.pathname);
     expect(broken).toEqual([]);
+  });
+
+  it("links to each page by the URL that serves it", () => {
+    const indirect = internal("a[href], link[href]")
+      .map((url) => url.pathname)
+      .filter(
+        (path) =>
+          redirectFor(rules, path) !== undefined ||
+          (!path.endsWith("/") && isServed(`${path}/`)) ||
+          path.endsWith("/index.html"),
+      );
+    expect(indirect).toEqual([]);
   });
 });

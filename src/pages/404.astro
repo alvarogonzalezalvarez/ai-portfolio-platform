@@ -1,0 +1,28 @@
+---
+import { DEFAULT_LOCALE, LOCALES, PAGES } from "../domain/routes.ts";
+import { ui } from "../i18n/ui.ts";
+import Base from "../layouts/Base.astro";
+
+// A static host answers every unknown URL with this one file, so it holds both languages.
+const others = LOCALES.filter((locale) => locale !== DEFAULT_LOCALE);
+const main = ui[DEFAULT_LOCALE].notFound;
+---
+
+<Base lang={DEFAULT_LOCALE} title={main.title}>
+  <main>
+    <h1>{main.title}</h1>
+    <p>{main.message}</p>
+    <p>
+      <a href={PAGES.home[DEFAULT_LOCALE]}>{main.homeLink}</a>
+    </p>
+    {others.map((locale) => (
+      <section lang={locale}>
+        <h2>{ui[locale].notFound.title}</h2>
+        <p>{ui[locale].notFound.message}</p>
+        <p>
+          <a href={PAGES.home[locale]}>{ui[locale].notFound.homeLink}</a>
+        </p>
+      </section>
+    ))}
+  </main>
+</Base>
