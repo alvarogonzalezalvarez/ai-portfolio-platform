@@ -34,8 +34,9 @@ export function isServed(pathname: string): boolean {
 
 export function isNoindex(root: HTMLElement): boolean {
   return root
-    .querySelectorAll('meta[name="robots"]')
-    .some((meta) => meta.getAttribute("content")?.includes("noindex"));
+    .querySelectorAll("meta[name]")
+    .filter((meta) => /^(robots|googlebot|bingbot)$/i.test(meta.attributes["name"] ?? ""))
+    .some((meta) => /\b(noindex|none)\b/i.test(meta.attributes["content"] ?? ""));
 }
 
 export const indexableFiles = htmlFiles.filter((file) => !isNoindex(document(file)));

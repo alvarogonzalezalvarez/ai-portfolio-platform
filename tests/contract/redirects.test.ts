@@ -7,6 +7,7 @@ const rules = parseRedirects(read("_redirects"));
 
 it.each([
   ["/en", "/"],
+  ["/es", "/es/"],
   ["/en/", "/"],
   ["/en/blog/", "/blog/"],
   ["/en/es/", "/es/"],

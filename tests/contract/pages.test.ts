@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { LOCALES, PAGES, pageUrl } from "../../src/domain/routes.ts";
+import { LOCALES, PAGES, pageUrl, type PageId } from "../../src/domain/routes.ts";
 import { document, fileFor, htmlFiles, indexableFiles, isNoindex, urlOf } from "./dist.ts";
 import legacyHome from "./legacy-home.json" with { type: "json" };
 
@@ -17,44 +17,59 @@ it("excludes only the error page from indexing", () => {
   expect(htmlFiles.filter((file) => isNoindex(document(file)))).toEqual(["404.html"]);
 });
 
-describe.each(LOCALES)("home page in %s", (locale) => {
-  const root = document(fileOf(PAGES.home[locale]));
-  const content = (selector: string) => root.querySelector(selector)?.getAttribute("content");
+const isPageId = (key: string): key is PageId => key in PAGES;
+const versions = Object.keys(PAGES)
+  .filter(isPageId)
+  .flatMap((page) => LOCALES.map((locale) => ({ page, locale })));
+
+describe.each(versions)("$page page in $locale", ({ page, locale }) => {
+  const root = document(fileOf(PAGES[page][locale]));
+  const content = (selector: string) => root.querySelector(selector)?.attributes["content"];
   const other = locale === "en" ? "es" : "en";
 
   it("declares its language", () => {
-    expect(root.querySelector("html")?.getAttribute("lang")).toBe(locale);
+    expect(root.querySelector("html")?.attributes["lang"]).toBe(locale);
   });
 
-  it("has one title and one description, those of the previous site", () => {
-    const recorded = legacyHome[locale];
-    expect(root.querySelectorAll("title").map((title) => title.text)).toEqual([recorded.title]);
-    expect(
-      root.querySelectorAll('meta[name="description"]').map((m) => m.getAttribute("content")),
-    ).toEqual([recorded.description]);
-    expect(root.querySelector("h1")?.text).toBe(recorded.heading);
+  it("has exactly one title and one description, neither empty", () => {
+    for (const selector of ["title", 'meta[name="description"]']) {
+      expect(root.querySelectorAll(selector)).toHaveLength(1);
+    }
+    expect(root.querySelector("title")?.text.trim()).toBeTruthy();
+    expect(content('meta[name="description"]')?.trim()).toBeTruthy();
   });
 
   it("is its own canonical URL", () => {
     expect(
-      root.querySelectorAll('link[rel="canonical"]').map((link) => link.getAttribute("href")),
-    ).toEqual([pageUrl("home", locale)]);
+      root.querySelectorAll('link[rel="canonical"]').map((link) => link.attributes["href"]),
+    ).toEqual([pageUrl(page, locale)]);
   });
 
   it("describes itself to link previews", () => {
     expect(content('meta[property="og:type"]')).toBe("website");
     expect(content('meta[property="og:title"]')).toBe(root.querySelector("title")?.text);
     expect(content('meta[property="og:description"]')).toBe(content('meta[name="description"]'));
-    expect(content('meta[property="og:url"]')).toBe(pageUrl("home", locale));
+    expect(content('meta[property="og:url"]')).toBe(pageUrl(page, locale));
     expect(content('meta[property="og:site_name"]')).toBeTruthy();
   });
 
-  it("links to its version in the other language, named in that language", () => {
-    const links = root.querySelectorAll(`a[href="${PAGES.home[other]}"]`);
-    expect(links.map((a) => [a.text.trim(), a.getAttribute("lang")])).toEqual([
+  it("shows a link to its version in the other language, named in that language", () => {
+    const links = root.querySelectorAll(`a[href="${PAGES[page][other]}"]`);
+    expect(links.map((a) => [a.text.trim(), a.attributes["lang"]])).toEqual([
       [other === "es" ? "Español" : "English", other],
     ]);
+    expect(links.filter((a) => a.closest("[hidden]"))).toEqual([]);
   });
+});
+
+it.each(LOCALES)("keeps the texts of the previous home page in %s", (locale) => {
+  const root = document(fileOf(PAGES.home[locale]));
+  const recorded = legacyHome[locale];
+  expect(root.querySelector("title")?.text).toBe(recorded.title);
+  expect(root.querySelector('meta[name="description"]')?.attributes["content"]).toBe(
+    recorded.description,
+  );
+  expect(root.querySelector("h1")?.text).toBe(recorded.heading);
 });
 
 function alternatesOf(file: string): Record<string, string> {
