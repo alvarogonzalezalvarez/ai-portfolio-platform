@@ -32,9 +32,9 @@ None.
 - Dependencies: none added.
 - Production: none. The current site stays on GitHub Pages.
 
-## Needs approval
+## Approved by the author
 
-Approving this proposal confirms the points below. Correct any that is wrong.
+The author confirmed the facts and assumptions below on 2026-12-22.
 
 ### Facts about the author
 
@@ -50,6 +50,6 @@ Copied from the current site on 2026-12-21. Nothing was added.
 ### Assumptions
 
 1. **Texts stay as they are now.** The title, description, `h1` and introduction are copied from the current site, even though they focus on Java EE and WebSphere Commerce. Updating them is a later, separate change, so that its effect on ranking can be measured.
-2. **Old CSS, JavaScript and font files may return 404.** They have no search value and only the old pages use them. This is an exception to the rule in `AGENTS.md` that no public URL is removed without a 301.
+2. **Old CSS, JavaScript and font files may return 404.** They have no search value and only the old pages use them. The 301 rule in `AGENTS.md` covers pages and indexed URLs, not these assets.
 3. **Blog pages, the feed and images are listed as pending** until the content migration. The domain must not be switched while any URL is pending.
 4. **No automatic language redirect.** Readers choose the language with a link.
