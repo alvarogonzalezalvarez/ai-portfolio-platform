@@ -11,7 +11,8 @@ const robotsTag = base.hostname.endsWith(".workers.dev") ? "noindex" : null;
 
 // Files a host reads as configuration and never serves.
 const PRIVATE = ["_headers", "_redirects"];
-// The error page is only reached through unknown URLs.
+// The error page is checked through unknown URLs. Its own address is not part of the
+// contract: the hosts answer it differently.
 const ERROR_PAGE = "404.html";
 
 const files = globSync("**/*", { cwd: DIST })

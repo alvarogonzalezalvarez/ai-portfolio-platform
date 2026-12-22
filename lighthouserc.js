@@ -1,8 +1,17 @@
 // Run it with `pnpm test:lighthouse`, which starts the container this measures. A copy
 // on workers.dev cannot be measured: its `noindex` header lowers the SEO score.
 // Lighthouse CI loads this file with `require`, so it exports `ci` by name.
+import { readdirSync, rmSync } from "node:fs";
 import { chromium } from "@playwright/test";
 import { LOCALES, PAGES } from "./src/domain/routes.ts";
+
+// On WSL, the launcher that Lighthouse uses takes the Linux Chrome for a Windows one and
+// leaves each profile here, in a folder literally named `C:\Users\…\lighthouse.XXXXXX`.
+process.on("exit", () => {
+  for (const name of readdirSync(".")) {
+    if (/^[A-Z]:\\.*\\lighthouse\./.test(name)) rmSync(name, { recursive: true, force: true });
+  }
+});
 
 /** @param {number} minScore */
 const minimum = (minScore) => ["error", { minScore, aggregationMethod: "median" }];

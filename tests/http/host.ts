@@ -1,3 +1,4 @@
+import { BUILD_ID_FILE } from "../../scripts/build-id.ts";
 import { read } from "../contract/dist.ts";
 
 export function baseUrl(): URL {
@@ -29,10 +30,10 @@ export async function get(path: string) {
   };
 }
 
-/** True once the host serves the home page of this build. */
+/** True once the host serves this build. */
 export async function servesThisBuild(): Promise<boolean> {
   try {
-    return (await get("/")).body === read("index.html");
+    return (await get(`/${BUILD_ID_FILE}`)).body === read(BUILD_ID_FILE);
   } catch {
     return false;
   }

@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { read } from "./dist.ts";
+import { BUILD_ID_FILE, buildId } from "../../scripts/build-id.ts";
+import { DIST, read } from "./dist.ts";
 
 /** `wrangler.jsonc` without its full-line comments and trailing commas. */
 const wrangler: unknown = JSON.parse(
@@ -46,6 +47,10 @@ describe("Worker configuration", () => {
     const forbidden = ["route", "routes", "custom_domain", "zone_id", "zone_name", "main"];
     expect(keysOf(wrangler).filter((key) => forbidden.includes(key))).toEqual([]);
   });
+});
+
+it("carries the fingerprint of its own files", () => {
+  expect(read(BUILD_ID_FILE)).toBe(buildId(DIST));
 });
 
 describe("header rules", () => {
