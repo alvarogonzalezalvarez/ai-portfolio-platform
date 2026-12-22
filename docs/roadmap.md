@@ -8,8 +8,7 @@ Steps marked **Author** are done by hand by the author, never by an agent.
 
 The production domain is not touched in this phase.
 
-1. **`site-foundation`** (approved): URLs, languages and SEO metadata.
-2. **Container and preview deployment** (needs a proposal): Caddy container for local use, and a Worker on `workers.dev` that sends `X-Robots-Tag: noindex` from its first deployment. The same contract tests run against both, over HTTP. Playwright with axe and Lighthouse run in CI. Production deployment waits for approval in a GitHub Environment.
+1. **Container and preview deployment** (needs a proposal): Caddy container for local use, and a Worker on `workers.dev` that sends `X-Robots-Tag: noindex` from its first deployment. The same contract tests run against both, over HTTP. Playwright with axe and Lighthouse run in CI. Production deployment waits for approval in a GitHub Environment.
    - **Author:** create a Cloudflare API token with minimum permissions, store it as a GitHub secret, and create the protected environment.
 
 ## Phase 1: replace the current site
