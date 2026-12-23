@@ -32,6 +32,11 @@
 	@retired vars_regexp retired {uri} ^/blog/(java|javascript|web-technologies|websphere-commerce|image-animation-to-shopping-cart-using-dojo|deploying-a-jca-connector-in-websphere-commerce)(/(index\.html)?)?(\?.*)?$
 	redir @retired /blog/{re.retired.4} 301
 
+	# The Markdown version of each page names the page as canonical, as public/_headers does.
+	# Only these paths: an unknown one must not get the header on the error page.
+	@markdown path_regexp markdown ^(/|/(?:es|blog|es/blog|blog/github-pages-cloudflare-and-google-domains-epic-win|es/blog/github-pages-cloudflare-y-google-domains-epic-win)/)index\.md$
+	header @markdown Link "<https://alvarogonzalezalvarez.com{re.markdown.1}>; rel=\"canonical\""
+
 	file_server {
 		hide _redirects _headers
 	}

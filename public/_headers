@@ -2,3 +2,18 @@
 # on the real domain.
 https://:worker.:subdomain.workers.dev/*
   X-Robots-Tag: noindex
+
+# The Markdown version of each page names the page as canonical, so that search engines
+# show the page and not this copy of it.
+/index.md
+  Link: <https://alvarogonzalezalvarez.com/>; rel="canonical"
+/es/index.md
+  Link: <https://alvarogonzalezalvarez.com/es/>; rel="canonical"
+/blog/index.md
+  Link: <https://alvarogonzalezalvarez.com/blog/>; rel="canonical"
+/es/blog/index.md
+  Link: <https://alvarogonzalezalvarez.com/es/blog/>; rel="canonical"
+/blog/github-pages-cloudflare-and-google-domains-epic-win/index.md
+  Link: <https://alvarogonzalezalvarez.com/blog/github-pages-cloudflare-and-google-domains-epic-win/>; rel="canonical"
+/es/blog/github-pages-cloudflare-y-google-domains-epic-win/index.md
+  Link: <https://alvarogonzalezalvarez.com/es/blog/github-pages-cloudflare-y-google-domains-epic-win/>; rel="canonical"

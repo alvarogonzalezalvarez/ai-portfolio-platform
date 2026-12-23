@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { BUILD_ID_FILE, buildId } from "../../scripts/build-id.ts";
+import { LOCALES, markdownPath, PAGE_IDS, PAGES, pageUrl } from "../../src/domain/routes.ts";
 import { DIST, read } from "./dist.ts";
 
 /** `wrangler.jsonc` without its full-line comments and trailing commas. */
@@ -70,4 +71,21 @@ describe("header rules", () => {
     );
     expect(elsewhere).toEqual([]);
   });
+});
+
+const byPattern = (a: { pattern: string }, b: { pattern: string }) =>
+  a.pattern.localeCompare(b.pattern);
+
+it("names the page of every Markdown version as its canonical URL, and nothing else", () => {
+  const rules = headerRules(read("_headers")).filter(({ headers }) =>
+    headers.some((header) => /^link:.*canonical/i.test(header)),
+  );
+  const expected = PAGE_IDS.flatMap((page) =>
+    LOCALES.map((locale) => ({
+      pattern: markdownPath(PAGES[page][locale]),
+      headers: [`Link: <${pageUrl(page, locale)}>; rel="canonical"`],
+    })),
+  );
+  // A difference names the page without its rule, or the rule without its page.
+  expect(rules.toSorted(byPattern)).toEqual(expected.toSorted(byPattern));
 });
