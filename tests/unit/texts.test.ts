@@ -20,8 +20,14 @@ describe("comparison with the recorded texts", () => {
     expect(compareTexts(["Title", "Gone"], page, [])).toEqual(["Missing: Gone"]);
   });
 
-  it("does not find a word inside a longer one", () => {
-    expect(compareTexts(["Java"], page, [])).toEqual(["Missing: Java"]);
+  it("does not find a text inside a longer block", () => {
+    expect(compareTexts(["first", "Java"], page, [])).toEqual(["Missing: first", "Missing: Java"]);
+  });
+
+  it("counts a repeated text, and lets one exception excuse one occurrence", () => {
+    const recorded = ["Title", "Title", "Title"];
+    const exceptions = [{ page: "p", text: "Title", reason: "Shown once." }];
+    expect(compareTexts(recorded, page, exceptions)).toEqual(["Missing: Title"]);
   });
 
   it("accepts a missing text with an exception and a reason", () => {
