@@ -2,6 +2,7 @@ import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "astro/config";
 import { BUILD_ID_FILE, buildId } from "./scripts/build-id.ts";
+import { writeMarkdownVersions } from "./scripts/markdown-versions.ts";
 import { SITE_ORIGIN } from "./src/domain/site.ts";
 
 export default defineConfig({
@@ -16,10 +17,12 @@ export default defineConfig({
   },
   integrations: [
     {
-      name: "build-id",
+      name: "after-build",
       hooks: {
         "astro:build:done": ({ dir }) => {
           const directory = fileURLToPath(dir);
+          // Before the build id, so that the fingerprint covers these files.
+          writeMarkdownVersions(directory);
           writeFileSync(new URL(BUILD_ID_FILE, dir), buildId(directory));
         },
       },

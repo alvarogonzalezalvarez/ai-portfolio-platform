@@ -18,6 +18,9 @@ export const PAGES = {
 
 export type PageId = keyof typeof PAGES;
 
+const isPageId = (key: string): key is PageId => key in PAGES;
+export const PAGE_IDS: readonly PageId[] = Object.keys(PAGES).filter(isPageId);
+
 /** The pages that are articles, each with its texts in `content/articles/<id>/`. */
 export const ARTICLE_IDS = ["epic-win"] as const satisfies readonly PageId[];
 export type ArticleId = (typeof ARTICLE_IDS)[number];
@@ -27,6 +30,14 @@ export const FEEDS = { en: "/blog/feed.xml", es: "/es/blog/feed.xml" } as const 
   Locale,
   `/${string}`
 >;
+
+/** Index of the Markdown versions, made for AI clients. */
+export const LLMS_TXT = "/llms.txt";
+
+/** Path of the Markdown version of the page at `path`. */
+export function markdownPath(path: string): string {
+  return `${path}index.md`;
+}
 
 /** Last part of the URL of a page, without slashes. */
 export function slugOf(page: PageId, locale: Locale): string {
