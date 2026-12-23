@@ -1,0 +1,52 @@
+{
+  "title": "Álvaro González Álvarez | Web Development Blog",
+  "heading": "Álvaro González Web Development and Programming Blog",
+  "meta": {
+    "description": "Let's learn about Programming, Web Technologies, Java, JavaScript and WebSphere Commerce. Welcome to Álvaro González Álvarez Web Development Blog",
+    "og:site_name": "Álvaro González Álvarez | Web Development Blog",
+    "og:type": "blog",
+    "og:title": "Álvaro González Álvarez | Web Development Blog",
+    "og:description": "Let's learn about Programming, Web Technologies, Java, JavaScript and WebSphere Commerce. Welcome to Álvaro González Álvarez Web Development Blog",
+    "og:url": "https://alvarogonzalezalvarez.com/blog/",
+    "og:image": "https://alvarogonzalezalvarez.com/images/alvaro-gonzalez-alvarez-2.png",
+    "twitter:card": "summary",
+    "twitter:title": "Álvaro González Álvarez | Web Development Blog",
+    "twitter:description": "Let's learn about Programming, Web Technologies, Java, JavaScript and WebSphere Commerce. Welcome to Álvaro González Álvarez Web Development Blog",
+    "twitter:url": "https://alvarogonzalezalvarez.com/blog/",
+    "twitter:image": "https://alvarogonzalezalvarez.com/images/alvaro-gonzalez-alvarez-1.png",
+    "twitter:site": "@alvaro_gzz",
+    "twitter:creator": "@alvaro_gzz"
+  },
+  "texts": [
+    "Home",
+    "Blog",
+    "Álvaro González Web Development and Programming Blog",
+    "Recent posts",
+    "Jan 21, 2016 • Álvaro González Álvarez",
+    "Github Pages, Cloudflare and Google Domains: Epic Win",
+    "Combine Github Pages, Cloudflare and Google Domains in a perfect way: SSL, Caching, Naked Custom Domains and Email Forwarding for free!",
+    "Álvaro González",
+    "© Copyright 2016",
+    "Álvaro González Álvarez",
+    "e-mail: alvaro@alvarogonzalezalvarez.com"
+  ],
+  "images": [
+    {
+      "src": "/blog/img/github-pages-cloudflare-google-domains.png",
+      "alt": "Github Pages, Cloudflare and Google Domains: Epic Win"
+    }
+  ],
+  "links": [
+    "/",
+    "/blog",
+    "/blog/",
+    "/blog/github-pages-cloudflare-and-google-domains-epic-win/",
+    "/blog/github-pages-cloudflare-and-google-domains-epic-win/",
+    "/",
+    "https://google.com/+alvarogonzalezalvarez/about",
+    "https://www.linkedin.com/in/alvarogonzalezalvarez",
+    "https://github.com/alvarogonzalezalvarez",
+    "https://twitter.com/alvaro_gzz",
+    "/blog/#home"
+  ]
+}

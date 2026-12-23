@@ -1,0 +1,118 @@
+[
+  {
+    "page": "home-en",
+    "text": "Show navigation Hide navigation",
+    "reason": "The mobile menu needed JavaScript. The navigation is now always shown."
+  },
+  {
+    "page": "home-en",
+    "text": "Please feel free to contact me at any time by filling out the form below. You can also connect with me on social media (icons in Home and Footer sections) or send me a direct message.",
+    "reason": "It described the contact form, which an email link replaces.",
+    "replacement": "Please feel free to contact me at any time by email. You can also connect with me on social media."
+  },
+  {
+    "page": "home-en",
+    "text": "Name *",
+    "reason": "Contact form, not migrated: it posted to a third party."
+  },
+  {
+    "page": "home-en",
+    "text": "Email *",
+    "reason": "Contact form, not migrated: it posted to a third party."
+  },
+  {
+    "page": "home-en",
+    "text": "Subject",
+    "reason": "Contact form, not migrated: it posted to a third party."
+  },
+  {
+    "page": "home-en",
+    "text": "Message *",
+    "reason": "Contact form, not migrated: it posted to a third party."
+  },
+  {
+    "page": "home-en",
+    "text": "Send",
+    "reason": "Contact form, not migrated: it posted to a third party."
+  },
+  {
+    "page": "home-en",
+    "text": "Error!",
+    "reason": "Contact form, not migrated: it posted to a third party."
+  },
+  {
+    "page": "home-en",
+    "text": "Your message was sent, thank you!",
+    "reason": "Contact form, not migrated: it posted to a third party."
+  },
+  {
+    "page": "home-en",
+    "text": "© Copyright 2018",
+    "reason": "The year was outdated.",
+    "replacement": "© Copyright"
+  },
+  {
+    "page": "home-es",
+    "text": "Show navigation Hide navigation",
+    "reason": "The mobile menu needed JavaScript. The navigation is now always shown."
+  },
+  {
+    "page": "home-es",
+    "text": "Puedes contactar conmigo en cualquier momento rellenando el siguiente formulario. También puedes visitar cualquiera de mis redes sociales (iconos en las secciones Inicio y Footer) o enviarme directamente un mensaje.",
+    "reason": "It described the contact form, which an email link replaces.",
+    "replacement": "Puedes contactar conmigo en cualquier momento por correo electrónico. También puedes visitar cualquiera de mis redes sociales."
+  },
+  {
+    "page": "home-es",
+    "text": "Nombre *",
+    "reason": "Contact form, not migrated: it posted to a third party."
+  },
+  {
+    "page": "home-es",
+    "text": "Email *",
+    "reason": "Contact form, not migrated: it posted to a third party."
+  },
+  {
+    "page": "home-es",
+    "text": "Asunto",
+    "reason": "Contact form, not migrated: it posted to a third party."
+  },
+  {
+    "page": "home-es",
+    "text": "Mensaje *",
+    "reason": "Contact form, not migrated: it posted to a third party."
+  },
+  {
+    "page": "home-es",
+    "text": "Enviar",
+    "reason": "Contact form, not migrated: it posted to a third party."
+  },
+  {
+    "page": "home-es",
+    "text": "¡Error!",
+    "reason": "Contact form, not migrated: it posted to a third party."
+  },
+  {
+    "page": "home-es",
+    "text": "Tu mensaje fue enviado, ¡gracias!",
+    "reason": "Contact form, not migrated: it posted to a third party."
+  },
+  {
+    "page": "home-es",
+    "text": "© Copyright 2018",
+    "reason": "The year was outdated.",
+    "replacement": "© Copyright"
+  },
+  {
+    "page": "blog",
+    "text": "© Copyright 2016",
+    "reason": "The year was outdated.",
+    "replacement": "© Copyright"
+  },
+  {
+    "page": "blog",
+    "text": "e-mail: alvaro@alvarogonzalezalvarez.com",
+    "reason": "One contact address is published on every page.",
+    "replacement": "e-mail: contact@alvarogonzalezalvarez.com"
+  }
+]
