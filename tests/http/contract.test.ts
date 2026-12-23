@@ -1,6 +1,7 @@
 import { globSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { SITE_ORIGIN } from "../../src/domain/site.ts";
 import { DIST, isServed, read } from "../contract/dist.ts";
 import { NOT_REDIRECTED, REDIRECTS } from "../contract/redirect-cases.ts";
 import { baseUrl, get } from "./host.ts";
@@ -21,9 +22,19 @@ const files = globSync("**/*", { cwd: DIST })
   .toSorted()
   .map((file) => ({ file, path: `/${file.replace(/(^|\/)index\.html$/, "$1")}` }));
 
+/** The canonical URL that an answer names in a header, which only Markdown versions do. */
+const canonicalOf = (link: string | null) => (link?.includes("canonical") ? link : null);
+
+const markdownFiles = files.filter(({ path }) => path.endsWith(".md"));
+const textFiles = [
+  ...markdownFiles.map(({ path }) => ({ path, type: "text/markdown; charset=utf-8" })),
+  { path: "/llms.txt", type: "text/plain; charset=utf-8" },
+];
+
 async function expectErrorPage(path: string) {
-  const { url, status, location, body } = await get(path);
+  const { url, status, location, body, link } = await get(path);
   expect({ url, status, location }).toEqual({ url, status: 404, location: null });
+  expect(canonicalOf(link), url).toBeNull();
   expect(body, url).toBe(read(ERROR_PAGE));
 }
 
@@ -37,6 +48,23 @@ it.each(files)("serves $path with the content of $file", async ({ file, path }) 
   expect({ url, status, robotsTag: answer.robotsTag }).toEqual({ url, status: 200, robotsTag });
   // Bytes: comparing images as text could hide a difference.
   expect(answer.bytes.equals(readFileSync(join(DIST, file))), url).toBe(true);
+});
+
+it.each(textFiles)("serves $path as $type", async ({ path, type }) => {
+  const { url, contentType } = await get(path);
+  expect({ url, contentType }).toEqual({ url, contentType: type });
+});
+
+it.each(markdownFiles)("names the page of $path as its canonical URL", async ({ path }) => {
+  const { url, link } = await get(path);
+  const page = `${SITE_ORIGIN}${path.replace(/index\.md$/, "")}`;
+  expect({ url, link }).toEqual({ url, link: `<${page}>; rel="canonical"` });
+});
+
+it("names no canonical URL on any other file", async () => {
+  const others = files.filter(({ path }) => !path.endsWith(".md"));
+  const answers = await Promise.all(others.map(({ path }) => get(path)));
+  expect(answers.filter(({ link }) => canonicalOf(link)).map(({ url }) => url)).toEqual([]);
 });
 
 it("lets crawlers reach every page, so that they can see the headers", async () => {
@@ -59,6 +87,7 @@ describe("unknown URLs", () => {
   it.each([
     "/does-not-exist",
     "/does-not-exist/",
+    "/does-not-exist/index.md",
     "/es/no-existe",
     "/es/no-existe/",
     "/blog/does-not-exist/",

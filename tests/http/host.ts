@@ -27,6 +27,8 @@ export async function get(path: string) {
     status: response.status,
     location: location === null ? null : new URL(location, url).href,
     robotsTag: response.headers.get("x-robots-tag"),
+    contentType: response.headers.get("content-type"),
+    link: response.headers.get("link"),
     body: bytes.toString("utf8"),
     bytes,
   };
