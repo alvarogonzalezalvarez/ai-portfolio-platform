@@ -12,10 +12,9 @@ const turndown = new TurndownService({
 
 turndown.remove(["script", "style", "noscript", "template"]);
 
-// Turndown escapes Markdown, but not what a Markdown reader takes as HTML, nor a "!" that
-// would turn the link after it into an image.
+// Turndown escapes Markdown, but not what a Markdown reader takes as HTML.
 const escapeMarkdown = turndown.escape.bind(turndown);
-turndown.escape = (text) => escapeMarkdown(text).replace(/<|&(?=#?\w+;)|!$/g, "\\$&");
+turndown.escape = (text) => escapeMarkdown(text).replace(/<|&(?=#?\w+;)/g, "\\$&");
 
 // A link around a heading, as on a project card, would put the heading inside the brackets,
 // which is not a link in Markdown. The link goes inside the heading instead.
@@ -30,6 +29,10 @@ turndown.addRule("linkAroundHeading", {
     return `\n\n${linked}\n\n`;
   },
 });
+
+// A "!" right before a link would turn it into an image. Turndown escapes one text at a
+// time and cannot see the link, so the "!" is marked in the HTML and escaped at the end.
+const BANG_BEFORE_LINK = "\u{E000}";
 
 /** A JSON string is also a YAML string, with every character that needs it escaped. */
 const yamlLine = ([key, value]: [string, string]) => `${key}: ${JSON.stringify(value)}`;
@@ -59,7 +62,9 @@ export function pageMarkdown(html: string): string {
     ...Object.entries(metadata).map(yamlLine),
     "---",
     "",
-    turndown.turndown(absolutizeUrls(main)),
+    turndown
+      .turndown(absolutizeUrls(main).replace(/!(?=<a\s)/g, BANG_BEFORE_LINK))
+      .replaceAll(BANG_BEFORE_LINK, "\\!"),
     "",
   ].join("\n");
 }
