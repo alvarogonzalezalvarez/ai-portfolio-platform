@@ -51,6 +51,10 @@ describe("text that looks like markup", () => {
     expect(body("<p>&lt;div&gt; &amp;copy; R&amp;D</p>")).toBe("\\<div> \\&copy; R&D");
   });
 
+  it('leaves any other "!" alone', () => {
+    expect(body("<p>Enjoy!</p>")).toBe("Enjoy!");
+  });
+
   it('keeps a "!" before a link from making an image', () => {
     expect(body('<p>Look!<a href="/a/">here</a></p>')).toBe(
       "Look\\![here](https://alvarogonzalezalvarez.com/a/)",
