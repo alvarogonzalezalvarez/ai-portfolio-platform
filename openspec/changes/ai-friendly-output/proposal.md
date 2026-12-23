@@ -36,7 +36,9 @@ None. The existing requirements already cover the new files: the sitemap lists o
 - Public URLs: seven new ones, which from then on are kept like any other.
 - Domain, DNS and Cloudflare settings: none.
 
-## Needs approval
+## Approved by the author
+
+The author approved this proposal, with the facts, text and assumptions below, on 2026-12-23. They confirmed assumption 2, one `llms.txt` for both languages, after asking about it.
 
 ### Facts about the author
 
