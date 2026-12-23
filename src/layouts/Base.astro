@@ -3,6 +3,9 @@ import {
   absoluteUrl,
   alternates,
   FEEDS,
+  LLMS_TXT,
+  markdownPath,
+  PAGES,
   pageUrl,
   type Locale,
   type PageId,
@@ -50,6 +53,12 @@ const canonical = seo && pageUrl(seo.page, lang);
         {alternates(seo.page).map(({ hreflang, href }) => (
           <link rel="alternate" hreflang={hreflang} href={href} />
         ))}
+        <link
+          rel="alternate"
+          type="text/markdown"
+          href={absoluteUrl(markdownPath(PAGES[seo.page][lang]))}
+        />
+        <link rel="describedby" href={absoluteUrl(LLMS_TXT)} />
         {seo.feed && (
           <link rel="alternate" type="application/rss+xml" href={absoluteUrl(FEEDS[lang])} />
         )}
