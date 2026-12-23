@@ -1,0 +1,15 @@
+{
+  "channel": {
+    "title": "Álvaro González Álvarez | Web Development Blog",
+    "link": "https://alvarogonzalezalvarez.com/blog/"
+  },
+  "items": [
+    {
+      "title": "Github Pages, Cloudflare and Google Domains: Epic Win",
+      "link": "https://alvarogonzalezalvarez.com/blog/github-pages-cloudflare-and-google-domains-epic-win/",
+      "guid": "https://alvarogonzalezalvarez.com/blog/github-pages-cloudflare-and-google-domains-epic-win/",
+      "pubDate": "Thu, 21 Jan 2016 18:13:05 +0000",
+      "category": "Web Technologies"
+    }
+  ]
+}
