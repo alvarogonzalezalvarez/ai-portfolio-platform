@@ -68,18 +68,12 @@ export function textBlocks(root: HTMLElement): string[] {
   return blocks;
 }
 
-/** Where `text` starts in `page` as whole words, at or after `from`, or -1. */
-function find(page: string, text: string, from: number): number {
-  const escaped = text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const pattern = new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, "gu");
-  pattern.lastIndex = from;
-  return pattern.exec(page)?.index ?? -1;
-}
-
 /**
  * Returns one message for each recorded text that the page lost without a reason, and for
- * each exception that is not properly explained. With `ordered`, the texts must also
- * appear in the recorded order.
+ * each exception that is not properly explained. Texts are compared as whole blocks and
+ * counted: a text recorded twice must be there twice, and a longer block does not hold it.
+ * One exception excuses one occurrence. With `ordered`, the blocks must also appear in the
+ * recorded order.
  */
 export function compareTexts(
   recorded: string[],
@@ -87,24 +81,30 @@ export function compareTexts(
   exceptions: TextException[],
   { ordered = false } = {},
 ): string[] {
-  const page = textBlocks(root).join(" ");
+  const page = textBlocks(root);
   const problems: string[] = [];
+  const unexplained = [...recorded];
 
   for (const { text, reason, replacement } of exceptions) {
     if (reason.trim() === "") problems.push(`Exception without a reason: ${text}`);
-    if (!recorded.includes(normalize(text))) problems.push(`Exception for no text: ${text}`);
-    if (replacement !== undefined && find(page, normalize(replacement), 0) === -1) {
+    const at = unexplained.indexOf(normalize(text));
+    if (at === -1) problems.push(`Exception for no text: ${text}`);
+    else unexplained.splice(at, 1);
+    if (replacement !== undefined && !page.includes(normalize(replacement))) {
       problems.push(`Missing replacement: ${replacement}`);
     }
   }
 
-  const excepted = new Set(exceptions.map(({ text }) => normalize(text)));
+  // Each block of the page stands for one recorded text only.
+  const used = new Set<number>();
   let from = 0;
-  for (const text of recorded) {
-    if (excepted.has(text)) continue;
-    const at = find(page, text, from);
+  for (const text of unexplained) {
+    const at = page.findIndex((block, i) => i >= from && !used.has(i) && block === text);
     if (at === -1) problems.push(`Missing${ordered ? " or out of order" : ""}: ${text}`);
-    else if (ordered) from = at + text.length;
+    else {
+      used.add(at);
+      if (ordered) from = at + 1;
+    }
   }
   return problems;
 }

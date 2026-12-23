@@ -114,5 +114,35 @@
     "text": "e-mail: alvaro@alvarogonzalezalvarez.com",
     "reason": "One contact address is published on every page.",
     "replacement": "e-mail: contact@alvarogonzalezalvarez.com"
+  },
+  {
+    "page": "home-en",
+    "text": "Contact Details",
+    "reason": "The previous page showed the contact details twice. They are now shown once, in the contact section."
+  },
+  {
+    "page": "home-en",
+    "text": "Álvaro González Álvarez",
+    "reason": "The previous page showed the contact details twice. They are now shown once, in the contact section."
+  },
+  {
+    "page": "home-en",
+    "text": "contact@alvarogonzalezalvarez.com",
+    "reason": "The previous page showed the contact details twice. They are now shown once, in the contact section."
+  },
+  {
+    "page": "home-es",
+    "text": "Detalles de Contacto",
+    "reason": "The previous page showed the contact details twice. They are now shown once, in the contact section."
+  },
+  {
+    "page": "home-es",
+    "text": "Álvaro González Álvarez",
+    "reason": "The previous page showed the contact details twice. They are now shown once, in the contact section."
+  },
+  {
+    "page": "home-es",
+    "text": "contact@alvarogonzalezalvarez.com",
+    "reason": "The previous page showed the contact details twice. They are now shown once, in the contact section."
   }
 ]
