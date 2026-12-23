@@ -9,9 +9,29 @@ export const DEFAULT_LOCALE: Locale = "en";
 /** Every indexable page, with its path in each language. */
 export const PAGES = {
   home: { en: "/", es: "/es/" },
+  blog: { en: "/blog/", es: "/es/blog/" },
+  "epic-win": {
+    en: "/blog/github-pages-cloudflare-and-google-domains-epic-win/",
+    es: "/es/blog/github-pages-cloudflare-y-google-domains-epic-win/",
+  },
 } as const satisfies Record<string, Record<Locale, `/${string}`>>;
 
 export type PageId = keyof typeof PAGES;
+
+/** The pages that are articles, each with its texts in `content/articles/<id>/`. */
+export const ARTICLE_IDS = ["epic-win"] as const satisfies readonly PageId[];
+export type ArticleId = (typeof ARTICLE_IDS)[number];
+
+/** The RSS feed of each language. A feed is not a page, so it is not in `PAGES`. */
+export const FEEDS = { en: "/blog/feed.xml", es: "/es/blog/feed.xml" } as const satisfies Record<
+  Locale,
+  `/${string}`
+>;
+
+/** Last part of the URL of a page, without slashes. */
+export function slugOf(page: PageId, locale: Locale): string {
+  return PAGES[page][locale].split("/").at(-2) ?? "";
+}
 
 export interface Alternate {
   hreflang: Locale | "x-default";

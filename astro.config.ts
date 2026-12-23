@@ -8,6 +8,12 @@ export default defineConfig({
   site: SITE_ORIGIN,
   output: "static",
   trailingSlash: "always",
+  markdown: {
+    // Its inline colours would not follow the light and dark schemes.
+    syntaxHighlight: false,
+    // The article has addresses that are examples: they must not become links.
+    gfm: false,
+  },
   integrations: [
     {
       name: "build-id",

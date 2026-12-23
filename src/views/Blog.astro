@@ -1,0 +1,59 @@
+---
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { getArticles, getAuthor, getBlogTexts } from "../content.ts";
+import { formatDate } from "../domain/dates.ts";
+import { AUTHOR_PREVIEW } from "../domain/preview.ts";
+import { PAGES, type Locale } from "../domain/routes.ts";
+import Base from "../layouts/Base.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { title, description, heading, subheading, recent } = await getBlogTexts(locale);
+const articles = await getArticles(locale);
+const author = await getAuthor();
+const seo = {
+  page: "blog",
+  description,
+  siteName: author.name,
+  preview: AUTHOR_PREVIEW,
+  feed: true,
+} as const;
+---
+
+<Base lang={locale} title={title} seo={seo}>
+  <SiteHeader page="blog" locale={locale} />
+  <main>
+    <h1>
+      {heading} <span class="subheading">{subheading}</span>
+    </h1>
+    <h2>{recent}</h2>
+    {articles.map(({ id, entry: { data } }) => (
+      <article>
+        <a href={PAGES[id][locale]}>
+          <img
+            src={data.image.src}
+            alt={data.title}
+            width={data.image.width}
+            height={data.image.height}
+          />
+        </a>
+        <p>
+          <time datetime={data.published.toISOString()}>{formatDate(data.published, locale)}</time>
+          {` • ${author.name}`}
+        </p>
+        <h3>
+          <a href={PAGES[id][locale]}>{data.title}</a>
+        </h3>
+        <p>{data.description}</p>
+      </article>
+    ))}
+    <p>
+      <a href={PAGES.home[locale]}>{author.shortName}</a>
+    </p>
+  </main>
+  <SiteFooter locale={locale} />
+</Base>

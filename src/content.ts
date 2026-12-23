@@ -1,10 +1,43 @@
-import { getEntry } from "astro:content";
-import type { Locale } from "./domain/routes.ts";
+import { getCollection, getEntry } from "astro:content";
+import { ARTICLE_IDS, type ArticleId, type Locale } from "./domain/routes.ts";
 
-export async function getPageTexts(page: string, locale: Locale) {
-  const entry = await getEntry("pages", `${page}/${locale}`);
-  if (!entry) throw new Error(`Missing content/pages/${page}/${locale}.md`);
+export async function getHomeTexts(locale: Locale) {
+  const entry = await getEntry("home", locale);
+  if (!entry) throw new Error(`Missing content/pages/home/${locale}.md`);
   return entry.data;
+}
+
+export async function getBlogTexts(locale: Locale) {
+  const entry = await getEntry("blog", locale);
+  if (!entry) throw new Error(`Missing content/pages/blog/${locale}.md`);
+  return entry.data;
+}
+
+export async function getResume(locale: Locale) {
+  const entry = await getEntry("resume", locale);
+  if (!entry) throw new Error(`Missing content/resume/${locale}.json`);
+  return entry.data;
+}
+
+export async function getProjects() {
+  const entries = await getCollection("projects");
+  return entries.map(({ data }) => data).toSorted((a, b) => a.order - b.order);
+}
+
+export async function getArticle(id: ArticleId, locale: Locale) {
+  const entry = await getEntry("articles", `${id}/${locale}`);
+  if (!entry) throw new Error(`Missing content/articles/${id}/${locale}.md`);
+  return entry;
+}
+
+/** Every article in a language, newest first. */
+export async function getArticles(locale: Locale) {
+  const articles = await Promise.all(
+    ARTICLE_IDS.map(async (id) => ({ id, entry: await getArticle(id, locale) })),
+  );
+  return articles.toSorted(
+    (a, b) => b.entry.data.published.getTime() - a.entry.data.published.getTime(),
+  );
 }
 
 export async function getAuthor() {

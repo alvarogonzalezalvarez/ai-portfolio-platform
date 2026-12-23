@@ -8,4 +8,72 @@ body {
   font-family: var(--font-body);
   font-size: var(--font-size-body);
   line-height: 1.6;
+
+  /* Long addresses and names must not widen a narrow window. */
+  overflow-wrap: anywhere;
+}
+
+body > * {
+  max-width: var(--width-content);
+  margin-inline: auto;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+section,
+footer {
+  margin-block-start: var(--space-section);
+}
+
+footer {
+  border-block-start: 1px solid var(--color-border);
+  color: var(--color-muted);
+  font-size: var(--font-size-small);
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-small);
+}
+
+.inline,
+.plain,
+.projects {
+  padding: 0;
+  list-style: none;
+}
+
+.inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-page);
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: var(--space-page);
+}
+
+.info {
+  color: var(--color-muted);
+}
+
+.portrait {
+  border-radius: 50%;
+}
+
+.subheading {
+  display: block;
+  color: var(--color-muted);
+  font-size: var(--font-size-body);
+}
+
+pre {
+  overflow-x: auto;
 }

@@ -6,3 +6,31 @@
 # Without these, Workers answers the index.html duplicates with a 307.
 /index.html     /        301
 /es/index.html  /es/     301
+# The URL variants of the blog pages, which Workers would answer with a 307.
+/blog                                                                  /blog/                                                       301
+/blog/index.html                                                       /blog/                                                       301
+/es/blog                                                               /es/blog/                                                    301
+/es/blog/index.html                                                    /es/blog/                                                    301
+/blog/github-pages-cloudflare-and-google-domains-epic-win              /blog/github-pages-cloudflare-and-google-domains-epic-win/   301
+/blog/github-pages-cloudflare-and-google-domains-epic-win/index.html   /blog/github-pages-cloudflare-and-google-domains-epic-win/   301
+/es/blog/github-pages-cloudflare-y-google-domains-epic-win             /es/blog/github-pages-cloudflare-y-google-domains-epic-win/  301
+/es/blog/github-pages-cloudflare-y-google-domains-epic-win/index.html  /es/blog/github-pages-cloudflare-y-google-domains-epic-win/  301
+# Blog pages of the previous site that have no content of their own.
+/blog/java/                                                            /blog/  301
+/blog/java                                                             /blog/  301
+/blog/java/index.html                                                  /blog/  301
+/blog/javascript/                                                      /blog/  301
+/blog/javascript                                                       /blog/  301
+/blog/javascript/index.html                                            /blog/  301
+/blog/web-technologies/                                                /blog/  301
+/blog/web-technologies                                                 /blog/  301
+/blog/web-technologies/index.html                                      /blog/  301
+/blog/websphere-commerce/                                              /blog/  301
+/blog/websphere-commerce                                               /blog/  301
+/blog/websphere-commerce/index.html                                    /blog/  301
+/blog/image-animation-to-shopping-cart-using-dojo/                     /blog/  301
+/blog/image-animation-to-shopping-cart-using-dojo                      /blog/  301
+/blog/image-animation-to-shopping-cart-using-dojo/index.html           /blog/  301
+/blog/deploying-a-jca-connector-in-websphere-commerce/                 /blog/  301
+/blog/deploying-a-jca-connector-in-websphere-commerce                  /blog/  301
+/blog/deploying-a-jca-connector-in-websphere-commerce/index.html       /blog/  301

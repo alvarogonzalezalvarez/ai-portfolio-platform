@@ -21,12 +21,14 @@ export async function get(path: string) {
     headers: { "User-Agent": "ai-portfolio-platform-contract" },
   });
   const location = response.headers.get("location");
+  const bytes = Buffer.from(await response.arrayBuffer());
   return {
     url,
     status: response.status,
     location: location === null ? null : new URL(location, url).href,
     robotsTag: response.headers.get("x-robots-tag"),
-    body: await response.text(),
+    body: bytes.toString("utf8"),
+    bytes,
   };
 }
 

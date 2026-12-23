@@ -1,0 +1,24 @@
+---
+import { getAuthor } from "../content.ts";
+import type { Locale } from "../domain/routes.ts";
+import { ui } from "../i18n/ui.ts";
+import ProfileLinks from "./ProfileLinks.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { name, email } = await getAuthor();
+---
+
+<footer id="footer">
+  <ProfileLinks locale={locale} />
+  <ul class="plain">
+    <li>&copy; Copyright</li>
+    <li>{name}</li>
+    <li>
+      {ui[locale].emailLabel}: <a href={`mailto:${email}`}>{email}</a>
+    </li>
+  </ul>
+</footer>

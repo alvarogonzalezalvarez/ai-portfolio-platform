@@ -1,0 +1,33 @@
+---
+import { PAGES, type Locale, type PageId } from "../domain/routes.ts";
+import { ui } from "../i18n/ui.ts";
+import LanguageSwitch from "./LanguageSwitch.astro";
+
+interface Props {
+  page: PageId;
+  locale: Locale;
+  /** Links of the main navigation. */
+  links?: { href: string; label: string }[];
+}
+
+const { page, locale } = Astro.props;
+const {
+  links = [
+    { href: PAGES.home[locale], label: ui[locale].homeLabel },
+    { href: PAGES.blog[locale], label: ui[locale].blogLabel },
+  ],
+} = Astro.props;
+---
+
+<header class="site-header">
+  <nav aria-label={ui[locale].mainNavLabel}>
+    <ul class="inline">
+      {links.map(({ href, label }) => (
+        <li>
+          <a href={href}>{label}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <LanguageSwitch page={page} current={locale} />
+</header>
