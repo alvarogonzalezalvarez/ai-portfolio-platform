@@ -21,6 +21,15 @@ it("moves the link of a project card inside its heading", () => {
   );
 });
 
+it("keeps a card address with a dollar sign or a space as it is", () => {
+  expect(body('<a href="https://example.com/?a=$1&b=$&"><h3>H</h3></a>')).toBe(
+    "### [H](https://example.com/?a=$1&b=$&)",
+  );
+  expect(body('<a href="https://example.com/a b"><h3>H</h3></a>')).toBe(
+    "### [H](<https://example.com/a b>)",
+  );
+});
+
 it("keeps nested emphasis", () => {
   expect(body("<p><strong><em>username</em>.github.io</strong></p>")).toBe(
     "***username*.github.io**",

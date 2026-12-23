@@ -73,8 +73,9 @@ it("lets crawlers reach every page, so that they can see the headers", async () 
 });
 
 it.each(REDIRECTS)("redirects %s to %s with a 301", async (from, to) => {
-  const { url, status, location } = await get(from);
+  const { url, status, location, link } = await get(from);
   expect({ url, status, location }).toEqual({ url, status: 301, location: new URL(to, base).href });
+  expect(canonicalOf(link), url).toBeNull();
 });
 
 it.each(NOT_REDIRECTED)("does not redirect %s", async (path) => {

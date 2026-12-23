@@ -21,11 +21,14 @@ turndown.escape = (text) => escapeMarkdown(text).replace(/<|&(?=#?\w+;)/g, "\\$&
 turndown.addRule("linkAroundHeading", {
   filter: (node) => node.nodeName === "A" && node.querySelector("h1,h2,h3,h4,h5,h6") !== null,
   replacement: (content, node) => {
-    const href = ("getAttribute" in node ? (node.getAttribute("href") ?? "") : "").replace(
-      /[<>()]/g,
-      "\\$&",
-    );
-    const linked = content.trim().replace(/^(#{1,6}) (.+)$/m, `$1 [$2](${href})`);
+    const address = "getAttribute" in node ? (node.getAttribute("href") ?? "") : "";
+    // The same escaping that Turndown gives the address of any other link.
+    const escaped = address.replace(/[<>()]/g, "\\$&");
+    const href = escaped.includes(" ") ? `<${escaped}>` : escaped;
+    // A function, so that a "$" in the address is not read as part of a pattern.
+    const linked = content
+      .trim()
+      .replace(/^(#{1,6}) (.+)$/m, (_, marks, text) => `${marks} [${text}](${href})`);
     return `\n\n${linked}\n\n`;
   },
 });
