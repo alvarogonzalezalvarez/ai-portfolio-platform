@@ -6,6 +6,13 @@ Defines what a visitor finds on the home pages: who the author is, their work hi
 
 ## ADDED Requirements
 
+### Requirement: Link to the blog
+Each home page SHALL have a visible link to the blog page in its own language.
+
+#### Scenario: From home to blog
+- **WHEN** a reader is on `/` or `/es/`
+- **THEN** its navigation has a link to `/blog/` or `/es/blog/`, respectively
+
 ### Requirement: Home page sections
 Each home page SHALL have, in this order, the sections about, resume, projects and contact. The resume SHALL cover work, certifications, education and skills.
 

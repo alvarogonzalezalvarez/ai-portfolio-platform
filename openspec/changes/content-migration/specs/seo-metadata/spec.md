@@ -24,10 +24,10 @@ Every indexable page SHALL declare the Open Graph type, title, description, URL,
 ## ADDED Requirements
 
 ### Requirement: Blog texts are preserved
-Until a later change updates them, the blog page and the 2016 article SHALL keep the title, meta description and `h1` that they had on the previous site.
+Until a later change updates them, `/blog/` and the 2016 article in English SHALL keep the title, meta description and `h1` that they had on the previous site.
 
 #### Scenario: Blog texts match the previous site
-- **WHEN** the blog page and the article are built
+- **WHEN** `/blog/` and the English article are built
 - **THEN** their title, meta description and `h1` equal the recorded texts of the previous site
 
 ### Requirement: Favicon
@@ -42,7 +42,7 @@ Every article SHALL include JSON-LD that describes it as an `Article` with its h
 
 #### Scenario: Article data matches the page
 - **WHEN** an article is built
-- **THEN** the headline, description, date and URL of its JSON-LD equal its `h1`, meta description, visible date and canonical URL
+- **THEN** the headline, description, date, URL and language of its JSON-LD equal its `h1`, meta description, visible date, canonical URL and declared language
 
 #### Scenario: Same author as the home page
 - **WHEN** the JSON-LD of an article and of the home page are compared
