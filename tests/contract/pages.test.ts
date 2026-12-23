@@ -1,7 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { LOCALES, PAGES, pageUrl, type PageId } from "../../src/domain/routes.ts";
-import { document, fileFor, htmlFiles, indexableFiles, isNoindex, urlOf } from "./dist.ts";
-import legacyHome from "./legacy-home.json" with { type: "json" };
+import { ARTICLE_IDS, LOCALES, PAGES, pageUrl, type PageId } from "../../src/domain/routes.ts";
+import {
+  document,
+  fileFor,
+  htmlFiles,
+  indexableFiles,
+  isNoindex,
+  isServed,
+  urlOf,
+} from "./dist.ts";
+import { article as previousArticle, PREVIOUS_PAGES } from "./previous.ts";
 
 const fileOf = (path: string) => fileFor(path).slice(1);
 
@@ -46,11 +54,27 @@ describe.each(versions)("$page page in $locale", ({ page, locale }) => {
   });
 
   it("describes itself to link previews", () => {
-    expect(content('meta[property="og:type"]')).toBe("website");
+    const isArticle = (ARTICLE_IDS as readonly PageId[]).includes(page);
+    expect(content('meta[property="og:type"]')).toBe(isArticle ? "article" : "website");
     expect(content('meta[property="og:title"]')).toBe(root.querySelector("title")?.text);
     expect(content('meta[property="og:description"]')).toBe(content('meta[name="description"]'));
     expect(content('meta[property="og:url"]')).toBe(pageUrl(page, locale));
     expect(content('meta[property="og:site_name"]')).toBeTruthy();
+    expect(content('meta[name="twitter:title"]')).toBe(content('meta[property="og:title"]'));
+    expect(content('meta[name="twitter:description"]')).toBe(
+      content('meta[property="og:description"]'),
+    );
+    expect(content('meta[name="twitter:card"]')).toMatch(/^summary(_large_image)?$/);
+    expect(content('meta[name="twitter:site"]')).toBe("@alvaro_gzz");
+    expect(content('meta[name="twitter:creator"]')).toBe("@alvaro_gzz");
+  });
+
+  it("has preview images on the domain that the site serves", () => {
+    for (const selector of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
+      const image = new URL(content(selector) ?? "");
+      expect(image.origin).toBe("https://alvarogonzalezalvarez.com");
+      expect(isServed(image.pathname)).toBe(true);
+    }
   });
 
   it("shows a link to its version in the other language, named in that language", () => {
@@ -62,14 +86,44 @@ describe.each(versions)("$page page in $locale", ({ page, locale }) => {
   });
 });
 
-it.each(LOCALES)("keeps the texts of the previous home page in %s", (locale) => {
-  const root = document(fileOf(PAGES.home[locale]));
-  const recorded = legacyHome[locale];
-  expect(root.querySelector("title")?.text).toBe(recorded.title);
-  expect(root.querySelector('meta[name="description"]')?.attributes["content"]).toBe(
-    recorded.description,
+describe.each(PREVIOUS_PAGES)("previews of $path", ({ path, recorded }) => {
+  const root = document(fileOf(path));
+  const content = (selector: string) => root.querySelector(selector)?.attributes["content"];
+  const meta: Record<string, string> = recorded.meta;
+
+  it("match the previous site", () => {
+    expect(content('meta[property="og:image"]')).toBe(meta["og:image"]);
+    // The previous article used the older name of the Twitter image.
+    expect(content('meta[name="twitter:image"]')).toBe(
+      meta["twitter:image"] ?? meta["twitter:image:src"],
+    );
+    for (const name of ["twitter:card", "twitter:site", "twitter:creator"]) {
+      expect(content(`meta[name="${name}"]`)).toBe(meta[name]);
+    }
+  });
+});
+
+it("declares the publication date and tag of an article", () => {
+  const root = document(fileOf(PAGES["epic-win"].en));
+  const content = (name: string) =>
+    root.querySelector(`meta[property="${name}"]`)?.attributes["content"] ?? "";
+  expect(new Date(content("article:published_time"))).toEqual(
+    new Date(previousArticle.meta["article:published_time"]),
   );
-  expect(root.querySelector("h1")?.text).toBe(recorded.heading);
+  expect(content("article:tag")).toBe(previousArticle.meta["article:tag"]);
+});
+
+it.each(htmlFiles)("declares /favicon.png as the only icon of %s", (file) => {
+  const icons = document(file).querySelectorAll('link[rel~="icon"]');
+  expect(icons.map((icon) => icon.getAttribute("href"))).toEqual(["/favicon.png"]);
+  expect(isServed("/favicon.png")).toBe(true);
+});
+
+it("has every page below /es/ in Spanish, and every other one in English", () => {
+  for (const file of indexableFiles) {
+    const expected = urlOf(file).pathname.startsWith("/es/") ? "es" : "en";
+    expect(document(file).querySelector("html")?.getAttribute("lang"), file).toBe(expected);
+  }
 });
 
 function alternatesOf(file: string): Record<string, string> {
@@ -81,11 +135,12 @@ function alternatesOf(file: string): Record<string, string> {
 }
 
 describe("language alternates", () => {
-  it.each(LOCALES)("lists both home pages and the default on %s", (locale) => {
-    expect(alternatesOf(fileOf(PAGES.home[locale]))).toEqual({
-      en: "https://alvarogonzalezalvarez.com/",
-      es: "https://alvarogonzalezalvarez.com/es/",
-      "x-default": "https://alvarogonzalezalvarez.com/",
+  it.each(versions)("lists both versions and the default on $page in $locale", (version) => {
+    const { en, es } = PAGES[version.page];
+    expect(alternatesOf(fileOf(PAGES[version.page][version.locale]))).toEqual({
+      en: `https://alvarogonzalezalvarez.com${en}`,
+      es: `https://alvarogonzalezalvarez.com${es}`,
+      "x-default": `https://alvarogonzalezalvarez.com${en}`,
     });
   });
 

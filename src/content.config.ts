@@ -4,13 +4,92 @@ import { z } from "astro/zod";
 
 const text = z.string().trim().min(1);
 
-const pages = defineCollection({
-  loader: glob({ base: "./content/pages", pattern: "**/*.md" }),
+const home = defineCollection({
+  loader: glob({ base: "./content/pages/home", pattern: "*.md" }),
   schema: z.strictObject({
     title: text,
     description: text,
     heading: text,
     introduction: text,
+    nav: z.strictObject({
+      home: text,
+      about: text,
+      resume: text,
+      projects: text,
+      contact: text,
+    }),
+    about: z.strictObject({ heading: text, paragraphs: z.array(text).min(1) }),
+    resume: z.strictObject({
+      heading: text,
+      work: text,
+      certifications: text,
+      education: text,
+      skills: text,
+    }),
+    projects: z.strictObject({ heading: text }),
+    contact: z.strictObject({ heading: text, lead: text, details: text }),
+  }),
+});
+
+const blog = defineCollection({
+  loader: glob({ base: "./content/pages/blog", pattern: "*.md" }),
+  schema: z.strictObject({
+    title: text,
+    description: text,
+    heading: text,
+    subheading: text,
+    recent: text,
+  }),
+});
+
+const image = z.strictObject({
+  src: z.string().startsWith("/"),
+  width: z.int().positive(),
+  height: z.int().positive(),
+});
+
+const articles = defineCollection({
+  loader: glob({ base: "./content/articles", pattern: "*/*.md" }),
+  schema: z.strictObject({
+    title: text,
+    description: text,
+    published: z.coerce.date(),
+    tag: text,
+    image,
+  }),
+});
+
+const resume = defineCollection({
+  loader: glob({ base: "./content/resume", pattern: "*.json" }),
+  schema: z.strictObject({
+    jobs: z.array(
+      z.strictObject({
+        title: text,
+        company: text,
+        period: text,
+        summary: text,
+        websites: z.array(text),
+        stack: z.array(z.strictObject({ title: text, items: z.array(text).min(1) })),
+      }),
+    ),
+    certifications: z.array(z.strictObject({ title: text, issuer: text, date: text })),
+    education: z.array(
+      z.strictObject({ institution: text, school: text, period: text, degree: text }),
+    ),
+    skills: z.array(text).min(1),
+  }),
+});
+
+const projects = defineCollection({
+  loader: file("./content/projects.json"),
+  schema: z.strictObject({
+    id: text,
+    // Collections have no order of their own.
+    order: z.int().nonnegative(),
+    name: text,
+    url: z.url(),
+    image,
+    type: z.strictObject({ en: text, es: text }),
   }),
 });
 
@@ -22,8 +101,9 @@ const person = defineCollection({
     jobTitle: text,
     locality: text,
     country: text,
+    email: z.email(),
     profiles: z.array(z.url()).min(1),
   }),
 });
 
-export const collections = { pages, person };
+export const collections = { home, blog, articles, resume, projects, person };

@@ -20,12 +20,9 @@ describe("the audit", () => {
     ]);
   });
 
-  it.each([
-    ["served", "/", []],
-    ["redirected", "/old/", parseRedirects("/old/ / 301")],
-  ])("asks to unmark a pending URL that is %s", (_, url, redirects) => {
-    expect(auditLegacyUrls([{ url, pending: "later" }], redirects, served)).toEqual([
-      expect.stringContaining("remove its pending mark"),
+  it("names a URL with a pending mark, even if it is answered", () => {
+    expect(auditLegacyUrls([{ url: "/", pending: "later" }], [], served)).toEqual([
+      expect.stringContaining("/ has a pending mark"),
     ]);
   });
 

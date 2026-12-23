@@ -17,40 +17,47 @@ export interface ProfilePageInput {
   description: string;
 }
 
-/**
- * Structured data of a page about the author. The `@id` values are the ones the
- * previous site published, so they keep naming the same things.
- */
-export function profilePageGraph({ author, locale, url, description }: ProfilePageInput) {
-  const home = absoluteUrl("/");
-  const personId = `${home}#person`;
-  const websiteId = `${home}#website`;
+const home = absoluteUrl("/");
+const personId = `${home}#person`;
+const websiteId = `${home}#website`;
 
+/**
+ * The author and the website, the same on every page that names them. The `@id` values
+ * are the ones the previous site published, so they keep naming the same things.
+ */
+function siteNodes(author: Author) {
+  return [
+    {
+      "@type": "Person",
+      "@id": personId,
+      name: author.name,
+      alternateName: author.shortName,
+      jobTitle: author.jobTitle,
+      url: home,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: author.locality,
+        addressCountry: author.country,
+      },
+      sameAs: author.profiles,
+    },
+    {
+      "@type": "WebSite",
+      "@id": websiteId,
+      url: home,
+      name: author.name,
+      alternateName: author.shortName,
+      inLanguage: [...LOCALES],
+    },
+  ];
+}
+
+/** Structured data of a page about the author. */
+export function profilePageGraph({ author, locale, url, description }: ProfilePageInput) {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Person",
-        "@id": personId,
-        name: author.name,
-        alternateName: author.shortName,
-        jobTitle: author.jobTitle,
-        url: home,
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: author.locality,
-          addressCountry: author.country,
-        },
-        sameAs: author.profiles,
-      },
-      {
-        "@type": "WebSite",
-        "@id": websiteId,
-        url: home,
-        name: author.name,
-        alternateName: author.shortName,
-        inLanguage: [...LOCALES],
-      },
+      ...siteNodes(author),
       {
         "@type": "ProfilePage",
         "@id": `${url}#webpage`,
@@ -60,6 +67,50 @@ export function profilePageGraph({ author, locale, url, description }: ProfilePa
         inLanguage: locale,
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": personId },
+      },
+    ],
+  };
+}
+
+export interface ArticleInput {
+  author: Author;
+  locale: Locale;
+  /** Canonical URL of the article. */
+  url: string;
+  headline: string;
+  description: string;
+  /** Absolute URL of its image. */
+  image: string;
+  published: Date;
+}
+
+/** Structured data of an article. It has not changed since it was published. */
+export function articleGraph({
+  author,
+  locale,
+  url,
+  headline,
+  description,
+  image,
+  published,
+}: ArticleInput) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      ...siteNodes(author),
+      {
+        "@type": "Article",
+        "@id": `${url}#article`,
+        url,
+        mainEntityOfPage: url,
+        headline,
+        description,
+        image,
+        datePublished: published.toISOString(),
+        dateModified: published.toISOString(),
+        inLanguage: locale,
+        isPartOf: { "@id": websiteId },
+        author: { "@id": personId },
       },
     ],
   };

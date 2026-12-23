@@ -1,0 +1,94 @@
+{
+  "jobs": [
+    {
+      "title": "Software Engineer | JavaScript, Java EE, WebSphere Commerce",
+      "company": "atSistemas | Inditex",
+      "period": "July 2015 - Present",
+      "summary": "Member of the E-Commerce Architecture team responsible for designing, managing and developing solutions for the e-commerce websites: Bershka, Lefties, Massimo Dutti, Oysho, Pull and Bear, Stradivarius, Uterqüe and Zara Home, owned by Inditex group.",
+      "websites": [
+        "https://www.bershka.com",
+        "https://www.lefties.com",
+        "https://www.massimodutti.com",
+        "https://www.oysho.com",
+        "https://www.pullandbear.com",
+        "https://www.stradivarius.com",
+        "https://www.uterque.com",
+        "https://www.zarahome.com"
+      ],
+      "stack": [
+        {
+          "title": "✔ Back End (Java EE):",
+          "items": ["IBM WebSphere Commerce 7"]
+        },
+        {
+          "title": "✔ Front End (JavaScript):",
+          "items": ["FreeMarker", "jQuery", "AngularJS"]
+        }
+      ]
+    },
+    {
+      "title": "Senior Software Developer | Java EE, JavaScript, WebSphere Commerce",
+      "company": "atSistemas | Privalia",
+      "period": "June 2012 - June 2015",
+      "summary": "Front-End and Back-End development for the three online fashion e-commerce websites: Haburi, Kolibri and Dress-for-less, owned by Privalia group.",
+      "websites": [
+        "http://www.haburi.com",
+        "http://www.dress-for-less.com",
+        "http://www.kolibrishop.com"
+      ],
+      "stack": [
+        {
+          "title": "✔ Back End (Java EE):",
+          "items": ["IBM WebSphere Commerce 7"]
+        },
+        {
+          "title": "✔ Front End (JavaScript):",
+          "items": ["Dojo Toolkit", "jQuery"]
+        }
+      ]
+    },
+    {
+      "title": "Java EE Developer",
+      "company": "Sadiel Desarrollo de Sistemas - Ayesa",
+      "period": "August 2008 - June 2012",
+      "summary": "Front-End and Back-End web application development for Generalitat de Catalunya, Diputación de Cádiz and Endesa (ENEL) among others.",
+      "websites": [],
+      "stack": [
+        {
+          "title": "✔ MVC Frameworks (Java EE):",
+          "items": [
+            "Spring",
+            "Struts",
+            "Struts 2",
+            "JavaServer Faces (JSF): RichFaces, IceFaces, etc.",
+            "Canigó"
+          ]
+        },
+        {
+          "title": "✔ Front End (JavaScript):",
+          "items": ["jQuery"]
+        },
+        {
+          "title": "✔ ORM Tools:",
+          "items": ["Hibernate", "Ibatis"]
+        }
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "title": "IBM Certified Application Developer - WebSphere Commerce V7.0",
+      "issuer": "IBM",
+      "date": "May 2014"
+    }
+  ],
+  "education": [
+    {
+      "institution": "University of Cádiz",
+      "school": "Escuela Superior de Ingeniería de Cádiz",
+      "period": "2004 - 2008",
+      "degree": "Technical Engineer in Computer Systems, specializing in Software Engineering."
+    }
+  ],
+  "skills": ["IBM WebSphere Commerce", "Java", "Spring MVC", "HTML", "JavaScript", "CSS", "SQL"]
+}

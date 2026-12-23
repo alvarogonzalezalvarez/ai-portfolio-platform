@@ -1,0 +1,16 @@
+---
+import { ARTICLE_IDS, slugOf, type ArticleId } from "../../../domain/routes.ts";
+import Article from "../../../views/Article.astro";
+
+export function getStaticPaths() {
+  return ARTICLE_IDS.map((id) => ({ params: { slug: slugOf(id, "es") }, props: { id } }));
+}
+
+interface Props {
+  id: ArticleId;
+}
+
+const { id } = Astro.props;
+---
+
+<Article id={id} locale="es" />

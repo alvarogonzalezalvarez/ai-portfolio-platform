@@ -35,7 +35,8 @@ it.each(files)("serves $path with the content of $file", async ({ file, path }) 
   const answer = await get(path);
   const { url, status } = answer;
   expect({ url, status, robotsTag: answer.robotsTag }).toEqual({ url, status: 200, robotsTag });
-  expect(answer.body, url).toBe(readFileSync(join(DIST, file), "utf8"));
+  // Bytes: comparing images as text could hide a difference.
+  expect(answer.bytes.equals(readFileSync(join(DIST, file))), url).toBe(true);
 });
 
 it("lets crawlers reach every page, so that they can see the headers", async () => {
@@ -55,10 +56,15 @@ it.each(NOT_REDIRECTED)("does not redirect %s", async (path) => {
 });
 
 describe("unknown URLs", () => {
-  it.each(["/does-not-exist", "/does-not-exist/", "/es/no-existe", "/es/no-existe/"])(
-    "answers %s with the error page and status 404",
-    expectErrorPage,
-  );
+  it.each([
+    "/does-not-exist",
+    "/does-not-exist/",
+    "/es/no-existe",
+    "/es/no-existe/",
+    "/blog/does-not-exist/",
+    "/blog/java/does-not-exist/",
+    "/es/blog/does-not-exist/",
+  ])("answers %s with the error page and status 404", expectErrorPage);
 
   it.each(PRIVATE)("keeps %s private", (file) => expectErrorPage(`/${file}`));
 });

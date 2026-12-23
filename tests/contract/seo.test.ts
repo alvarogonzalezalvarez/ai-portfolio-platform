@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { formatDate } from "../../src/domain/dates.ts";
+import { ARTICLE_IDS, LOCALES, PAGES } from "../../src/domain/routes.ts";
 import { document, indexableFiles, read } from "./dist.ts";
 
 interface Node {
@@ -57,6 +59,43 @@ function sharedNodes(file: string): Node[] {
 
 it("gives the author and the website the same data in every language", () => {
   expect(sharedNodes("es/index.html")).toEqual(sharedNodes("index.html"));
+});
+
+function personOf(file: string): Node | undefined {
+  return graphOf(file).find((node) => node["@type"] === "Person");
+}
+
+const articleVersions = ARTICLE_IDS.flatMap((id) =>
+  LOCALES.map((locale) => ({ file: `${PAGES[id][locale].slice(1)}index.html`, locale })),
+);
+
+describe.each(articleVersions)("structured data of $file", ({ file, locale }) => {
+  const graph = graphOf(file);
+  const article = graph.find((node) => node["@type"] === "Article");
+  const root = document(file);
+  const attribute = (selector: string, name: string) =>
+    root.querySelector(selector)?.getAttribute(name);
+
+  it("matches the page", () => {
+    const published = attribute("main time", "datetime") ?? "";
+    expect(article).toMatchObject({
+      headline: root.querySelector("h1")?.text,
+      description: attribute('meta[name="description"]', "content"),
+      image: attribute('meta[property="og:image"]', "content"),
+      datePublished: published,
+      dateModified: published,
+      url: attribute('link[rel="canonical"]', "href"),
+      inLanguage: attribute("html", "lang"),
+    });
+    expect(root.querySelector("main time")?.text).toBe(formatDate(new Date(published), locale));
+  });
+
+  it("names the author of the home page, and resolves every reference", () => {
+    expect(article).toMatchObject({ author: { "@id": `${origin}/#person` } });
+    expect(personOf(file)).toEqual(personOf("index.html"));
+    const ids = graph.map((node) => node["@id"]);
+    expect(references(graph).filter((id) => !ids.includes(id))).toEqual([]);
+  });
 });
 
 it("lists in the sitemap exactly the canonical URLs of the indexable pages", () => {

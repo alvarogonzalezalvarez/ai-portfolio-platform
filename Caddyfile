@@ -26,6 +26,12 @@
 	@es_index vars_regexp es_index {uri} ^/es/index\.html(\?.*)?$
 	redir @es_index /es/{re.es_index.1} 301
 
+	@variant vars_regexp variant {uri} ^/(blog|es/blog|blog/github-pages-cloudflare-and-google-domains-epic-win|es/blog/github-pages-cloudflare-y-google-domains-epic-win)(/index\.html)?(\?.*)?$
+	redir @variant /{re.variant.1}/{re.variant.3} 301
+
+	@retired vars_regexp retired {uri} ^/blog/(java|javascript|web-technologies|websphere-commerce|image-animation-to-shopping-cart-using-dojo|deploying-a-jca-connector-in-websphere-commerce)(/(index\.html)?)?(\?.*)?$
+	redir @retired /blog/{re.retired.4} 301
+
 	file_server {
 		hide _redirects _headers
 	}

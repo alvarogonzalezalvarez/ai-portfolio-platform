@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { profilePageGraph, serializeJsonLd } from "../../src/domain/jsonld.ts";
+import { articleGraph, profilePageGraph, serializeJsonLd } from "../../src/domain/jsonld.ts";
 
 const author = {
   name: "Full Name",
@@ -18,6 +18,26 @@ it("identifies the page by its URL and the author and website by the site root",
     "https://alvarogonzalezalvarez.com/#website",
     `${url}#webpage`,
   ]);
+});
+
+it("gives an article the same author node as the profile page", () => {
+  const url = "https://alvarogonzalezalvarez.com/blog/post/";
+  const article = articleGraph({
+    author,
+    locale: "en",
+    url,
+    headline: "Headline",
+    description: "Text",
+    image: "https://alvarogonzalezalvarez.com/image.png",
+    published: new Date("2016-01-21T18:13:05Z"),
+  })["@graph"];
+  const profile = profilePageGraph({ author, locale: "en", url, description: "Text" })["@graph"];
+  expect(article.slice(0, 2)).toEqual(profile.slice(0, 2));
+  expect(article[2]).toMatchObject({
+    "@type": "Article",
+    author: { "@id": "https://alvarogonzalezalvarez.com/#person" },
+    datePublished: "2016-01-21T18:13:05.000Z",
+  });
 });
 
 it("cannot close the script element that holds it", () => {

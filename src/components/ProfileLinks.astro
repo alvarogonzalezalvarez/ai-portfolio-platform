@@ -1,0 +1,31 @@
+---
+import { getAuthor } from "../content.ts";
+import type { Locale } from "../domain/routes.ts";
+import { ui } from "../i18n/ui.ts";
+
+interface Props {
+  locale: Locale;
+}
+
+const NAMES: Record<string, string> = {
+  "www.linkedin.com": "LinkedIn",
+  "github.com": "GitHub",
+  "x.com": "X",
+};
+
+const { locale } = Astro.props;
+const { profiles } = await getAuthor();
+const links = profiles.map((href) => {
+  const name = NAMES[new URL(href).hostname];
+  if (!name) throw new Error(`No name for the profile ${href}`);
+  return { href, name };
+});
+---
+
+<ul class="inline" aria-label={ui[locale].profilesLabel}>
+  {links.map(({ href, name }) => (
+    <li>
+      <a href={href}>{name}</a>
+    </li>
+  ))}
+</ul>

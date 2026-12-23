@@ -1,8 +1,12 @@
 ---
-import LanguageSwitch from "../components/LanguageSwitch.astro";
-import { getAuthor, getPageTexts } from "../content.ts";
+import ProfileLinks from "../components/ProfileLinks.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { getAuthor, getHomeTexts, getProjects, getResume } from "../content.ts";
 import { profilePageGraph, serializeJsonLd } from "../domain/jsonld.ts";
-import { pageUrl, type Locale } from "../domain/routes.ts";
+import { AUTHOR_PREVIEW } from "../domain/preview.ts";
+import { PAGES, pageUrl, type Locale } from "../domain/routes.ts";
+import { ui } from "../i18n/ui.ts";
 import Base from "../layouts/Base.astro";
 
 interface Props {
@@ -10,18 +14,133 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const { title, description, heading, introduction } = await getPageTexts("home", locale);
+const texts = await getHomeTexts(locale);
+const resume = await getResume(locale);
+const projects = await getProjects();
 const author = await getAuthor();
+const { title, description, nav } = texts;
 const jsonLd = profilePageGraph({ author, locale, url: pageUrl("home", locale), description });
+const links = [
+  { href: "#home", label: nav.home },
+  { href: "#about", label: nav.about },
+  { href: "#resume", label: nav.resume },
+  { href: "#portfolio", label: nav.projects },
+  { href: "#contact", label: nav.contact },
+  { href: PAGES.blog[locale], label: ui[locale].blogLabel },
+];
+const seo = { page: "home", description, siteName: author.name, preview: AUTHOR_PREVIEW } as const;
 ---
 
-<Base lang={locale} title={title} seo={{ page: "home", description, siteName: author.name }}>
+<Base lang={locale} title={title} seo={seo}>
   <script is:inline slot="head" type="application/ld+json" set:html={serializeJsonLd(jsonLd)} />
-  <header>
-    <LanguageSwitch page="home" current={locale} />
-  </header>
+  <SiteHeader page="home" locale={locale} links={links} />
   <main>
-    <h1>{heading}</h1>
-    <p>{introduction}</p>
+    <section id="home">
+      <h1>{texts.heading}</h1>
+      <p>{texts.introduction}</p>
+      <ProfileLinks locale={locale} />
+    </section>
+
+    <section id="about">
+      <h2>{texts.about.heading}</h2>
+      <img
+        class="portrait"
+        src="/images/alvaro-gonzalez-alvarez.jpg"
+        alt={author.name}
+        width="256"
+        height="256"
+      />
+      {texts.about.paragraphs.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
+    </section>
+
+    <section id="resume">
+      <h2>{texts.resume.heading}</h2>
+
+      <h3>{texts.resume.work}</h3>
+      {resume.jobs.map((job) => (
+        <article>
+          <h4>{job.title}</h4>
+          <p class="info">{`${job.company} • ${job.period}`}</p>
+          <p>{job.summary}</p>
+          {job.websites.length > 0 && (
+            <ul>
+              {job.websites.map((website) => (
+                <li>{website}</li>
+              ))}
+            </ul>
+          )}
+          {job.stack.map((group) => (
+            <>
+              <p>{group.title}</p>
+              <ul>
+                {group.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </>
+          ))}
+        </article>
+      ))}
+
+      <h3>{texts.resume.certifications}</h3>
+      {resume.certifications.map((certification) => (
+        <article>
+          <h4>{certification.title}</h4>
+          <p class="info">{`${certification.issuer} • ${certification.date}`}</p>
+        </article>
+      ))}
+
+      <h3>{texts.resume.education}</h3>
+      {resume.education.map((education) => (
+        <article>
+          <h4>{education.institution}</h4>
+          <p class="info">{`${education.school} • ${education.period}`}</p>
+          <p>{education.degree}</p>
+        </article>
+      ))}
+
+      <h3>{texts.resume.skills}</h3>
+      <ul>
+        {resume.skills.map((skill) => (
+          <li>{skill}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="portfolio">
+      <h2>{texts.projects.heading}</h2>
+      <ul class="projects">
+        {projects.map((project) => (
+          <li>
+            <a href={project.url}>
+              <img
+                src={project.image.src}
+                alt={project.name}
+                width={project.image.width}
+                height={project.image.height}
+                loading="lazy"
+              />
+              <h3>{project.name}</h3>
+            </a>
+            <p>{project.type[locale]}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="contact">
+      <h2>{texts.contact.heading}</h2>
+      <p>{texts.contact.lead}</p>
+      <h3>{texts.contact.details}</h3>
+      <p>
+        {author.name}
+        <br />
+        <a href={`mailto:${author.email}`}>{author.email}</a>
+      </p>
+      <ProfileLinks locale={locale} />
+    </section>
   </main>
+  <SiteFooter locale={locale} />
 </Base>

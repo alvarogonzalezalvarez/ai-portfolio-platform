@@ -1,12 +1,35 @@
 ---
-import { alternates, pageUrl, type Locale, type PageId } from "../domain/routes.ts";
+import {
+  absoluteUrl,
+  alternates,
+  FEEDS,
+  pageUrl,
+  type Locale,
+  type PageId,
+} from "../domain/routes.ts";
+import { TWITTER_HANDLE } from "../domain/site.ts";
 import "../styles/global.css";
+
+/** What a link preview shows of a page, as site paths. */
+export interface Preview {
+  image: string;
+  twitterImage: string;
+  card: "summary" | "summary_large_image";
+}
 
 /** A page without `seo` asks not to be indexed and declares no URL of its own. */
 interface Props {
   lang: Locale;
   title: string;
-  seo?: { page: PageId; description: string; siteName: string };
+  seo?: {
+    page: PageId;
+    description: string;
+    siteName: string;
+    preview: Preview;
+    article?: { published: Date; tag: string };
+    /** Offers the feed of the language to readers. */
+    feed?: boolean;
+  };
 }
 
 const { lang, title, seo } = Astro.props;
@@ -19,6 +42,7 @@ const canonical = seo && pageUrl(seo.page, lang);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <link rel="icon" href="/favicon.png" type="image/png" />
     {seo ? (
       <>
         <meta name="description" content={seo.description} />
@@ -26,11 +50,27 @@ const canonical = seo && pageUrl(seo.page, lang);
         {alternates(seo.page).map(({ hreflang, href }) => (
           <link rel="alternate" hreflang={hreflang} href={href} />
         ))}
-        <meta property="og:type" content="website" />
+        {seo.feed && (
+          <link rel="alternate" type="application/rss+xml" href={absoluteUrl(FEEDS[lang])} />
+        )}
+        <meta property="og:type" content={seo.article ? "article" : "website"} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={seo.description} />
         <meta property="og:url" content={canonical} />
         <meta property="og:site_name" content={seo.siteName} />
+        <meta property="og:image" content={absoluteUrl(seo.preview.image)} />
+        {seo.article && (
+          <>
+            <meta property="article:published_time" content={seo.article.published.toISOString()} />
+            <meta property="article:tag" content={seo.article.tag} />
+          </>
+        )}
+        <meta name="twitter:card" content={seo.preview.card} />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={seo.description} />
+        <meta name="twitter:image" content={absoluteUrl(seo.preview.twitterImage)} />
+        <meta name="twitter:site" content={TWITTER_HANDLE} />
+        <meta name="twitter:creator" content={TWITTER_HANDLE} />
       </>
     ) : (
       <meta name="robots" content="noindex" />

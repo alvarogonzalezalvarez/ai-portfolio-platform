@@ -1,0 +1,57 @@
+---
+import { render } from "astro:content";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { getArticle, getAuthor } from "../content.ts";
+import { formatDate } from "../domain/dates.ts";
+import { articleGraph, serializeJsonLd } from "../domain/jsonld.ts";
+import { absoluteUrl, PAGES, pageUrl, type ArticleId, type Locale } from "../domain/routes.ts";
+import Base from "../layouts/Base.astro";
+
+interface Props {
+  id: ArticleId;
+  locale: Locale;
+}
+
+const { id, locale } = Astro.props;
+const entry = await getArticle(id, locale);
+const { title, description, published, tag, image } = entry.data;
+const { Content } = await render(entry);
+const author = await getAuthor();
+const jsonLd = articleGraph({
+  author,
+  locale,
+  url: pageUrl(id, locale),
+  headline: title,
+  description,
+  image: absoluteUrl(image.src),
+  published,
+});
+const seo = {
+  page: id,
+  description,
+  siteName: author.name,
+  preview: { image: image.src, twitterImage: image.src, card: "summary_large_image" },
+  article: { published, tag },
+  feed: true,
+} as const;
+---
+
+<Base lang={locale} title={title} seo={seo}>
+  <script is:inline slot="head" type="application/ld+json" set:html={serializeJsonLd(jsonLd)} />
+  <SiteHeader page={id} locale={locale} />
+  <main>
+    <article>
+      <h1>{title}</h1>
+      <p>
+        <time datetime={published.toISOString()}>{formatDate(published, locale)}</time>
+        {` • ${author.name}`}
+      </p>
+      <Content />
+    </article>
+    <p>
+      <a href={PAGES.home[locale]}>{author.shortName}</a>
+    </p>
+  </main>
+  <SiteFooter locale={locale} />
+</Base>
