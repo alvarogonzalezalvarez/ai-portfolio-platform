@@ -1,53 +1,29 @@
 # Spec Delta
 
-## RENAMED Requirements
+## ADDED Requirements
 
-- FROM: `### Requirement: Every page exists in every language`
-- TO: `### Requirement: Languages of each page`
+### Requirement: Language of the URL
+Every Spanish page SHALL have its URL below `/es/`, and every other indexable page SHALL be in English. The last part of an article URL SHALL be written in the language of the article.
 
-## MODIFIED Requirements
-
-### Requirement: Languages of each page
-The site SHALL publish each indexable page in English and in Spanish, except the blog, which SHALL be published only in English.
-
-#### Scenario: Missing version
-- **WHEN** an indexable page outside `/blog/` exists in only one language
-- **THEN** verification fails and names the page
-
-#### Scenario: Missing interface text
-- **WHEN** an interface text has no translation in one of the languages
-- **THEN** verification fails before the site is built
-
-#### Scenario: Blog in English
+#### Scenario: Language matches the URL
 - **WHEN** the site is built
-- **THEN** every page below `/blog/` declares `en` as its language, and no page exists below `/es/blog/`
+- **THEN** every indexable page below `/es/` declares `es`, and every other one declares `en`
 
-### Requirement: Language alternates
-Every indexable page that exists in several languages SHALL list the absolute URL of each of its language versions, itself included, and the English version as the default for other languages. A page that exists in one language SHALL list no language alternate.
+#### Scenario: Translated article URL
+- **WHEN** the English article is at `/blog/github-pages-cloudflare-and-google-domains-epic-win/`
+- **THEN** its Spanish version is at `/es/blog/github-pages-cloudflare-y-google-domains-epic-win/`
 
-#### Scenario: Alternates of a page
-- **WHEN** `/` or `/es/` is built
-- **THEN** it lists `/` for `en`, `/es/` for `es` and `/` for `x-default`, as absolute URLs
+### Requirement: Switch to the same page
+The language switch and the language alternates of a page SHALL lead to the same page in the other language, not to its home page.
 
-#### Scenario: Reciprocal alternates
-- **WHEN** a page lists another page as its version in a language
-- **THEN** that page exists and lists the first one back
+#### Scenario: Switch on the blog page
+- **WHEN** a reader follows the language switch on `/blog/` or `/es/blog/`
+- **THEN** they reach `/es/blog/` or `/blog/`, respectively
 
-#### Scenario: Page in one language
-- **WHEN** a blog page is built
-- **THEN** it has no `hreflang` alternate
+#### Scenario: Switch on an article
+- **WHEN** a reader follows the language switch on either version of the article
+- **THEN** they reach the other version, at its own URL
 
-### Requirement: Language switch
-Every indexable page that exists in several languages SHALL have a visible link to its version in the other language. The link SHALL be written in that language and work without JavaScript.
-
-#### Scenario: Switch to Spanish
-- **WHEN** a reader is on `/`
-- **THEN** the page has a link named "Español", marked as Spanish, that leads to `/es/`
-
-#### Scenario: Switch to English
-- **WHEN** a reader is on `/es/`
-- **THEN** the page has a link named "English", marked as English, that leads to `/`
-
-#### Scenario: No switch without a translation
-- **WHEN** a blog page is built
-- **THEN** it has no language switch
+#### Scenario: Alternates of an article
+- **WHEN** either version of the article is built
+- **THEN** it lists the English URL for `en` and `x-default`, and the Spanish URL for `es`, as absolute URLs

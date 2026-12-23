@@ -14,15 +14,16 @@
 ## 3. Home pages
 
 - [ ] 3.1 Add the content collections for the resume, the projects and the section texts in both languages, and the email address. Check: removing a required field makes `pnpm build` fail.
-- [ ] 3.2 Add the sections, the section navigation, the contact link and the footer. Check: contract tests for every scenario of `home-page`, with the recorded texts of both languages.
+- [ ] 3.2 Add the sections, the navigation with its sections and the blog link, the contact link and the footer. Check: contract tests for every scenario of `home-page`, with the recorded texts of both languages.
 - [ ] 3.3 Add the layout styles with the existing tokens. Check: `pnpm test:browser` passes on both home pages.
 
 ## 4. Blog
 
-- [ ] 4.1 Let a page exist in one language: routes, alternates, sitemap, language switch and the checks that list pages. Check: unit tests, and contract tests for every scenario of `i18n`.
+- [ ] 4.1 Add the blog page and the article to the routes in both languages, with the translated Spanish URL. Check: unit tests for their alternates, and contract tests for every scenario of `i18n` once 4.4 is done.
 - [ ] 4.2 Add the `articles` collection and the article as Markdown, with real headings and sized images. Check: contract tests for the migrated article, with its recorded texts.
-- [ ] 4.3 Add `/blog/`. Check: contract tests for the blog page and for the preserved blog texts.
-- [ ] 4.4 Add `/blog/feed.xml` and its discovery link. Check: contract tests parse it and compare it with the recorded data. Two builds give the same file.
+- [ ] 4.3 Translate the article into Spanish without adding facts. Check: contract test that compares the structure, links, images and date of both versions.
+- [ ] 4.4 Add `/blog/` and `/es/blog/`, with the links back to the home pages. Check: contract tests for the blog page in both languages, for the way back and for the preserved blog texts.
+- [ ] 4.5 Add both feeds and their discovery links. Check: contract tests parse them and compare the English one with the recorded data. Two builds give the same files.
 
 ## 5. Metadata
 
@@ -41,6 +42,7 @@
 
 ## Workflow follow-up
 
+- In the summary for the author, give the Spanish texts to review: the article and the title, description and `h1` of `/es/blog/`.
 - Review the change against its specs in a clean context.
 - If the author has the Search Console export by then, review it with the list in `proposal.md` before archiving.
-- Archive the change and remove only step 2 from the roadmap. Unless its export is done, keep step 1, and add to step 5 (domain switch) a link to the Search Console list in the archived proposal, so that the review happens before the domain switch.
+- Archive the change and remove only the content migration from the roadmap. Unless its export is done, keep the search baseline, and add to the domain switch a link to the Search Console list in the archived proposal, so that the review happens before the domain switch.
