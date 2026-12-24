@@ -632,8 +632,14 @@ main:has(> .deep:last-child) + .site-footer::before {
   max-width: var(--width-text);
 }
 
+/* These start where the text of the article does. */
+.reading.ruled,
+article > .masthead {
+  padding-inline-start: max(var(--space-page), 50% - var(--width-text) / 2);
+}
+
 .reading.ruled {
-  padding-inline: max(var(--space-page), 50% - var(--width-text) / 2);
+  padding-inline-end: max(var(--space-page), 50% - var(--width-text) / 2);
 }
 
 .prose h2 {
