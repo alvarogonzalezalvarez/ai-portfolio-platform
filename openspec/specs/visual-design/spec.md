@@ -94,7 +94,11 @@ The paragraphs of an article SHALL have at most 80 characters per line on averag
 
 #### Scenario: Centred content
 - **WHEN** an article is opened at 768, 1280 or 1920 pixels wide
-- **THEN** its paragraphs, headings, images and code are centred in the window
+- **THEN** the paragraphs, headings, images and code below its header are centred in the window
+
+#### Scenario: Title of an article
+- **WHEN** an article is opened at 412, 768, 960, 1280 or 1920 pixels wide
+- **THEN** its title and its date start at the same distance from the left of the window as its text
 
 ### Requirement: Menu always at hand
 The header with the menu SHALL stay at the top of the window while the visitor scrolls, and SHALL NOT cover the title of a section opened from it. In a window lower than 480 pixels or narrower than 320 it SHALL scroll with the page, so that it does not hide the content; both limits grow with the font size set in the browser. The page SHALL glide to the section, except for a visitor whose system asks for less motion.
