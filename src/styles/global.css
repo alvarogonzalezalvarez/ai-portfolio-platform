@@ -212,6 +212,30 @@ img {
   color: var(--color-text);
 }
 
+/* One below the other on a phone, where the menu needs two lines too. */
+.languages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-tiny) var(--space-medium);
+  padding: 0;
+  list-style: none;
+}
+
+.languages a {
+  color: var(--color-muted);
+}
+
+.languages [aria-current] {
+  border-block-end: 2px solid var(--color-accent);
+  font-weight: 600;
+}
+
+@media (width >= 40rem) {
+  .languages {
+    flex-direction: row;
+  }
+}
+
 .site-footer {
   padding: var(--space-large) var(--space-gutter);
   color: var(--color-muted);
@@ -228,6 +252,15 @@ main:has(> .deep:last-child) + .site-footer::before {
   margin-block-end: var(--space-page);
   border-block-start: 1px solid var(--color-line);
   content: "";
+}
+
+/* The name goes on after the "Copyright", and the address stands apart. */
+.site-footer .plain {
+  column-gap: var(--space-tiny);
+}
+
+.site-footer .address {
+  margin-inline-start: var(--space-page);
 }
 
 .site-footer ul {

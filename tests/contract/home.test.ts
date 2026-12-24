@@ -112,6 +112,12 @@ describe.each(HOMES)("home page in $locale", (home) => {
     expect(root.querySelectorAll("form")).toEqual([]);
   });
 
+  it("does not repeat the contact details in the footer", () => {
+    const footer = root.querySelector("#footer");
+    expect(footer?.text).toContain("© Copyright");
+    expect(footer?.querySelectorAll("a")).toEqual([]);
+  });
+
   it("links to every profile of its structured data, by name", () => {
     const data = root.querySelector('script[type="application/ld+json"]')?.rawText ?? "";
     const profiles = [...data.matchAll(/"sameAs":\[([^\]]*)\]/g)].flatMap(([, list = ""]) =>

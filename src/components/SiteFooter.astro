@@ -6,19 +6,23 @@ import ProfileLinks from "./ProfileLinks.astro";
 
 interface Props {
   locale: Locale;
+  /** For a page that already shows the profiles and the email address right above. */
+  brief?: boolean;
 }
 
-const { locale } = Astro.props;
+const { locale, brief = false } = Astro.props;
 const { name, email } = await getAuthor();
 ---
 
 <footer id="footer" class="site-footer deep">
-  <ProfileLinks locale={locale} />
+  {!brief && <ProfileLinks locale={locale} />}
   <ul class="plain">
     <li>&copy; Copyright</li>
     <li>{name}</li>
-    <li>
-      {ui[locale].emailLabel}: <a href={`mailto:${email}`}>{email}</a>
-    </li>
+    {!brief && (
+      <li class="address">
+        {ui[locale].emailLabel}: <a href={`mailto:${email}`}>{email}</a>
+      </li>
+    )}
   </ul>
 </footer>

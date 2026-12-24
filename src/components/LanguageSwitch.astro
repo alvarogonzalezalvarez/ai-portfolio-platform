@@ -11,9 +11,17 @@ const { page, current } = Astro.props;
 ---
 
 <nav aria-label={ui[current].languageSwitchLabel}>
-  {LOCALES.filter((locale) => locale !== current).map((locale) => (
-    <a href={PAGES[page][locale]} hreflang={locale} lang={locale}>
-      {ui[locale].languageName}
-    </a>
-  ))}
+  <ul class="languages">
+    {LOCALES.map((locale) => (
+      <li lang={locale}>
+        {locale === current ? (
+          <span aria-current="true">{ui[locale].languageName}</span>
+        ) : (
+          <a href={PAGES[page][locale]} hreflang={locale} lang={locale}>
+            {ui[locale].languageName}
+          </a>
+        )}
+      </li>
+    ))}
+  </ul>
 </nav>

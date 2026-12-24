@@ -25,5 +25,4 @@ projects:
 contact:
   heading: "Get In Touch"
   lead: "Please feel free to contact me at any time by email. You can also connect with me on social media."
-  details: "Contact Details"
 ---
