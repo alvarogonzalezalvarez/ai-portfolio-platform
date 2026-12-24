@@ -40,11 +40,11 @@ Until a later change updates them, the home pages SHALL keep the texts of the pr
 - **THEN** verification fails and names the text
 
 ### Requirement: Projects
-The projects section SHALL show each project of the previous site with its name, type, image and link.
+The projects section SHALL show each project of the previous site whose own site still works, with its name, type, image and link.
 
 #### Scenario: Project list
 - **WHEN** a home page is built
-- **THEN** it lists the ten projects of the previous site in the same order, with the same links, and each image has the name of its project as alternative text or next to it
+- **THEN** it lists the projects of the previous site, except Haburi and Uterqüe, in the same order, with the same links, and each image has the name of its project as alternative text or next to it
 
 ### Requirement: Contact without a form
 Each home page SHALL show the contact email address as a link that opens an email, and links to the author's public profiles. It SHALL NOT have a form. Its footer, right below, SHALL NOT repeat the address or the profiles.
