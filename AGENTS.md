@@ -56,6 +56,6 @@ The host checks need a fresh `pnpm build`; all but `test:worker` also need Docke
 - HTTP contract on the local container: `pnpm test:container`
 - HTTP contract on a local Worker: `pnpm test:worker`
 - HTTP contract on a running address: `BASE_URL=<url> pnpm test:http`
-- Accessibility and 320-pixel width: `pnpm test:browser`
+- Accessibility, design and widths: `pnpm test:browser`
 - Lighthouse scores: `pnpm test:lighthouse`
 - Browser for the last two, once per Playwright version: `pnpm exec playwright install chromium`
