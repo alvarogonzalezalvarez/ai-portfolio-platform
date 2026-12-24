@@ -91,7 +91,67 @@ for (const path of HOMES) {
   }
 }
 
+for (const path of HOMES) {
+  for (const width of [412, 1280]) {
+    test(`${path} keeps the menu at hand at ${width} pixels`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(path);
+      for (const section of SECTIONS) {
+        // Without scrolling back: the link is where the visitor is.
+        const link = page.locator(`.site-header a[href="${section}"]`);
+        await expect(link).toBeInViewport();
+        await link.click();
+        await expect(page).toHaveURL(new RegExp(`${section}$`));
+        // The address changes one frame before the page moves.
+        await expect(async () => {
+          const menu = await boxOf(page.locator(".site-header"));
+          const title = await boxOf(page.locator(section).locator("h2"));
+          expect(menu.y).toBe(0);
+          expect(title.y).toBeGreaterThanOrEqual(menu.bottom);
+          expect(title.bottom).toBeLessThanOrEqual(900);
+        }).toPass({ timeout: 2000 });
+      }
+    });
+  }
+
+  test(`${path} lets the menu go in a very low window`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 256 });
+    await page.goto(`${path}#contact`);
+    await expect(page.locator(".site-header")).not.toBeInViewport();
+  });
+
+  test(`${path} shows an icon next to the name of each profile`, async ({ page }) => {
+    await page.goto(path);
+    const links = await page.locator(".profiles a").evaluateAll((elements) =>
+      elements.map((element) => {
+        const { maskImage, width } = getComputedStyle(element, "::before");
+        return { name: element.textContent?.trim(), icon: maskImage, width: parseFloat(width) };
+      }),
+    );
+    // In the header, the contact section and the footer.
+    expect(links.map(({ name }) => name)).toEqual(
+      Array.from({ length: 3 }, () => ["LinkedIn", "GitHub", "X"]).flat(),
+    );
+    expect(new Set(links.map(({ icon }) => icon)).size).toBe(3);
+    for (const { icon, width } of links) {
+      expect(icon).toContain("url(");
+      expect(width).toBeGreaterThan(10);
+    }
+  });
+}
+
 for (const path of ARTICLES) {
+  test(`${path} centres its content`, async ({ page }) => {
+    for (const width of [768, 1280, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(path);
+      for (const selector of [".prose > p", ".prose > h2", ".prose > img", ".prose > pre"]) {
+        const box = await boxOf(page.locator(selector).first());
+        expect(Math.abs(box.x + box.right - width), selector).toBeLessThanOrEqual(1);
+      }
+    }
+  });
+
   for (const width of [412, 768, 1280, 1920]) {
     test(`${path} has comfortable lines at ${width} pixels`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
