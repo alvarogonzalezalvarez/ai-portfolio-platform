@@ -4,16 +4,25 @@ https://:worker.:subdomain.workers.dev/*
   X-Robots-Tag: noindex
 
 # The Markdown version of each page names the page as canonical, so that search engines
-# show the page and not this copy of it.
+# show the page and not this copy of it. Cloudflare sends these files without a charset, which
+# `wrangler dev` adds, so their content types are declared here too.
 /index.md
+  Content-Type: text/markdown; charset=utf-8
   Link: <https://alvarogonzalezalvarez.com/>; rel="canonical"
 /es/index.md
+  Content-Type: text/markdown; charset=utf-8
   Link: <https://alvarogonzalezalvarez.com/es/>; rel="canonical"
 /blog/index.md
+  Content-Type: text/markdown; charset=utf-8
   Link: <https://alvarogonzalezalvarez.com/blog/>; rel="canonical"
 /es/blog/index.md
+  Content-Type: text/markdown; charset=utf-8
   Link: <https://alvarogonzalezalvarez.com/es/blog/>; rel="canonical"
 /blog/github-pages-cloudflare-and-google-domains-epic-win/index.md
+  Content-Type: text/markdown; charset=utf-8
   Link: <https://alvarogonzalezalvarez.com/blog/github-pages-cloudflare-and-google-domains-epic-win/>; rel="canonical"
 /es/blog/github-pages-cloudflare-y-google-domains-epic-win/index.md
+  Content-Type: text/markdown; charset=utf-8
   Link: <https://alvarogonzalezalvarez.com/es/blog/github-pages-cloudflare-y-google-domains-epic-win/>; rel="canonical"
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
