@@ -48,8 +48,7 @@
   {
     "page": "home-en",
     "text": "© Copyright 2018",
-    "reason": "The year was outdated.",
-    "replacement": "© Copyright"
+    "reason": "The year was outdated. The footer now has the year of the build, which another test checks."
   },
   {
     "page": "home-en",
@@ -115,8 +114,7 @@
   {
     "page": "home-es",
     "text": "© Copyright 2018",
-    "reason": "The year was outdated.",
-    "replacement": "© Copyright"
+    "reason": "The year was outdated. The footer now has the year of the build, which another test checks."
   },
   {
     "page": "home-es",
@@ -136,8 +134,7 @@
   {
     "page": "blog",
     "text": "© Copyright 2016",
-    "reason": "The year was outdated.",
-    "replacement": "© Copyright"
+    "reason": "The year was outdated. The footer now has the year of the build, which another test checks."
   },
   {
     "page": "blog",

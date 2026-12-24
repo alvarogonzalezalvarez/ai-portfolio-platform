@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { globSync, readFileSync } from "node:fs";
+import { globSync, readFileSync, statSync } from "node:fs";
 import { brotliDecompressSync } from "node:zlib";
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
@@ -166,5 +166,17 @@ it.each(["swell-lines.svg", "swell-code.webp"])("fades %s out up to its edges", 
   for (const edge of [most(0.91, 0.95, 0, 1), most(0.3, 0.7, 0.91, 0.95)]) {
     expect(edge).toBeGreaterThan(0);
     expect(edge).toBeLessThan(middle);
+  }
+});
+
+it("has the year of the build next to the copyright, on every page with a footer", () => {
+  const footers = htmlFiles.flatMap((file) => {
+    const footer = document(file).querySelector("#footer");
+    return footer ? [{ footer, year: statSync(`${DIST}/${file}`).mtime.getUTCFullYear() }] : [];
+  });
+  expect(footers).toHaveLength(6);
+  for (const { footer, year } of footers) {
+    const texts = footer.querySelectorAll("li").map((item) => item.text.trim());
+    expect(texts).toContain(`© Copyright ${year}`);
   }
 });

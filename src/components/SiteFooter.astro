@@ -12,12 +12,14 @@ interface Props {
 
 const { locale, brief = false } = Astro.props;
 const { name, email } = await getAuthor();
+// The page is made when the site is built, so this is the year of the last publication.
+const year = new Date().getUTCFullYear();
 ---
 
 <footer id="footer" class="site-footer deep">
   {!brief && <ProfileLinks locale={locale} />}
   <ul class="plain">
-    <li>&copy; Copyright</li>
+    <li>&copy; Copyright {year}</li>
     <li>{name}</li>
     {!brief && (
       <li class="address">
