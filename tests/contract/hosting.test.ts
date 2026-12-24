@@ -83,9 +83,21 @@ it("names the page of every Markdown version as its canonical URL, and nothing e
   const expected = PAGE_IDS.flatMap((page) =>
     LOCALES.map((locale) => ({
       pattern: markdownPath(PAGES[page][locale]),
-      headers: [`Link: <${pageUrl(page, locale)}>; rel="canonical"`],
+      headers: [
+        "Content-Type: text/markdown; charset=utf-8",
+        `Link: <${pageUrl(page, locale)}>; rel="canonical"`,
+      ],
     })),
   );
   // A difference names the page without its rule, or the rule without its page.
   expect(rules.toSorted(byPattern)).toEqual(expected.toSorted(byPattern));
+});
+
+// Cloudflare sends text files without a charset. `wrangler dev` adds it, so no local run of
+// the HTTP contract would notice a missing rule.
+it("declares llms.txt as UTF-8 text", () => {
+  const rules = headerRules(read("_headers")).filter(({ pattern }) => pattern === "/llms.txt");
+  expect(rules).toEqual([
+    { pattern: "/llms.txt", headers: ["Content-Type: text/plain; charset=utf-8"] },
+  ]);
 });
