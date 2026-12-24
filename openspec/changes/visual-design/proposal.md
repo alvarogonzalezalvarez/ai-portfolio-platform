@@ -6,11 +6,11 @@ The site has all its content but only a plain, readable layout. It cannot replac
 
 ## What Changes
 
-The author chose the look from a series of mockups. [`mockup/home.webp`](mockup/home.webp) is the reference: desktop with the light scheme, and phone with the dark one.
+The author chose the look from a series of mockups. [`mockup/home.webp`](mockup/home.webp) is the reference: desktop with the light scheme, and phone with the dark one. [`mockup/header-wide.webp`](mockup/header-wide.webp) shows the header at 1920 pixels.
 
 - **Editorial layout** on every page: large serif headings, a sans-serif text font, thin lines, and section titles and dates in side columns when there is room.
 - **Ocean turquoise** as the only accent. The header of each page, the contact section and the footer have a deep turquoise background. The projects section has a very light tint. The rest stays white, or almost black with the dark scheme.
-- **Header art**: a swell drawn with real source code of this site, around the portrait and never behind a text. The blog pages have a lower version of the same header.
+- **Header art**: one swell across the whole header. On the left, behind the texts, it is made of thin and very faint lines. Next to the portrait, the lines turn into real source code of this site, which is never behind a text. The blog pages have a lower version of the same header.
 - **Portrait in a circle**, moved from the about section to the top of the home page, from a new photo that the author supplies.
 - **Panels and tags**: projects become panels in two columns, and technologies and skills become tags. Later demos and applications can use the same panel.
 - **Cover image for LinkedIn** with the same swell, 1584 × 396 pixels. It is kept in the repository and not published on the site.
@@ -24,6 +24,7 @@ Out of scope:
 - Text fixes. In Spanish, "CV" appears twice in a row, as the title of the section and of its first part. It stays until the CV and text update.
 - Any visible link to the Markdown versions.
 - The images of link previews and the favicon.
+- Removing `public/images/header-background.png`, the photo of the current site. No page of this change uses it.
 
 ## Capabilities
 
@@ -55,7 +56,7 @@ No new fact and no new text.
 1. Editorial layout with panels and tags, and turquoise as the accent.
 2. Colour in the header, the contact section and the footer, and a light tint for the projects.
 3. The portrait in a circle, from a new photo.
-4. Header art made of code, limited to the area around the portrait. A swell of plain lines ([`mockup/header-lines.webp`](mockup/header-lines.webp)) is the alternative if the code distracts on the real site. It would be limited to the same area, although that earlier mockup shows it behind the texts.
+4. Header art with faint lines on the left that turn into code around the portrait. The same art without the lines is the alternative if they distract on the real site. The photo of a wave of the current site was tried and discarded: its origin and licence are unknown.
 5. A LinkedIn cover with the same swell.
 
 ### Needed from the author
@@ -68,5 +69,6 @@ No new fact and no new text.
 2. **Fonts:** Newsreader for headings and Inter for text, both under the SIL Open Font License, served from the site itself so that no visitor data goes to a third party.
 3. **The header has a flat colour**, not the slight gradient of an earlier mockup, so that the contrast of its texts is constant.
 4. **The code in the art is a decoration.** It is a picture, so screen readers and search engines do not read it. It comes from the public modules in `src/domain/` and does not change when they do.
-5. **On phones**, the art is fainter and stays next to the portrait. The blog header has no art there.
+5. **On phones**, there are no lines, and the code is fainter and stays next to the portrait. The blog header has no art there.
 6. **The error page** gets the colours and fonts, without art.
+7. **The art has a fixed size.** On very wide screens it fades into the flat colour instead of growing.

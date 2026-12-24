@@ -48,11 +48,19 @@ Headings SHALL use a serif font and the rest of the text a sans-serif one. The s
 - **THEN** no letter or digit is missing from them
 
 ### Requirement: Header art
-The header of the home, blog and article pages SHALL have a decorative picture of a swell. The picture SHALL NOT be behind any text, at any width from 320 pixels.
+The header of the home, blog and article pages SHALL have a decorative picture of a swell, made of faint lines that turn into source code. Every text of the header SHALL keep a contrast of at least 4.5:1 with what is behind it, and the code SHALL NOT be behind any text, at any width from 320 pixels. The size of the picture SHALL NOT grow with the window.
 
-#### Scenario: Text on a flat colour
-- **WHEN** a page is opened at 320, 412, 768, 1024, 1280 and 1920 pixels wide, and the texts of its header are made transparent
-- **THEN** every pixel inside the box of each text has the background colour of the header
+#### Scenario: Readable text over the lines
+- **WHEN** a page is opened at 320, 412, 768, 1024, 1280, 1920 and 2560 pixels wide, and the texts of its header are made transparent
+- **THEN** every pixel inside the box of each line of text has a contrast of at least 4.5:1 with the colour of that text
+
+#### Scenario: No code behind a text
+- **WHEN** a page is opened at the same widths without the picture of the lines, and the texts of its header are made transparent
+- **THEN** every pixel inside the box of each line of text has the background colour of the header
+
+#### Scenario: Very wide window
+- **WHEN** a home page is opened at 1280 and at 2560 pixels wide
+- **THEN** the picture has the same scale in both
 
 #### Scenario: Decoration only
 - **WHEN** a page is read by its markup or by its accessibility tree
