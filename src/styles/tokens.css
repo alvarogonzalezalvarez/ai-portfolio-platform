@@ -93,10 +93,19 @@
 
   /* Centres the content of an area whose background covers the whole width. */
   --space-gutter: max(var(--space-page), calc(50% - var(--width-content) / 2));
+
+  /* The height of the menu: two lines of links on a phone, and one on a wide window. */
+  --space-menu: 6rem;
   --width-content: 67.5rem;
   --width-text: 40rem;
   --width-side: 14.5rem;
   --width-portrait: 9.5rem;
+}
+
+@media (width >= 40rem) {
+  :root {
+    --space-menu: 4rem;
+  }
 }
 
 /* Whatever is inside a deep area takes its colours from here, with either scheme. */

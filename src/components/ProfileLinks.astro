@@ -22,10 +22,12 @@ const links = profiles.map((href) => {
 });
 ---
 
-<ul class="inline" aria-label={ui[locale].profilesLabel}>
+<ul class="inline profiles" aria-label={ui[locale].profilesLabel}>
   {links.map(({ href, name }) => (
     <li>
-      <a href={href}>{name}</a>
+      <a class={name.toLowerCase()} href={href}>
+        {name}
+      </a>
     </li>
   ))}
 </ul>

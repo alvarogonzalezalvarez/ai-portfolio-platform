@@ -2,6 +2,11 @@
 
 /* Base */
 
+/* The menu stays at the top, so a section must stop below it. */
+html:has(.site-header) {
+  scroll-padding-block-start: var(--space-menu);
+}
+
 body {
   margin: 0;
   background: var(--color-surface);
@@ -121,6 +126,33 @@ img {
   text-decoration: none;
 }
 
+/* The icon of a public profile, in the colour of its link. Its name is the text next to it. */
+.profiles a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-small);
+}
+
+.profiles a::before {
+  width: 1.1em;
+  height: 1.1em;
+  background: currentcolor;
+  mask: var(--icon) center / contain no-repeat;
+  content: "";
+}
+
+.profiles .linkedin {
+  --icon: url("../assets/icons/linkedin.svg");
+}
+
+.profiles .github {
+  --icon: url("../assets/icons/github.svg");
+}
+
+.profiles .x {
+  --icon: url("../assets/icons/x.svg");
+}
+
 .websites {
   color: var(--color-muted);
   font-size: var(--font-size-small);
@@ -142,6 +174,15 @@ img {
 }
 
 /* Header and footer of the site */
+
+/* It follows the visitor, except in a window so low that it would hide the text. */
+@media (height >= 30rem) {
+  .site-header {
+    position: sticky;
+    z-index: 1;
+    inset-block-start: 0;
+  }
+}
 
 .site-header {
   display: flex;
@@ -337,6 +378,7 @@ main:has(> .deep:last-child) + .site-footer::before {
 
   .split > h2 {
     grid-column: 1;
+    align-self: start;
   }
 
   .split > .area-content {
@@ -520,8 +562,17 @@ main:has(> .deep:last-child) + .site-footer::before {
 
 /* Article */
 
-.prose > :is(p, ul, ol, h2, h3) {
+/* One centred column. Only the pictures, which are screenshots with text, can be wider. */
+.prose > :is(p, ul, ol, h2, h3, pre, img) {
+  margin-inline: auto;
+}
+
+.prose > :is(p, ul, ol, h2, h3, pre) {
   max-width: var(--width-text);
+}
+
+.reading.ruled {
+  padding-inline: max(var(--space-page), 50% - var(--width-text) / 2);
 }
 
 .prose h2 {
@@ -551,7 +602,6 @@ code {
 }
 
 pre {
-  max-width: var(--width-text);
   margin-block: var(--space-page);
   padding: var(--space-medium);
   border: 1px solid var(--color-line);
@@ -562,13 +612,6 @@ pre {
 
 pre code {
   padding: 0;
-}
-
-/* The same column as the content of the other pages. */
-@media (width >= 60rem) {
-  .reading {
-    padding-inline-start: calc(var(--space-gutter) + var(--width-side) + var(--space-large));
-  }
 }
 
 /* Error page */
