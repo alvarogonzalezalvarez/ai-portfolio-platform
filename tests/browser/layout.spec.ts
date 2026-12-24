@@ -183,6 +183,18 @@ for (const path of HOMES) {
 }
 
 for (const path of ARTICLES) {
+  test(`${path} starts its title and its text at the same place`, async ({ page }) => {
+    for (const width of [412, 768, 959, 960, 1280, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(path);
+      const text = await boxOf(page.locator(".prose > p").first());
+      for (const part of ["h1", "p"]) {
+        const box = await boxOf(page.locator(`.masthead ${part}`));
+        expect(Math.abs(box.x - text.x), `${part} at ${width}`).toBeLessThanOrEqual(1);
+      }
+    }
+  });
+
   test(`${path} centres its content`, async ({ page }) => {
     for (const width of [768, 1280, 1920]) {
       await page.setViewportSize({ width, height: 900 });
