@@ -161,6 +161,26 @@
     "reason": "The previous page showed the contact details twice. They are now shown once, in the contact section."
   },
   {
+    "page": "home-en",
+    "text": "Haburi",
+    "reason": "The author removed the project Haburi: its site no longer works."
+  },
+  {
+    "page": "home-en",
+    "text": "eCommerce",
+    "reason": "The author removed the project Haburi: its site no longer works."
+  },
+  {
+    "page": "home-en",
+    "text": "Uterqüe",
+    "reason": "The author removed the project Uterqüe: its site no longer works."
+  },
+  {
+    "page": "home-en",
+    "text": "eCommerce",
+    "reason": "The author removed the project Uterqüe: its site no longer works."
+  },
+  {
     "page": "home-es",
     "text": "Detalles de Contacto",
     "reason": "The previous page showed the contact details twice. They are now shown once, in the contact section."
@@ -174,5 +194,25 @@
     "page": "home-es",
     "text": "contact@alvarogonzalezalvarez.com",
     "reason": "The previous page showed the contact details twice. They are now shown once, in the contact section."
+  },
+  {
+    "page": "home-es",
+    "text": "Haburi",
+    "reason": "The author removed the project Haburi: its site no longer works."
+  },
+  {
+    "page": "home-es",
+    "text": "eCommerce",
+    "reason": "The author removed the project Haburi: its site no longer works."
+  },
+  {
+    "page": "home-es",
+    "text": "Uterqüe",
+    "reason": "The author removed the project Uterqüe: its site no longer works."
+  },
+  {
+    "page": "home-es",
+    "text": "eCommerce",
+    "reason": "The author removed the project Uterqüe: its site no longer works."
   }
 ]

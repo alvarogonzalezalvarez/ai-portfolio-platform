@@ -50,7 +50,7 @@ for (const path of HOMES) {
       expect(label.right).toBeLessThanOrEqual(content.x);
       expect(label.y).toBeLessThan(content.bottom);
     }
-    expect(await projectRows(page)).toEqual([2, 2, 2, 2, 2]);
+    expect(await projectRows(page)).toEqual([2, 2, 2, 2]);
   });
 
   test(`${path} uses one column on a phone`, async ({ page }) => {
@@ -59,7 +59,7 @@ for (const path of HOMES) {
     for (const [label, content] of await pairs(page)) {
       expect(label.bottom).toBeLessThanOrEqual(content.y);
     }
-    expect(await projectRows(page)).toEqual(Array.from({ length: 10 }, () => 1));
+    expect(await projectRows(page)).toEqual(Array.from({ length: 8 }, () => 1));
   });
 
   test(`${path} lets each project be opened from its whole panel`, async ({ page }) => {
@@ -210,6 +210,28 @@ for (const { path } of ALL_PAGES) {
       for (const { src, shown, file } of images) {
         expect(shown, src).toBeGreaterThan(0);
         expect(shown, src).toBeLessThanOrEqual(src.includes("portrait") ? file / 2 : file);
+      }
+    }
+  });
+}
+
+for (const { path } of ALL_PAGES.filter(({ status }) => status === 200)) {
+  test(`${path} centres the text of the footer`, async ({ page }) => {
+    for (const width of [412, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(path);
+      const rows = new Map<number, { left: number; right: number }>();
+      for (const item of await page.locator("#footer li").all()) {
+        const { x, y, right } = await boxOf(item);
+        const row = rows.get(Math.round(y)) ?? { left: x, right };
+        rows.set(Math.round(y), {
+          left: Math.min(row.left, x),
+          right: Math.max(row.right, right),
+        });
+      }
+      expect(rows.size).toBeGreaterThan(0);
+      for (const { left, right } of rows.values()) {
+        expect(Math.abs(left + right - width)).toBeLessThanOrEqual(2);
       }
     }
   });

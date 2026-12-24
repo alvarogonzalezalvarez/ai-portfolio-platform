@@ -15,23 +15,8 @@
     }
   },
   {
-    "id": "haburi",
-    "order": 1,
-    "name": "Haburi",
-    "url": "http://www.haburi.com/",
-    "image": {
-      "src": "/images/portfolio/haburi.png",
-      "width": 281,
-      "height": 135
-    },
-    "type": {
-      "en": "eCommerce",
-      "es": "eCommerce"
-    }
-  },
-  {
     "id": "bershka",
-    "order": 2,
+    "order": 1,
     "name": "Bershka",
     "url": "http://www.bershka.com/",
     "image": {
@@ -46,7 +31,7 @@
   },
   {
     "id": "lefties",
-    "order": 3,
+    "order": 2,
     "name": "Lefties",
     "url": "http://www.lefties.com/",
     "image": {
@@ -61,7 +46,7 @@
   },
   {
     "id": "massimo-dutti",
-    "order": 4,
+    "order": 3,
     "name": "Massimo Dutti",
     "url": "http://www.massimodutti.com/",
     "image": {
@@ -76,7 +61,7 @@
   },
   {
     "id": "oysho",
-    "order": 5,
+    "order": 4,
     "name": "Oysho",
     "url": "http://www.oysho.com/",
     "image": {
@@ -91,7 +76,7 @@
   },
   {
     "id": "pull-and-bear",
-    "order": 6,
+    "order": 5,
     "name": "Pull and Bear",
     "url": "http://www.pullandbear.com/",
     "image": {
@@ -106,7 +91,7 @@
   },
   {
     "id": "stradivarius",
-    "order": 7,
+    "order": 6,
     "name": "Stradivarius",
     "url": "http://www.stradivarius.com/",
     "image": {
@@ -120,23 +105,8 @@
     }
   },
   {
-    "id": "uterque",
-    "order": 8,
-    "name": "Uterqüe",
-    "url": "http://www.uterque.com/",
-    "image": {
-      "src": "/images/portfolio/uterque.png",
-      "width": 284,
-      "height": 140
-    },
-    "type": {
-      "en": "eCommerce",
-      "es": "eCommerce"
-    }
-  },
-  {
     "id": "zara-home",
-    "order": 9,
+    "order": 7,
     "name": "Zara Home",
     "url": "http://www.zarahome.com/",
     "image": {

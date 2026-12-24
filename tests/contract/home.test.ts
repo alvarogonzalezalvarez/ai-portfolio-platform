@@ -80,12 +80,12 @@ describe.each(HOMES)("home page in $locale", (home) => {
     ]);
   });
 
-  it("shows the ten projects of the previous site, with name, type, image and link", () => {
+  it("shows the projects of the previous site that still work, with name, type, image and link", () => {
     const { texts, links: recorded, images } = home.recorded;
     const start = texts.indexOf(home.headings[2]) + 1;
     const first = recorded.indexOf("https://feinaactiva.gencat.cat/web/guest/home");
     const pictures = images.filter(({ src }) => src.startsWith("/images/portfolio/"));
-    const expected = pictures.map(({ src }, index) => ({
+    const previous = pictures.map(({ src }, index) => ({
       name: texts[start + index * 2],
       type: texts[start + index * 2 + 1],
       src,
@@ -101,7 +101,9 @@ describe.each(HOMES)("home page in $locale", (home) => {
         href: item.querySelector("a")?.getAttribute("href"),
       };
     });
-    expect(expected).toHaveLength(10);
+    expect(previous).toHaveLength(10);
+    const expected = previous.filter(({ name }) => !["Haburi", "Uterqüe"].includes(name ?? ""));
+    expect(expected).toHaveLength(8);
     expect(shown).toEqual(expected);
   });
 
