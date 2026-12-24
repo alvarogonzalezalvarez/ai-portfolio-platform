@@ -1,0 +1,15 @@
+---
+/** Where and when, in a resume entry. They are shown on two lines, without the "•". */
+interface Props {
+  place: string;
+  date: string;
+}
+
+const { place, date } = Astro.props;
+---
+
+<p class="info">
+  <span class="company">{place}</span>
+  <span class="separator"> • </span>
+  <span class="date">{date}</span>
+</p>

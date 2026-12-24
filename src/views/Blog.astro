@@ -27,33 +27,41 @@ const seo = {
 <Base lang={locale} title={title} seo={seo}>
   <SiteHeader page="blog" locale={locale} />
   <main>
-    <h1>
-      {heading} <span class="subheading">{subheading}</span>
-    </h1>
-    <h2>{recent}</h2>
-    {articles.map(({ id, entry: { data } }) => (
-      <article>
-        <a href={PAGES[id][locale]}>
-          <img
-            src={data.image.src}
-            alt={data.title}
-            width={data.image.width}
-            height={data.image.height}
-          />
-        </a>
+    <div class="masthead art deep">
+      <h1 class="long">
+        {heading} <span class="subheading">{subheading}</span>
+      </h1>
+    </div>
+    <div class="area split">
+      <h2>{recent}</h2>
+      <div class="area-content">
+        {articles.map(({ id, entry: { data } }) => (
+          <article class="teaser">
+            <a href={PAGES[id][locale]}>
+              <img
+                src={data.image.src}
+                alt={data.title}
+                width={data.image.width}
+                height={data.image.height}
+              />
+            </a>
+            <p class="byline">
+              <time datetime={data.published.toISOString()}>
+                {formatDate(data.published, locale)}
+              </time>
+              {` • ${author.name}`}
+            </p>
+            <h3>
+              <a href={PAGES[id][locale]}>{data.title}</a>
+            </h3>
+            <p class="text">{data.description}</p>
+          </article>
+        ))}
         <p>
-          <time datetime={data.published.toISOString()}>{formatDate(data.published, locale)}</time>
-          {` • ${author.name}`}
+          <a href={PAGES.home[locale]}>{author.shortName}</a>
         </p>
-        <h3>
-          <a href={PAGES[id][locale]}>{data.title}</a>
-        </h3>
-        <p>{data.description}</p>
-      </article>
-    ))}
-    <p>
-      <a href={PAGES.home[locale]}>{author.shortName}</a>
-    </p>
+      </div>
+    </div>
   </main>
   <SiteFooter locale={locale} />
 </Base>

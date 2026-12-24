@@ -9,8 +9,10 @@ const main = ui[DEFAULT_LOCALE].notFound;
 ---
 
 <Base lang={DEFAULT_LOCALE} title={main.title}>
-  <main>
-    <h1>{main.title}</h1>
+  <main class="notice">
+    <div class="masthead deep">
+      <h1>{main.title}</h1>
+    </div>
     <p>{main.message}</p>
     <p>
       <a href={PAGES.home[DEFAULT_LOCALE]}>{main.homeLink}</a>

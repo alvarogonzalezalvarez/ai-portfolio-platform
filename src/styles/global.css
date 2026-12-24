@@ -1,8 +1,9 @@
 @import url("./tokens.css");
 
+/* Base */
+
 body {
   margin: 0;
-  padding: var(--space-page);
   background: var(--color-surface);
   color: var(--color-text);
   font-family: var(--font-body);
@@ -11,11 +12,54 @@ body {
 
   /* Long addresses and names must not widen a narrow window. */
   overflow-wrap: anywhere;
+  text-size-adjust: none;
 }
 
-body > * {
-  max-width: var(--width-content);
-  margin-inline: auto;
+h1,
+h2,
+h3,
+h4 {
+  margin-block: 0 var(--space-medium);
+  font-family: var(--font-heading);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--font-size-title);
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+
+h2 {
+  font-size: var(--font-size-section);
+}
+
+h3,
+h4 {
+  font-size: var(--font-size-entry);
+}
+
+p,
+ul,
+ol {
+  margin-block: 0 var(--space-medium);
+}
+
+a {
+  color: var(--color-accent);
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
 img {
@@ -23,57 +67,524 @@ img {
   height: auto;
 }
 
-section,
-footer {
-  margin-block-start: var(--space-section);
+/* Areas: each one covers the whole width, and its content is centred. */
+
+.area {
+  padding: var(--space-section) var(--space-gutter);
 }
 
-footer {
-  border-block-start: 1px solid var(--color-border);
-  color: var(--color-muted);
-  font-size: var(--font-size-small);
+.deep {
+  background: var(--color-deep);
+  color: var(--color-text);
 }
 
-.site-header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--space-small);
+.tint {
+  background: var(--color-tint);
 }
+
+/* A thin line between two areas with the same background. */
+.area.ruled {
+  padding-block-start: 0;
+}
+
+.ruled::before {
+  display: block;
+  grid-column: 1 / -1;
+  margin-block-end: var(--space-section);
+  border-block-start: 1px solid var(--color-line);
+  content: "";
+}
+
+.area-content > :last-child {
+  margin-block-end: 0;
+}
+
+/* Lists */
 
 .inline,
 .plain,
+.tags,
 .projects {
   padding: 0;
   list-style: none;
 }
 
-.inline {
+.inline,
+.plain {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-page);
+  gap: var(--space-tiny) var(--space-page);
 }
 
-.projects {
+.inline a,
+.site-header a {
+  text-decoration: none;
+}
+
+.websites {
+  color: var(--color-muted);
+  font-size: var(--font-size-small);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-small);
+  font-size: var(--font-size-tag);
+}
+
+.tags li {
+  padding: var(--space-tiny) var(--space-small);
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  background: var(--color-tint);
+  line-height: 1.3;
+}
+
+/* Header and footer of the site */
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-small) var(--space-page);
+  padding: var(--space-page) var(--space-gutter) var(--space-medium);
+  font-size: var(--font-size-small);
+}
+
+.site-header ul {
+  margin: 0;
+}
+
+/* Its name stays in one piece when the other links need more lines. */
+.site-header nav:last-child {
+  flex: none;
+}
+
+.site-header a {
+  color: var(--color-text);
+}
+
+.site-footer {
+  padding: var(--space-large) var(--space-gutter);
+  color: var(--color-muted);
+  font-size: var(--font-size-small);
+}
+
+/* A line only where the area above has the same background. */
+main:has(> .deep:last-child) + .site-footer {
+  padding-block-start: 0;
+}
+
+main:has(> .deep:last-child) + .site-footer::before {
+  display: block;
+  margin-block-end: var(--space-page);
+  border-block-start: 1px solid var(--color-line);
+  content: "";
+}
+
+.site-footer ul {
+  margin-block: 0 var(--space-small);
+}
+
+/* Header of a page: its main heading and what goes with it */
+
+.masthead {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-  gap: var(--space-page);
+  grid-template: auto / minmax(0, 1fr);
+  padding: var(--space-page) var(--space-gutter) var(--space-section);
+
+  /* The art is positioned from here, stays behind the texts and never widens the page. */
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
 }
 
-.info {
+.masthead > * {
+  margin-block: 0;
+}
+
+.masthead > * + * {
+  margin-block-start: var(--space-page);
+}
+
+.masthead p {
   color: var(--color-muted);
 }
 
-.portrait {
-  border-radius: 50%;
+.masthead .lead {
+  font-size: var(--font-size-lead);
+}
+
+.masthead .inline {
+  font-size: var(--font-size-body);
+}
+
+.masthead .long {
+  font-size: var(--font-size-title-long);
 }
 
 .subheading {
   display: block;
+  margin-block-start: var(--space-medium);
   color: var(--color-muted);
-  font-size: var(--font-size-body);
+  font-size: var(--font-size-lead);
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.6;
+}
+
+/* On a phone the portrait goes first, although it follows the name in the page. */
+.masthead .portrait {
+  grid-row: 1;
+  width: var(--width-portrait);
+  margin-block: 0;
+  border-radius: 50%;
+}
+
+.masthead .portrait ~ * {
+  grid-column: 1;
+}
+
+.with-portrait h1 {
+  margin-block-start: var(--space-page);
+}
+
+/* Header art: the pictures that `scripts/header-art.ts` draws, always at a fixed size. On a
+   phone there is only the code, smaller, in the space at the right of the portrait. */
+
+.with-portrait::after {
+  position: absolute;
+  z-index: -1;
+  grid-area: 1 / 1 / 2 / 2;
+  inset: calc(-1 * var(--space-page)) calc(-1 * var(--space-page)) 0 var(--width-portrait);
+  background-image: url("../assets/art/swell-code.webp");
+  background-repeat: no-repeat;
+  background-position: -60px 20%;
+  background-size: 684px auto;
+  mask-image: linear-gradient(transparent, black 30%, black 70%, transparent);
+  opacity: 0.6;
+  content: "";
+}
+
+@media (width >= 60rem) {
+  .masthead {
+    --width-portrait: 14.5rem;
+
+    /* The code starts 148 pixels left of the portrait: it must not reach a text. */
+    grid-template-columns: minmax(0, 1fr) var(--width-portrait);
+    column-gap: var(--space-art);
+    padding-block: var(--space-section);
+  }
+
+  .masthead > *,
+  .masthead .portrait ~ * {
+    grid-column: 1;
+  }
+
+  .with-portrait {
+    grid-template-rows: auto auto auto;
+  }
+
+  .with-portrait h1 {
+    margin-block-start: 0;
+  }
+
+  .masthead .portrait {
+    grid-area: 1 / 2 / 4 / 3;
+    align-self: center;
+  }
+
+  /* The drawing has its centre 424 pixels left of the centre of the portrait. */
+  .art::before,
+  .art::after {
+    position: absolute;
+    z-index: -1;
+    grid-area: auto / 2 / auto / 3;
+    inset: 0 auto;
+    background-repeat: no-repeat;
+    background-position: 0 calc(50% - 26px);
+    mask-image: linear-gradient(transparent, black 25%, black 75%, transparent);
+    opacity: 1;
+    content: "";
+  }
+
+  .art::before {
+    left: calc(50% - 424px - 1300px);
+    width: 1630px;
+    background-image: url("../assets/art/swell-lines.svg");
+    background-size: 1630px 477px;
+  }
+
+  .art::after {
+    left: calc(50% - 424px + 160px);
+    width: 1140px;
+    background-image: url("../assets/art/swell-code.webp");
+    background-size: 1140px 477px;
+  }
+}
+
+/* Sections with their title at the side */
+
+@media (width >= 60rem) {
+  .split {
+    display: grid;
+    grid-template-columns: var(--width-side) minmax(0, 1fr);
+    column-gap: var(--space-large);
+  }
+
+  .split > h2 {
+    grid-column: 1;
+  }
+
+  .split > .area-content {
+    grid-column: 2;
+  }
+}
+
+.text {
+  max-width: var(--width-text);
+}
+
+/* Resume */
+
+.label {
+  margin-block: var(--space-section) var(--space-page);
+  color: var(--color-accent);
+  font-size: var(--font-size-label);
+  font-weight: 600;
+}
+
+.label:first-child {
+  margin-block-start: 0;
+}
+
+.entry {
+  display: grid;
+  grid-template: "info" "title" "details" / minmax(0, 1fr);
+}
+
+.entry + .entry {
+  margin-block-start: var(--space-large);
+  padding-block-start: var(--space-large);
+  border-block-start: 1px solid var(--color-line);
+}
+
+.entry h4 {
+  grid-area: title;
+  margin-block-end: var(--space-small);
+}
+
+.entry .details {
+  grid-area: details;
+}
+
+.details > :last-child,
+.stack ul {
+  margin-block-end: 0;
+}
+
+/* The date above the company, which the text gives first. */
+.info {
+  display: flex;
+  flex-direction: column-reverse;
+  grid-area: info;
+  justify-content: flex-end;
+  margin-block-end: var(--space-small);
+  font-size: var(--font-size-tag);
+}
+
+/* It separates them in the text, and here each one has its line. */
+.info .separator {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.info .date {
+  color: var(--color-muted);
+}
+
+.info .company {
+  font-weight: 600;
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-medium) var(--space-large);
+}
+
+.stack p {
+  margin-block-end: var(--space-small);
+  color: var(--color-muted);
+  font-size: var(--font-size-small);
+}
+
+@media (width >= 40rem) {
+  .entry {
+    grid-template:
+      "info title" auto
+      "info details" 1fr
+      / 10.5rem minmax(0, 1fr);
+    column-gap: var(--space-large);
+  }
+}
+
+/* Panels: a picture and a name in a link that covers the panel, and a note outside it. */
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
+  gap: var(--space-medium);
+}
+
+.panel {
+  display: grid;
+  grid-template: 1fr 1fr / minmax(0, 5fr) minmax(0, 6fr);
+  column-gap: var(--space-medium);
+  padding: var(--space-medium);
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  background: var(--color-surface);
+}
+
+.panel:hover {
+  border-color: var(--color-accent);
+}
+
+.panel a {
+  display: grid;
+  grid-area: 1 / 1 / 3 / 3;
+  grid-template: subgrid / subgrid;
+  text-decoration: none;
+}
+
+.panel img {
+  grid-area: 1 / 1 / 3 / 2;
+  align-self: center;
+  border-radius: 3px;
+}
+
+.panel h3 {
+  grid-area: 1 / 2;
+  align-self: end;
+  margin: 0;
+}
+
+.panel p {
+  grid-area: 2 / 2;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--font-size-small);
+
+  /* A click on the note reaches the link below it. */
+  pointer-events: none;
+}
+
+/* Contact */
+
+.email {
+  font-size: var(--font-size-email);
+}
+
+/* Blog */
+
+.teaser {
+  margin-block-end: var(--space-large);
+}
+
+.teaser > a {
+  display: block;
+  margin-block-end: var(--space-page);
+}
+
+.teaser img {
+  display: block;
+  border-radius: 6px;
+}
+
+.teaser h3 a {
+  text-decoration: none;
+}
+
+.byline {
+  color: var(--color-muted);
+  font-size: var(--font-size-small);
+}
+
+/* Article */
+
+.prose > :is(p, ul, ol, h2, h3) {
+  max-width: var(--width-text);
+}
+
+.prose h2 {
+  margin-block-start: var(--space-section);
+}
+
+.prose h3 {
+  margin-block-start: var(--space-large);
+}
+
+.prose li + li {
+  margin-block-start: var(--space-small);
+}
+
+.prose img {
+  display: block;
+  margin-block: var(--space-page);
+  border-radius: 6px;
+}
+
+code {
+  padding-inline: var(--space-tiny);
+  border-radius: 3px;
+  background: var(--color-tint);
+  font-family: var(--font-code);
+  font-size: var(--font-size-small);
 }
 
 pre {
+  max-width: var(--width-text);
+  margin-block: var(--space-page);
+  padding: var(--space-medium);
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  background: var(--color-tint);
   overflow-x: auto;
+}
+
+pre code {
+  padding: 0;
+}
+
+/* The same column as the content of the other pages. */
+@media (width >= 60rem) {
+  .reading {
+    padding-inline-start: calc(var(--space-gutter) + var(--width-side) + var(--space-large));
+  }
+}
+
+/* Error page */
+
+.notice .masthead {
+  padding-block-start: var(--space-section);
+}
+
+.notice > p,
+.notice > section {
+  padding-inline: var(--space-gutter);
+}
+
+.notice > p:first-of-type,
+.notice > section {
+  margin-block-start: var(--space-section);
+}
+
+/* Last, because it applies to the links of several of the parts above. */
+:is(.inline, .site-header, .panel, .teaser) a:hover {
+  text-decoration: underline;
 }

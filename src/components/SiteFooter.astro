@@ -12,7 +12,7 @@ const { locale } = Astro.props;
 const { name, email } = await getAuthor();
 ---
 
-<footer id="footer">
+<footer id="footer" class="site-footer deep">
   <ProfileLinks locale={locale} />
   <ul class="plain">
     <li>&copy; Copyright</li>

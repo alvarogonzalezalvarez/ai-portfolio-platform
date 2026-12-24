@@ -9,6 +9,8 @@ export default defineConfig({
   site: SITE_ORIGIN,
   output: "static",
   trailingSlash: "always",
+  // One small file for every page: inside it, no page waits for a second request to be shown.
+  build: { inlineStylesheets: "always" },
   markdown: {
     // Its inline colours would not follow the light and dark schemes.
     syntaxHighlight: false,
