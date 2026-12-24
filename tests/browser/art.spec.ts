@@ -115,6 +115,31 @@ for (const path of [...HOMES, ...BLOG]) {
 }
 
 for (const path of HOMES) {
+  test(`${path} shows the code next to the portrait on a phone`, async ({ page }) => {
+    await open(page, path, 412);
+    const box = await page.locator(".portrait").boundingBox();
+    if (!box) throw new Error("The page has no portrait");
+    const picture = await pixels(page);
+    const colours = new Set<string>();
+    for (let y = Math.ceil(box.y); y < box.y + box.height - 1; y++) {
+      for (let x = Math.ceil(box.x + box.width) + 1; x < 412; x++) {
+        colours.add(picture.at(x, y).join());
+      }
+    }
+    expect(colours.size).toBeGreaterThan(1);
+  });
+
+  test(`${path} has no code behind a text with a small font`, async ({ page }) => {
+    await page.route(/swell-lines/, (route) => route.abort());
+    for (const size of ["10px", "12px"]) {
+      await open(page, path, 1280);
+      await page.addStyleTag({ content: `html { font-size: ${size} }` });
+      for (const { text, colours } of await behindTexts(page)) {
+        expect([...colours.keys()], `behind "${text}" at ${size}`).toEqual([DEEP]);
+      }
+    }
+  });
+
   test(`${path} draws the art at the same scale on a very wide window`, async ({ page }) => {
     const centre = async (width: number) => {
       await open(page, path, width);

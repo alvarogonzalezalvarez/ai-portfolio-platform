@@ -94,6 +94,17 @@ for (const { path } of ALL_PAGES) {
     expect(waiting).toEqual([]);
   });
 
+  test(`${path} shows its texts while the fonts load`, async ({ page }) => {
+    // `swap` is what makes the browser use a system font until the file arrives.
+    await page.goto(path);
+    const display = await page.evaluate(() =>
+      [...document.fonts]
+        .filter(({ family }) => !family.includes("fallback"))
+        .map((face) => face.display),
+    );
+    expect(display).toEqual(["swap", "swap"]);
+  });
+
   for (const colorScheme of SCHEMES) {
     test(`${path} shows the keyboard focus with the ${colorScheme} scheme`, async ({ page }) => {
       await page.emulateMedia({ colorScheme });

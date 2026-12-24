@@ -12,7 +12,7 @@ const COLOUR = "#5cc4c6";
 const DEEP = "#0a4a52";
 const LINES = 20;
 /** The code is drawn at this many pixels for each CSS pixel. */
-const DENSITY = 2;
+const DENSITY = 1.5;
 
 /** Part of the drawing, in pixels. `centre` is where `u` is 0: the centre of the page. */
 interface Canvas {
@@ -48,7 +48,7 @@ const round = (value: number) => Number(value.toFixed(1));
 
 /** A smooth path through the curve, from `start` to `end` pixels of the canvas. */
 function pathOf(line: number, { height, centre }: Canvas, start: number, end: number): string {
-  const step = 40;
+  const step = 60;
   const y = (x: number) => curve(line, (x - centre) / 1000, height);
   const slope = (x: number) => (y(x + 0.5) - y(x - 0.5)) * (step / 3);
   let path = `M${start} ${round(y(start))}`;
@@ -111,7 +111,7 @@ function codeOf(canvas: Canvas): string {
   return `<defs>${gradient}${paths.join("")}</defs><g fill="url(#code)" font-family="DejaVu Sans Mono" font-size="12.5">${texts.join("")}</g>`;
 }
 
-/** Without a hard edge if a header is higher than the art. */
+/** Without a hard edge if a header is higher than the art. A mask starts at -10% by default. */
 function verticalFade(content: string, { width, height }: Canvas): string {
   const stops = [
     [0, 0],
@@ -119,7 +119,7 @@ function verticalFade(content: string, { width, height }: Canvas): string {
     [0.88, 1],
     [1, 0],
   ].map(([at, opacity]) => `<stop offset="${at}" stop-color="#fff" stop-opacity="${opacity}"/>`);
-  return `<defs><linearGradient id="edges" x2="0" y2="1">${stops.join("")}</linearGradient><mask id="mask" maskUnits="userSpaceOnUse" width="${width}" height="${height}"><path fill="url(#edges)" d="M0 0h${width}v${height}H0z"/></mask></defs><g mask="url(#mask)">${content}</g>`;
+  return `<defs><linearGradient id="edges" x2="0" y2="1">${stops.join("")}</linearGradient><mask id="mask" maskUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}"><path fill="url(#edges)" d="M0 0h${width}v${height}H0z"/></mask></defs><g mask="url(#mask)">${content}</g>`;
 }
 
 const svgOf = ({ width, height }: Canvas, content: string) =>
@@ -154,17 +154,18 @@ try {
   );
   // The colour is the same everywhere and the drawing is in the transparency, so only the
   // second one needs quality. `exact` keeps the flat colour where nothing shows.
+  const { width, height } = await sharp(code).metadata();
   const alpha = await sharp(code).extractChannel("alpha").toBuffer();
   const webp = await sharp({
     create: {
-      width: codeCanvas.width * DENSITY,
-      height: codeCanvas.height * DENSITY,
+      width,
+      height,
       channels: 3,
       background: COLOUR,
     },
   })
     .joinChannel(alpha)
-    .webp({ quality: 1, alphaQuality: 10, effort: 6, exact: true })
+    .webp({ quality: 1, alphaQuality: 20, effort: 6, exact: true })
     .toBuffer();
   writeFileSync(output("src/assets/art/swell-code.webp"), webp);
 
