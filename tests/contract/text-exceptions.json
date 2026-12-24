@@ -145,12 +145,12 @@
   {
     "page": "home-en",
     "text": "Contact Details",
-    "reason": "The previous page showed the contact details twice. They are now shown once, in the contact section."
+    "reason": "The author removed this heading: the contact section already has its own."
   },
   {
     "page": "home-en",
     "text": "Álvaro González Álvarez",
-    "reason": "The previous page showed the contact details twice. They are now shown once, in the contact section."
+    "reason": "The previous page showed the name in the contact section and in the footer. It is now only in the footer."
   },
   {
     "page": "home-en",
@@ -180,12 +180,12 @@
   {
     "page": "home-es",
     "text": "Detalles de Contacto",
-    "reason": "The previous page showed the contact details twice. They are now shown once, in the contact section."
+    "reason": "The author removed this heading: the contact section already has its own."
   },
   {
     "page": "home-es",
     "text": "Álvaro González Álvarez",
-    "reason": "The previous page showed the contact details twice. They are now shown once, in the contact section."
+    "reason": "The previous page showed the name in the contact section and in the footer. It is now only in the footer."
   },
   {
     "page": "home-es",

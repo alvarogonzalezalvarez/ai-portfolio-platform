@@ -94,12 +94,21 @@
   /* Centres the content of an area whose background covers the whole width. */
   --space-gutter: max(var(--space-page), calc(50% - var(--width-content) / 2));
 
-  /* The height of the menu: two lines of links on a phone, and one on a wide window. */
-  --space-menu: 6rem;
+  /* The link colour of the system, for a visitor who forces their own colours. */
+  --color-system-link: LinkText;
+
+  /* The height of the menu: three lines of links on the narrowest phones, then two, then one. */
+  --space-menu: 8rem;
   --width-content: 67.5rem;
   --width-text: 40rem;
   --width-side: 14.5rem;
   --width-portrait: 9.5rem;
+}
+
+@media (width >= 22rem) {
+  :root {
+    --space-menu: 6rem;
+  }
 }
 
 @media (width >= 40rem) {

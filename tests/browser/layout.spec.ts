@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { ARTICLE_IDS, LOCALES, PAGES } from "../../src/domain/routes.ts";
 import { ALL_PAGES } from "./pages.ts";
@@ -92,7 +93,8 @@ for (const path of HOMES) {
 }
 
 for (const path of HOMES) {
-  for (const width of [412, 1280]) {
+  // The narrowest phones need three lines of links.
+  for (const width of [320, 351, 352, 412, 1280]) {
     test(`${path} keeps the menu at hand at ${width} pixels`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);
@@ -140,24 +142,44 @@ for (const path of HOMES) {
     await expect(page.locator(".site-header")).not.toBeInViewport();
   });
 
-  test(`${path} shows an icon next to the name of each profile`, async ({ page }) => {
-    await page.goto(path);
-    const links = await page.locator(".profiles a").evaluateAll((elements) =>
-      elements.map((element) => {
-        const { maskImage, width } = getComputedStyle(element, "::before");
-        return { name: element.textContent?.trim(), icon: maskImage, width: parseFloat(width) };
-      }),
-    );
-    // In the header and in the contact section.
-    expect(links.map(({ name }) => name)).toEqual(
-      Array.from({ length: 2 }, () => ["LinkedIn", "GitHub", "X"]).flat(),
-    );
-    expect(new Set(links.map(({ icon }) => icon)).size).toBe(3);
-    for (const { icon, width } of links) {
-      expect(icon).toContain("url(");
-      expect(width).toBeGreaterThan(10);
-    }
+  test(`${path} lets the menu go when it would fill a narrow window`, async ({ page }) => {
+    await page.setViewportSize({ width: 319, height: 900 });
+    await page.goto(`${path}#contact`);
+    await expect(page.locator(".site-header")).not.toBeInViewport();
   });
+
+  for (const forcedColors of ["none", "active"] as const) {
+    test(`${path} shows the icon of each profile, forced colours ${forcedColors}`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ forcedColors });
+      await page.goto(path);
+      const links = await page.locator(".profiles a").evaluateAll((elements) =>
+        elements.map((element) => {
+          const { maskImage, width, backgroundColor } = getComputedStyle(element, "::before");
+          return {
+            name: element.textContent?.trim() ?? "",
+            icon: decodeURIComponent(maskImage),
+            width: parseFloat(width),
+            colour: backgroundColor,
+            linkColour: getComputedStyle(element).color,
+          };
+        }),
+      );
+      // In the header and in the contact section.
+      expect(links.map(({ name }) => name)).toEqual(
+        Array.from({ length: 2 }, () => ["LinkedIn", "GitHub", "X"]).flat(),
+      );
+      for (const { name, icon, width, colour, linkColour } of links) {
+        const file = readFileSync(`src/assets/icons/${name.toLowerCase()}.svg`, "utf8");
+        const shape = / d="([^"]+)"/.exec(file)?.[1];
+        expect(shape).toBeTruthy();
+        expect(icon, name).toContain(shape);
+        expect(width).toBeGreaterThan(10);
+        expect(colour, name).toBe(linkColour);
+      }
+    });
+  }
 }
 
 for (const path of ARTICLES) {
@@ -166,8 +188,16 @@ for (const path of ARTICLES) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);
       for (const selector of [".prose > p", ".prose > h2", ".prose > img", ".prose > pre"]) {
-        const box = await boxOf(page.locator(selector).first());
-        expect(Math.abs(box.x + box.right - width), selector).toBeLessThanOrEqual(1);
+        await expect(page.locator(selector).first()).toBeVisible();
+      }
+      const parts = await page.locator(".prose > *").evaluateAll((elements) =>
+        elements.map((element) => {
+          const { left, right } = element.getBoundingClientRect();
+          return { name: element.outerHTML.slice(0, 60), sides: left + right };
+        }),
+      );
+      for (const { name, sides } of parts) {
+        expect(Math.abs(sides - width), name).toBeLessThanOrEqual(1);
       }
     }
   });
@@ -220,9 +250,10 @@ for (const { path } of ALL_PAGES.filter(({ status }) => status === 200)) {
     await page.goto(path);
     const dot = page.locator("#footer .author");
     expect(await dot.evaluate((name) => getComputedStyle(name, "::before").content)).toContain("·");
-    for (const width of [412, 1280]) {
+    for (const width of [320, 412, 1280]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);
+      await expect(page.locator("#footer .plain")).toHaveCSS("text-align", "center");
       const rows = new Map<number, { left: number; right: number }>();
       for (const item of await page.locator("#footer li").all()) {
         const { x, y, right } = await boxOf(item);
