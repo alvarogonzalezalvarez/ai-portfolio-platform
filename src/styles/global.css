@@ -254,9 +254,14 @@ main:has(> .deep:last-child) + .site-footer::before {
   content: "";
 }
 
-/* The name goes on after the "Copyright", and the address stands apart. */
+/* A dot between the year and the name. It is decoration, so it has no text for a screen reader. */
 .site-footer .plain {
-  column-gap: var(--space-tiny);
+  column-gap: var(--space-small);
+}
+
+.site-footer .author::before {
+  margin-inline-end: var(--space-small);
+  content: "·" / "";
 }
 
 @media (width >= 40rem) {

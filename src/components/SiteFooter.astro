@@ -20,7 +20,7 @@ const year = new Date().getUTCFullYear();
   {!brief && <ProfileLinks locale={locale} />}
   <ul class="plain">
     <li>&copy; Copyright {year}</li>
-    <li>{name}</li>
+    <li class="author">{name}</li>
     {!brief && (
       <li class="address">
         {ui[locale].emailLabel}: <a href={`mailto:${email}`}>{email}</a>

@@ -217,6 +217,9 @@ for (const { path } of ALL_PAGES) {
 
 for (const { path } of ALL_PAGES.filter(({ status }) => status === 200)) {
   test(`${path} centres the text of the footer`, async ({ page }) => {
+    await page.goto(path);
+    const dot = page.locator("#footer .author");
+    expect(await dot.evaluate((name) => getComputedStyle(name, "::before").content)).toContain("·");
     for (const width of [412, 1280]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);
