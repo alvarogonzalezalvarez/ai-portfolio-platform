@@ -36,7 +36,11 @@ Every indexable page SHALL list the absolute URL of each of its language version
 - **THEN** that page exists and lists the first one back
 
 ### Requirement: Language switch
-Every indexable page SHALL have a visible link to its version in the other language. The link SHALL be written in that language and work without JavaScript.
+Every indexable page SHALL have a visible link to its version in the other language. The link SHALL be written in that language and work without JavaScript. Next to it, the page SHALL show the name of its own language, marked as the current one and not as a link.
+
+#### Scenario: Current language
+- **WHEN** an indexable page is built
+- **THEN** its header shows "English" and "Español", in that order, and only the language of the page is marked as the current one
 
 #### Scenario: Switch to Spanish
 - **WHEN** a reader is on `/`
