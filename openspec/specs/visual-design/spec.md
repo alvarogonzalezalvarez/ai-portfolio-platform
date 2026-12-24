@@ -91,3 +91,25 @@ The paragraphs of an article SHALL have at most 80 characters per line on averag
 #### Scenario: Wide window
 - **WHEN** an article is opened at 1920 pixels wide
 - **THEN** its paragraphs of more than two lines have, on average, 80 characters per line or fewer
+
+#### Scenario: Centred content
+- **WHEN** an article is opened at 768, 1280 or 1920 pixels wide
+- **THEN** its paragraphs, headings, images and code are centred in the window
+
+### Requirement: Menu always at hand
+The header with the menu SHALL stay at the top of the window while the visitor scrolls, and SHALL NOT cover the title of a section opened from it. In a window lower than 480 pixels it SHALL scroll with the page, so that it does not hide the content.
+
+#### Scenario: From one section to another
+- **WHEN** a visitor opens each section of a home page from the menu, one after another, at 412 and at 1280 pixels wide
+- **THEN** the menu is visible at the top of the window each time, and the title of the section is below it
+
+#### Scenario: Low window
+- **WHEN** the contact section of a home page is opened in a window of 320 by 256 pixels
+- **THEN** the menu is not in view
+
+### Requirement: Icons of the profiles
+Each link to a public profile SHALL show the icon of its service next to its name. The icon SHALL be decoration only: the name stays as the text of the link.
+
+#### Scenario: Icons shown
+- **WHEN** a home page is opened
+- **THEN** each link to LinkedIn, GitHub and X has its own icon and its name
