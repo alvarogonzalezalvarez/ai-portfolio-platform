@@ -97,10 +97,10 @@ The paragraphs of an article SHALL have at most 80 characters per line on averag
 - **THEN** its paragraphs, headings, images and code are centred in the window
 
 ### Requirement: Menu always at hand
-The header with the menu SHALL stay at the top of the window while the visitor scrolls, and SHALL NOT cover the title of a section opened from it. In a window lower than 480 pixels it SHALL scroll with the page, so that it does not hide the content. The page SHALL glide to the section, except for a visitor whose system asks for less motion.
+The header with the menu SHALL stay at the top of the window while the visitor scrolls, and SHALL NOT cover the title of a section opened from it. In a window lower than 480 pixels or narrower than 320 it SHALL scroll with the page, so that it does not hide the content; both limits grow with the font size set in the browser. The page SHALL glide to the section, except for a visitor whose system asks for less motion.
 
 #### Scenario: From one section to another
-- **WHEN** a visitor opens each section of a home page from the menu, one after another, at 412 and at 1280 pixels wide
+- **WHEN** a visitor opens each section of a home page from the menu, one after another, at 320, 412 and 1280 pixels wide
 - **THEN** the menu is visible at the top of the window each time, and the title of the section is below it
 
 #### Scenario: Movement
@@ -117,6 +117,10 @@ Each link to a public profile SHALL show the icon of its service next to its nam
 #### Scenario: Icons shown
 - **WHEN** a home page is opened
 - **THEN** each link to LinkedIn, GitHub and X has its own icon and its name
+
+#### Scenario: Icons with forced colours
+- **WHEN** a home page is opened with the forced colours of the system, such as the high contrast of Windows
+- **THEN** each icon has the colour of its link
 
 ### Requirement: Year of the last publication
 The footer SHALL show, next to the copyright, the year in which the site was last built, so that nobody has to update it by hand.
