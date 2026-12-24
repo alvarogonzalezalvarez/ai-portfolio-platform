@@ -97,11 +97,15 @@ The paragraphs of an article SHALL have at most 80 characters per line on averag
 - **THEN** its paragraphs, headings, images and code are centred in the window
 
 ### Requirement: Menu always at hand
-The header with the menu SHALL stay at the top of the window while the visitor scrolls, and SHALL NOT cover the title of a section opened from it. In a window lower than 480 pixels it SHALL scroll with the page, so that it does not hide the content.
+The header with the menu SHALL stay at the top of the window while the visitor scrolls, and SHALL NOT cover the title of a section opened from it. In a window lower than 480 pixels it SHALL scroll with the page, so that it does not hide the content. The page SHALL glide to the section, except for a visitor whose system asks for less motion.
 
 #### Scenario: From one section to another
 - **WHEN** a visitor opens each section of a home page from the menu, one after another, at 412 and at 1280 pixels wide
 - **THEN** the menu is visible at the top of the window each time, and the title of the section is below it
+
+#### Scenario: Movement
+- **WHEN** a visitor opens a section from the menu, with and without the system preference for reduced motion
+- **THEN** the page jumps to the section with the preference, and passes through the places in between without it
 
 #### Scenario: Low window
 - **WHEN** the contact section of a home page is opened in a window of 320 by 256 pixels
