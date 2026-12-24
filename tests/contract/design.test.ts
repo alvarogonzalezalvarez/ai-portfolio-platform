@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { globSync, readFileSync } from "node:fs";
 import { brotliDecompressSync } from "node:zlib";
 import sharp from "sharp";
@@ -100,9 +101,11 @@ describe("portrait", () => {
     });
   });
 
-  it("does not replace the previous file", async () => {
-    const { width, height } = await sharp(`${DIST}/images/alvaro-gonzalez-alvarez.jpg`).metadata();
-    expect([width, height]).toEqual([256, 256]);
+  it("does not replace the previous file", () => {
+    const file = readFileSync(`${DIST}/images/alvaro-gonzalez-alvarez.jpg`);
+    expect(createHash("sha256").update(file).digest("hex")).toBe(
+      "bb31394e50919de50192062bdb2516b3b18aff25ae337e2c68403d980653b5df",
+    );
   });
 });
 
@@ -138,5 +141,30 @@ it("keeps the art out of the markup", () => {
   // The styles, in the head, are the only part of a page that names its files.
   for (const file of htmlFiles) {
     expect(document(file).querySelector("body")?.outerHTML).not.toContain("swell");
+  }
+});
+
+it.each(["swell-lines.svg", "swell-code.webp"])("fades %s out up to its edges", async (file) => {
+  const { data, info } = await sharp(`src/assets/art/${file}`)
+    .ensureAlpha()
+    .extractChannel("alpha")
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const { width, height } = info;
+  /** The most opaque pixel in a part of the picture, given as fractions of its size. */
+  const most = (left: number, right: number, top: number, bottom: number) => {
+    let opacity = 0;
+    for (let y = Math.floor(top * height); y < bottom * height; y++) {
+      for (let x = Math.floor(left * width); x < right * width; x++) {
+        opacity = Math.max(opacity, data[y * width + x] ?? 0);
+      }
+    }
+    return opacity;
+  };
+  // Still drawn near the right and bottom edges, but much less than in the middle.
+  const middle = most(0.4, 0.6, 0.4, 0.6);
+  for (const edge of [most(0.91, 0.95, 0, 1), most(0.3, 0.7, 0.91, 0.95)]) {
+    expect(edge).toBeGreaterThan(0);
+    expect(edge).toBeLessThan(middle);
   }
 });

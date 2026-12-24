@@ -270,7 +270,10 @@ main:has(> .deep:last-child) + .site-footer::before {
   .masthead {
     --width-portrait: 14.5rem;
 
-    /* The code starts 148 pixels left of the portrait: it must not reach a text. */
+    /* The code starts 264 pixels left of the centre of the portrait. The texts end before it,
+       also with a small font in the browser, which makes the portrait smaller but not the art. */
+    --space-art: max(9.375rem, 266px - var(--width-portrait) / 2);
+
     grid-template-columns: minmax(0, 1fr) var(--width-portrait);
     column-gap: var(--space-art);
     padding-block: var(--space-section);
@@ -437,7 +440,7 @@ main:has(> .deep:last-child) + .site-footer::before {
 
 .projects {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr));
   gap: var(--space-medium);
 }
 
