@@ -1,0 +1,20 @@
+import { SITE_ORIGIN } from "./site.ts"; export const LOCALES = ["en", "es"] as const; export type Locale = (typeof LOCALES)[number]; export const DEFAULT_LOCALE: Locale = "en";
+export const PAGES = { home: { en: "/", es: "/es/" }, blog: { en: "/blog/", es: "/es/blog/" }, "epic-win": { en: "/blog/github-pages-cloudflare-and-google-domains-epic-win/",
+es: "/es/blog/github-pages-cloudflare-y-google-domains-epic-win/", }, } as const satisfies Record<string, Record<Locale, `/${string}`>>; export type PageId = keyof typeof PAGES;
+const isPageId = (key: string): key is PageId => key in PAGES; export const PAGE_IDS: readonly PageId[] = Object.keys(PAGES).filter(isPageId); export const ARTICLE_IDS =
+["epic-win"] as const satisfies readonly PageId[]; export type ArticleId = (typeof ARTICLE_IDS)[number]; export const FEEDS = { en: "/blog/feed.xml", es: "/es/blog/feed.xml" }
+as const satisfies Record< Locale, `/${string}` >; export const LLMS_TXT = "/llms.txt"; export function markdownPath(path: string): string { return `${path}index.md`; } export
+function slugOf(page: PageId, locale: Locale): string { return PAGES[page][locale].split("/").at(-2) ?? ""; } export interface Alternate { hreflang: Locale | "x-default"; href:
+string; } export function absoluteUrl(path: string): string { return new URL(path, SITE_ORIGIN).href; } export function pageUrl(page: PageId, locale: Locale): string { return
+absoluteUrl(PAGES[page][locale]); } export function alternates(page: PageId): Alternate[] { return [ ...LOCALES.map((locale) => ({ hreflang: locale, href: pageUrl(page, locale)
+})), { hreflang: "x-default", href: pageUrl(page, DEFAULT_LOCALE) }, ]; } import { absoluteUrl, LOCALES, type Locale } from "./routes.ts"; export interface Author { name:
+string; shortName: string; jobTitle: string; locality: string; country: string; profiles: string[]; } export interface ProfilePageInput { author: Author; locale: Locale; url:
+string; description: string; } const home = absoluteUrl("/"); const personId = `${home}#person`; const websiteId = `${home}#website`; function siteNodes(author: Author) { return
+[ { "@type": "Person", "@id": personId, name: author.name, alternateName: author.shortName, jobTitle: author.jobTitle, url: home, address: { "@type": "PostalAddress",
+addressLocality: author.locality, addressCountry: author.country, }, sameAs: author.profiles, }, { "@type": "WebSite", "@id": websiteId, url: home, name: author.name,
+alternateName: author.shortName, inLanguage: [...LOCALES], }, ]; } export function profilePageGraph({ author, locale, url, description }: ProfilePageInput) { return {
+"@context": "https://schema.org", "@graph": [ ...siteNodes(author), { "@type": "ProfilePage", "@id": `${url}#webpage`, url, name: author.name, description, inLanguage: locale,
+isPartOf: { "@id": websiteId }, mainEntity: { "@id": personId }, }, ], }; } export interface ArticleInput { author: Author; locale: Locale; url: string; headline: string;
+description: string; image: string; published: Date; } export function articleGraph({ author, locale, url, headline, description, image, published, }: ArticleInput) { return {
+"@context": "https://schema.org", "@graph": [ ...siteNodes(author), { "@type": "Article", "@id": `${url}#article`, url, mainEntityOfPage: url, headline, description, image,
+datePublished: published.toISOString(), dateModified: published.toISOString(), inLanguage: locale, isPartOf: { "@id": websiteId }, author: { "@id": personId }, }, ], }; } export
