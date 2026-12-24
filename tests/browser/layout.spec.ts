@@ -102,15 +102,35 @@ for (const path of HOMES) {
         await expect(link).toBeInViewport();
         await link.click();
         await expect(page).toHaveURL(new RegExp(`${section}$`));
-        // The address changes one frame before the page moves.
+        // The address changes first, and then the page glides to the section.
         await expect(async () => {
           const menu = await boxOf(page.locator(".site-header"));
           const title = await boxOf(page.locator(section).locator("h2"));
           expect(menu.y).toBe(0);
           expect(title.y).toBeGreaterThanOrEqual(menu.bottom);
           expect(title.bottom).toBeLessThanOrEqual(900);
-        }).toPass({ timeout: 2000 });
+        }).toPass({ timeout: 4000 });
       }
+    });
+  }
+
+  for (const reducedMotion of ["no-preference", "reduce"] as const) {
+    test(`${path} moves to a section with motion set to ${reducedMotion}`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion });
+      await page.goto(path);
+      await page.locator('.site-header a[href="#contact"]').click();
+      // The places the page goes through, one for each frame.
+      const places = await page.evaluate(async () => {
+        const found = new Set<number>();
+        const end = performance.now() + 1500;
+        while (performance.now() < end) {
+          await new Promise(requestAnimationFrame);
+          found.add(Math.round(window.scrollY));
+        }
+        return found.size;
+      });
+      if (reducedMotion === "reduce") expect(places).toBeLessThanOrEqual(2);
+      else expect(places).toBeGreaterThan(5);
     });
   }
 
