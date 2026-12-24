@@ -75,7 +75,7 @@ On a wide window, the home page SHALL show the title of each section after the f
 
 #### Scenario: Wide window
 - **WHEN** a home page is opened at 1280 pixels wide
-- **THEN** the title of each section is to the left of its content, the date of each job is to the left of its description, and the ten projects form five rows of two
+- **THEN** the title of each section is to the left of its content, the date of each job is to the left of its description, and the eight projects form four rows of two
 
 #### Scenario: Phone
 - **WHEN** a home page is opened at 412 pixels wide
