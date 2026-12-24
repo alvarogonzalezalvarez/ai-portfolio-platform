@@ -42,14 +42,18 @@ const seo = {
   <SiteHeader page={id} locale={locale} />
   <main>
     <article>
-      <h1>{title}</h1>
-      <p>
-        <time datetime={published.toISOString()}>{formatDate(published, locale)}</time>
-        {` • ${author.name}`}
-      </p>
-      <Content />
+      <div class="masthead art deep">
+        <h1 class="long">{title}</h1>
+        <p>
+          <time datetime={published.toISOString()}>{formatDate(published, locale)}</time>
+          {` • ${author.name}`}
+        </p>
+      </div>
+      <div class="area reading prose">
+        <Content />
+      </div>
     </article>
-    <p>
+    <p class="area ruled reading">
       <a href={PAGES.home[locale]}>{author.shortName}</a>
     </p>
   </main>

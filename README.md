@@ -25,9 +25,11 @@ pnpm test:worker                       # the same on Cloudflare's runtime, witho
 BASE_URL=https://example.com pnpm test:http   # the same on any running address
 
 pnpm exec playwright install chromium  # once, for the two checks below
-pnpm test:browser                      # accessibility and 320-pixel width
+pnpm test:browser                      # accessibility, design and widths
 pnpm test:lighthouse                   # Lighthouse scores
 ```
+
+The picture of the page headers and the LinkedIn cover are drawn by `scripts/header-art.ts`, which is run by hand only to change them.
 
 ## Publishing
 
@@ -35,4 +37,4 @@ One build goes through the pipeline in `.github/workflows/ci.yml`: checks, previ
 
 ## License
 
-Code is released under the [MIT License](LICENSE). Site content (everything under `content/`, including the CV, articles and images) is excluded from it: all rights reserved.
+Code is released under the [MIT License](LICENSE). Site content (everything under `content/`, including the CV, articles and images) is excluded from it: all rights reserved. The fonts in `src/assets/fonts/` have their own licence, the SIL Open Font License.

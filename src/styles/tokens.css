@@ -1,15 +1,111 @@
+@font-face {
+  font-family: Newsreader;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../assets/fonts/newsreader-latin-opsz-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: Inter;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/fonts/inter-latin-wght-normal.woff2") format("woff2");
+}
+
+/* System fonts with the measures of the two above, so that the text does not move when they
+   arrive. Newsreader changes its width with its size: these are measured at the size of an
+   `h1` on a phone. Android has no Times New Roman, and many Linux systems only have DejaVu. */
+@font-face {
+  font-family: "Newsreader fallback";
+  size-adjust: 106%;
+  ascent-override: 69.3%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+  src: local("Times New Roman"), local("Liberation Serif"), local("Tinos");
+}
+
+@font-face {
+  font-family: "Newsreader fallback for Android";
+  size-adjust: 92%;
+  ascent-override: 79.9%;
+  descent-override: 28.8%;
+  line-gap-override: 0%;
+  src: local("Noto Serif");
+}
+
+@font-face {
+  font-family: "Newsreader fallback for Linux";
+  size-adjust: 83%;
+  ascent-override: 88.6%;
+  descent-override: 31.9%;
+  line-gap-override: 0%;
+  src: local("DejaVu Serif");
+}
+
+@font-face {
+  font-family: "Inter fallback";
+  size-adjust: 105.7%;
+  ascent-override: 91.7%;
+  descent-override: 22.8%;
+  line-gap-override: 0%;
+  src: local("Arial"), local("Liberation Sans"), local("Arimo"), local("Roboto");
+}
+
+@font-face {
+  font-family: "Inter fallback for Linux";
+  size-adjust: 95%;
+  ascent-override: 102%;
+  descent-override: 25.4%;
+  line-gap-override: 0%;
+  src: local("DejaVu Sans");
+}
+
 :root {
   color-scheme: light dark;
 
-  --color-text: light-dark(#1b1b1f, #ececf0);
-  --color-surface: light-dark(#fff, #16161a);
-  --color-muted: light-dark(#55555e, #b4b4be);
-  --color-border: light-dark(#d8d8de, #3a3a42);
-  --font-body: system-ui, sans-serif;
+  --color-surface: light-dark(#fff, #111817);
+  --color-tint: light-dark(#f3f7f6, #1a2422);
+  --color-text: light-dark(#17201f, #e8eeec);
+  --color-muted: light-dark(#56635f, #a3b1ad);
+  --color-accent: light-dark(#0b6b74, #56cfd2);
+  --color-line: light-dark(#d9e0de, #2c3937);
+  --color-deep: #0a4a52;
+  --font-heading:
+    newsreader, "Newsreader fallback", "Newsreader fallback for Android", georgia, serif;
+  --font-body: inter, "Inter fallback", "Inter fallback for Linux", system-ui, sans-serif;
+  --font-code: ui-monospace, "Cascadia Code", menlo, consolas, monospace;
+  --font-size-title: clamp(3rem, 7vw, 5.5rem);
+  --font-size-title-long: clamp(2.25rem, 4.6vw, 3.5rem);
+  --font-size-section: 1.875rem;
+  --font-size-entry: 1.4375rem;
+  --font-size-email: clamp(1rem, 2.2vw, 1.4375rem);
+  --font-size-label: 1.125rem;
+  --font-size-lead: clamp(1.125rem, 1.7vw, 1.3125rem);
   --font-size-body: 1.0625rem;
   --font-size-small: 0.9375rem;
+  --font-size-tag: 0.875rem;
+  --space-tiny: 0.25rem;
   --space-small: 0.5rem;
+  --space-medium: 1rem;
   --space-page: 1.5rem;
-  --space-section: 3rem;
-  --width-content: 45rem;
+  --space-large: 2.5rem;
+  --space-section: 4rem;
+
+  /* Between the texts of a header and the portrait. The code starts 148 pixels before it. */
+  --space-art: 9.375rem;
+
+  /* Centres the content of an area whose background covers the whole width. */
+  --space-gutter: max(var(--space-page), calc(50% - var(--width-content) / 2));
+  --width-content: 67.5rem;
+  --width-text: 40rem;
+  --width-side: 14.5rem;
+  --width-portrait: 9.5rem;
+}
+
+/* Whatever is inside a deep area takes its colours from here, with either scheme. */
+.deep {
+  --color-text: #fff;
+  --color-muted: #cfe6e5;
+  --color-accent: #8fe3e2;
+  --color-line: #2b6870;
 }
