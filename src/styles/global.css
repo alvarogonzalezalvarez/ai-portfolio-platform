@@ -259,11 +259,14 @@ main:has(> .deep:last-child) + .site-footer::before {
   column-gap: var(--space-tiny);
 }
 
-.site-footer .address {
-  margin-inline-start: var(--space-page);
+@media (width >= 40rem) {
+  .site-footer .address {
+    margin-inline-start: var(--space-page);
+  }
 }
 
 .site-footer ul {
+  justify-content: center;
   margin-block: 0 var(--space-small);
 }
 
