@@ -84,6 +84,16 @@ describe.each(versions)("$page page in $locale", ({ page, locale }) => {
     ]);
     expect(links.filter((a) => a.closest("[hidden]"))).toEqual([]);
   });
+
+  it("shows both languages and marks its own, which is not a link", () => {
+    const options = root.querySelectorAll(".site-header .languages li");
+    expect(options.map((option) => option.text.trim())).toEqual(["English", "Español"]);
+    const [current, ...others] = root.querySelectorAll('.languages [aria-current="true"]');
+    expect(others).toEqual([]);
+    expect(current?.text).toBe(locale === "es" ? "Español" : "English");
+    expect(current?.closest("a")).toBeNull();
+    expect(current?.closest("[lang]")?.getAttribute("lang")).toBe(locale);
+  });
 });
 
 describe.each(PREVIOUS_PAGES)("previews of $path", ({ path, recorded }) => {

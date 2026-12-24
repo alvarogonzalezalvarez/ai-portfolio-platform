@@ -52,6 +52,21 @@
     "replacement": "© Copyright"
   },
   {
+    "page": "home-en",
+    "text": "Contact Details",
+    "reason": "The author removed it: the contact section and the footer below it repeated the same details."
+  },
+  {
+    "page": "home-en",
+    "text": "Álvaro González Álvarez",
+    "reason": "The author removed it: the contact section and the footer below it repeated the same details."
+  },
+  {
+    "page": "home-en",
+    "text": "e-mail: contact@alvarogonzalezalvarez.com",
+    "reason": "The author removed it: the contact section and the footer below it repeated the same details."
+  },
+  {
     "page": "home-es",
     "text": "Show navigation Hide navigation",
     "reason": "The mobile menu needed JavaScript. The navigation is now always shown."
@@ -102,6 +117,21 @@
     "text": "© Copyright 2018",
     "reason": "The year was outdated.",
     "replacement": "© Copyright"
+  },
+  {
+    "page": "home-es",
+    "text": "Detalles de Contacto",
+    "reason": "The author removed it: the contact section and the footer below it repeated the same details."
+  },
+  {
+    "page": "home-es",
+    "text": "Álvaro González Álvarez",
+    "reason": "The author removed it: the contact section and the footer below it repeated the same details."
+  },
+  {
+    "page": "home-es",
+    "text": "e-mail: contact@alvarogonzalezalvarez.com",
+    "reason": "The author removed it: the contact section and the footer below it repeated the same details."
   },
   {
     "page": "blog",

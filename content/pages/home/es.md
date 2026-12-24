@@ -25,5 +25,4 @@ projects:
 contact:
   heading: "Cómo Contactar"
   lead: "Puedes contactar conmigo en cualquier momento por correo electrónico. También puedes visitar cualquiera de mis redes sociales."
-  details: "Detalles de Contacto"
 ---

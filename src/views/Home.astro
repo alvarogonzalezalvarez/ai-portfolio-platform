@@ -142,10 +142,7 @@ const seo = { page: "home", description, siteName: author.name, preview: AUTHOR_
       <h2>{texts.contact.heading}</h2>
       <div class="area-content">
         <p>{texts.contact.lead}</p>
-        <h3 class="label">{texts.contact.details}</h3>
         <p>
-          {author.name}
-          <br />
           <a class="email" href={`mailto:${author.email}`}>
             {author.email}
           </a>
@@ -154,5 +151,5 @@ const seo = { page: "home", description, siteName: author.name, preview: AUTHOR_
       </div>
     </section>
   </main>
-  <SiteFooter locale={locale} />
+  <SiteFooter locale={locale} brief />
 </Base>

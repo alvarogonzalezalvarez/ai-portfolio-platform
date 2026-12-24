@@ -27,7 +27,7 @@ const home = defineCollection({
       skills: text,
     }),
     projects: z.strictObject({ heading: text }),
-    contact: z.strictObject({ heading: text, lead: text, details: text }),
+    contact: z.strictObject({ heading: text, lead: text }),
   }),
 });
 

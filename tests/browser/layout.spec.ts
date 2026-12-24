@@ -148,9 +148,9 @@ for (const path of HOMES) {
         return { name: element.textContent?.trim(), icon: maskImage, width: parseFloat(width) };
       }),
     );
-    // In the header, the contact section and the footer.
+    // In the header and in the contact section.
     expect(links.map(({ name }) => name)).toEqual(
-      Array.from({ length: 3 }, () => ["LinkedIn", "GitHub", "X"]).flat(),
+      Array.from({ length: 2 }, () => ["LinkedIn", "GitHub", "X"]).flat(),
     );
     expect(new Set(links.map(({ icon }) => icon)).size).toBe(3);
     for (const { icon, width } of links) {
