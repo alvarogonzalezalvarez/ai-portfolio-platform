@@ -148,6 +148,14 @@ img {
   content: "";
 }
 
+/* With forced colours, the browser would paint the icon in the colour of the page. */
+@media (forced-colors: active) {
+  .profiles a::before {
+    background: var(--color-system-link);
+    forced-color-adjust: none;
+  }
+}
+
 .profiles .linkedin {
   --icon: url("../assets/icons/linkedin.svg");
 }
@@ -182,8 +190,9 @@ img {
 
 /* Header and footer of the site */
 
-/* It follows the visitor, except in a window so low that it would hide the text. */
-@media (height >= 30rem) {
+/* It follows the visitor, except in a window so low or narrow that it would hide the text. With a
+   large font in the browser, both limits grow with it. */
+@media (height >= 30rem) and (width >= 20rem) {
   .site-header {
     position: sticky;
     z-index: 1;
@@ -254,14 +263,18 @@ main:has(> .deep:last-child) + .site-footer::before {
   content: "";
 }
 
-/* A dot between the year and the name. It is decoration, so it has no text for a screen reader. */
 .site-footer .plain {
   column-gap: var(--space-small);
+  text-align: center;
 }
 
-.site-footer .author::before {
-  margin-inline-end: var(--space-small);
-  content: "·" / "";
+/* A dot between the year and the name, where both fit in one line. It is decoration, so it has no
+   text for a screen reader. */
+@media (width >= 23rem) {
+  .site-footer .author::before {
+    margin-inline-end: var(--space-small);
+    content: "·" / "";
+  }
 }
 
 @media (width >= 40rem) {
