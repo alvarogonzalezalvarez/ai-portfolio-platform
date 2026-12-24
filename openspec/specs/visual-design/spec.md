@@ -117,3 +117,10 @@ Each link to a public profile SHALL show the icon of its service next to its nam
 #### Scenario: Icons shown
 - **WHEN** a home page is opened
 - **THEN** each link to LinkedIn, GitHub and X has its own icon and its name
+
+### Requirement: Year of the last publication
+The footer SHALL show, next to the copyright, the year in which the site was last built, so that nobody has to update it by hand.
+
+#### Scenario: Year in the footer
+- **WHEN** the site is built
+- **THEN** the footer of every page that has one shows "© Copyright" followed by the year of the build
