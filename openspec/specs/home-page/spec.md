@@ -47,11 +47,15 @@ The projects section SHALL show each project of the previous site with its name,
 - **THEN** it lists the ten projects of the previous site in the same order, with the same links, and each image has the name of its project as alternative text or next to it
 
 ### Requirement: Contact without a form
-Each home page SHALL show the contact email address as a link that opens an email, and links to the author's public profiles. It SHALL NOT have a form.
+Each home page SHALL show the contact email address as a link that opens an email, and links to the author's public profiles. It SHALL NOT have a form. Its footer, right below, SHALL NOT repeat the address or the profiles.
 
 #### Scenario: Contact by email
 - **WHEN** a home page is built
 - **THEN** its contact section has a `mailto:` link whose text is the same address, and no form
+
+#### Scenario: Footer of a home page
+- **WHEN** a home page is built
+- **THEN** its footer has the copyright and the name of the author, and no link
 
 #### Scenario: Public profiles
 - **WHEN** a home page is built
