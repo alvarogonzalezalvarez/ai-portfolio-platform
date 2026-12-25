@@ -1,6 +1,6 @@
 ---
-title: "Álvaro González | Software Architect: web escalable e IA"
-description: "Álvaro González Álvarez — Software Architect. Web y eCommerce escalables e ingeniería de software con IA (SDD, agentes y MCP). CV y proyectos."
+title: "Álvaro González | Software Architect: Web e IA agéntica"
+description: "CV y proyectos de Álvaro González Álvarez. Arquitectura web y eCommerce de alta escalabilidad e ingeniería de software con IA (SDD, agentes y MCP)."
 heading: "Álvaro González"
 introduction: "Ingeniero de software con amplia experiencia en el diseño de aplicaciones web y eCommerce de alta escalabilidad, combinando actualmente la arquitectura con la ingeniería asistida por IA."
 nav:
