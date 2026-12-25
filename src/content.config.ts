@@ -96,6 +96,8 @@ const projects = defineCollection({
   }),
 });
 
+const organization = z.strictObject({ name: text, url: z.url() });
+
 const person = defineCollection({
   loader: file("./content/person.json"),
   schema: z.strictObject({
@@ -103,7 +105,10 @@ const person = defineCollection({
     shortName: text,
     jobTitle: text,
     locality: text,
-    country: text,
+    countryCode: z.string().regex(/^[A-Z]{2}$/),
+    employer: organization,
+    university: organization,
+    topics: z.array(text).min(1),
     email: z.email(),
     profiles: z.array(z.url()).min(1),
   }),

@@ -7,6 +7,7 @@ import { getAuthor, getHomeTexts, getProjects, getResume } from "../content.ts";
 import { profilePageGraph, serializeJsonLd } from "../domain/jsonld.ts";
 import { AUTHOR_PREVIEW } from "../domain/preview.ts";
 import { PAGES, pageUrl, type Locale } from "../domain/routes.ts";
+import { PORTRAIT } from "../domain/site.ts";
 import { ui } from "../i18n/ui.ts";
 import Base from "../layouts/Base.astro";
 
@@ -20,7 +21,13 @@ const resume = await getResume(locale);
 const projects = await getProjects();
 const author = await getAuthor();
 const { title, description, nav } = texts;
-const jsonLd = profilePageGraph({ author, locale, url: pageUrl("home", locale), description });
+const jsonLd = profilePageGraph({
+  author,
+  skills: resume.skills,
+  locale,
+  url: pageUrl("home", locale),
+  description,
+});
 const links = [
   { href: "#home", label: nav.home },
   { href: "#about", label: nav.about },
@@ -38,13 +45,7 @@ const seo = { page: "home", description, siteName: author.name, preview: AUTHOR_
   <main>
     <section id="home" class="masthead with-portrait art deep">
       <h1>{texts.heading}</h1>
-      <img
-        class="portrait"
-        src="/images/alvaro-gonzalez-alvarez-portrait.jpg"
-        alt={author.name}
-        width="480"
-        height="480"
-      />
+      <img class="portrait" src={PORTRAIT} alt={author.name} width="480" height="480" />
       <p class="lead">{texts.introduction}</p>
       <ProfileLinks locale={locale} />
     </section>

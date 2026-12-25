@@ -2,7 +2,7 @@
 import { render } from "astro:content";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
-import { getArticle, getAuthor } from "../content.ts";
+import { getArticle, getAuthor, getResume } from "../content.ts";
 import { formatDate } from "../domain/dates.ts";
 import { articleGraph, serializeJsonLd } from "../domain/jsonld.ts";
 import { absoluteUrl, PAGES, pageUrl, type ArticleId, type Locale } from "../domain/routes.ts";
@@ -18,8 +18,10 @@ const entry = await getArticle(id, locale);
 const { title, description, published, tag, image } = entry.data;
 const { Content } = await render(entry);
 const author = await getAuthor();
+const { skills } = await getResume(locale);
 const jsonLd = articleGraph({
   author,
+  skills,
   locale,
   url: pageUrl(id, locale),
   headline: title,

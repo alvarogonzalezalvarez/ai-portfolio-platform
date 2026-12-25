@@ -1,16 +1,28 @@
 import { absoluteUrl, LOCALES, type Locale } from "./routes.ts";
+import { PORTRAIT } from "./site.ts";
+
+interface Organization {
+  name: string;
+  url: string;
+}
 
 export interface Author {
   name: string;
   shortName: string;
   jobTitle: string;
   locality: string;
-  country: string;
+  countryCode: string;
+  employer: Organization;
+  university: Organization;
+  /** What the author specialises in, in the same words in every language. */
+  topics: string[];
   profiles: string[];
 }
 
 export interface ProfilePageInput {
   author: Author;
+  /** Skills of the resume. */
+  skills: string[];
   locale: Locale;
   /** Canonical URL of the page. */
   url: string;
@@ -25,7 +37,7 @@ const websiteId = `${home}#website`;
  * The author and the website, the same on every page that names them. The `@id` values
  * are the ones the previous site published, so they keep naming the same things.
  */
-function siteNodes(author: Author) {
+function siteNodes(author: Author, skills: string[]) {
   return [
     {
       "@type": "Person",
@@ -34,11 +46,15 @@ function siteNodes(author: Author) {
       alternateName: author.shortName,
       jobTitle: author.jobTitle,
       url: home,
+      image: absoluteUrl(PORTRAIT),
       address: {
         "@type": "PostalAddress",
         addressLocality: author.locality,
-        addressCountry: author.country,
+        addressCountry: author.countryCode,
       },
+      knowsAbout: [...author.topics, ...skills],
+      alumniOf: { "@type": "CollegeOrUniversity", ...author.university },
+      worksFor: { "@type": "Organization", ...author.employer },
       sameAs: author.profiles,
     },
     {
@@ -48,16 +64,17 @@ function siteNodes(author: Author) {
       name: author.name,
       alternateName: author.shortName,
       inLanguage: [...LOCALES],
+      publisher: { "@id": personId },
     },
   ];
 }
 
 /** Structured data of a page about the author. */
-export function profilePageGraph({ author, locale, url, description }: ProfilePageInput) {
+export function profilePageGraph({ author, skills, locale, url, description }: ProfilePageInput) {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      ...siteNodes(author),
+      ...siteNodes(author, skills),
       {
         "@type": "ProfilePage",
         "@id": `${url}#webpage`,
@@ -74,6 +91,8 @@ export function profilePageGraph({ author, locale, url, description }: ProfilePa
 
 export interface ArticleInput {
   author: Author;
+  /** Skills of the resume. */
+  skills: string[];
   locale: Locale;
   /** Canonical URL of the article. */
   url: string;
@@ -87,6 +106,7 @@ export interface ArticleInput {
 /** Structured data of an article. It has not changed since it was published. */
 export function articleGraph({
   author,
+  skills,
   locale,
   url,
   headline,
@@ -97,7 +117,7 @@ export function articleGraph({
   return {
     "@context": "https://schema.org",
     "@graph": [
-      ...siteNodes(author),
+      ...siteNodes(author, skills),
       {
         "@type": "Article",
         "@id": `${url}#article`,
