@@ -48,6 +48,16 @@ function contentOf(locale: string): unknown[] {
   return [parseYaml(frontMatter), resume];
 }
 
+function hasCourses(resume: unknown): resume is { courses: { subject: string }[] } {
+  return typeof resume === "object" && resume !== null && "courses" in resume;
+}
+
+function courseSubjects(locale: string): string[] {
+  const resume: unknown = JSON.parse(readFileSync(`content/resume/${locale}.json`, "utf8"));
+  if (!hasCourses(resume)) throw new Error(`content/resume/${locale}.json has no courses`);
+  return resume.courses.map(({ subject }) => subject);
+}
+
 function strings(value: unknown): string[] {
   if (typeof value === "string") return [value];
   if (typeof value !== "object" || value === null) return [];
@@ -83,6 +93,7 @@ function facts(root: HTMLElement) {
       entries.push(...textsOf(child, "li"));
     } else {
       entries.push({
+        years: textsOf(child, ".date").flatMap((date) => date.match(/\d{4}/g) ?? []),
         highlights: child.querySelectorAll(".details > ul:not([class]) li").length,
         websites: textsOf(child, ".websites li"),
         technologies: child.querySelectorAll(".stack > div").map((group) => textsOf(group, "li")),
@@ -96,6 +107,8 @@ it("states the same facts in both languages", () => {
   const english = facts(document("index.html"));
   expect(english).toHaveLength(5);
   expect(facts(document("es/index.html"))).toEqual(english);
+  // The titles of the courses are translated, so their subjects tell their order.
+  expect(courseSubjects("es")).toEqual(courseSubjects("en"));
 });
 
 it("finds another address or a telephone link in a copy of a home page", () => {
@@ -111,11 +124,23 @@ describe.each(HOMES)("home page in $locale", (home) => {
   const links = root.querySelectorAll('nav a[href^="#"], nav a[href*="blog"]');
 
   it("shows every text of its content files", () => {
-    const shown = new Set(root.querySelectorAll("*").map((element) => normalize(element.text))).add(
+    // Only elements without others inside, so that each text of the page counts once.
+    const shown = root
+      .querySelectorAll("*")
+      .filter((element) => element.querySelectorAll("*").length === 0)
+      .map((element) => normalize(element.text));
+    shown.push(
       normalize(root.querySelector('meta[name="description"]')?.getAttribute("content") ?? ""),
     );
-    const written = strings(contentOf(home.locale)).map(normalize);
-    expect(written.filter((text) => !shown.has(text))).toEqual([]);
+    // A text written twice must be there twice.
+    const missing = strings(contentOf(home.locale))
+      .map(normalize)
+      .filter((text) => {
+        const at = shown.indexOf(text);
+        if (at !== -1) shown.splice(at, 1);
+        return at === -1;
+      });
+    expect(missing).toEqual([]);
   });
 
   it("starts the resume with the current job", () => {
