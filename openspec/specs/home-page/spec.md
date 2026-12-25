@@ -14,7 +14,7 @@ Each home page SHALL have a visible link to the blog page in its own language.
 - **THEN** its navigation has a link to `/blog/` or `/es/blog/`, respectively
 
 ### Requirement: Home page sections
-Each home page SHALL have, in this order, the sections about, resume, projects and contact. The resume SHALL cover work, certifications, education and skills.
+Each home page SHALL have, in this order, the sections about, resume, projects and contact. The resume SHALL cover work, certifications, courses, education and skills.
 
 #### Scenario: Sections present
 - **WHEN** a home page is built
@@ -26,18 +26,7 @@ Each home page SHALL have, in this order, the sections about, resume, projects a
 
 #### Scenario: Section navigation
 - **WHEN** a home page is built
-- **THEN** its navigation has the section links of the previous site, with the same names, and each leads to an element of the page
-
-### Requirement: Migrated texts are kept
-Until a later change updates them, the home pages SHALL keep the texts of the previous site in the same language. The only exceptions SHALL be a recorded list of texts that were removed or replaced, each with its reason.
-
-#### Scenario: Texts match the previous site
-- **WHEN** the recorded texts of a previous home page are compared with the new one
-- **THEN** each of them is in the new page or in the list of exceptions
-
-#### Scenario: Unexplained loss
-- **WHEN** a recorded text is missing from the page and has no recorded exception
-- **THEN** verification fails and names the text
+- **THEN** its navigation has the section links of the previous site, with the same names except "Sobre mí", which gains its accent, and each leads to an element of the page
 
 ### Requirement: Projects
 The projects section SHALL show each project of the previous site whose own site still works, with its name, type, image and link.
@@ -79,3 +68,28 @@ Each home page SHALL show one portrait of the author, in a circle, in its first 
 #### Scenario: Previous portrait
 - **WHEN** a client requests `/images/alvaro-gonzalez-alvarez.jpg`
 - **THEN** the site serves the same image as before
+
+### Requirement: Current profile
+Each home page SHALL present the author with the texts that the author approved, and its first job SHALL be the current one.
+
+#### Scenario: Approved texts
+- **WHEN** a home page is built
+- **THEN** it shows every text of its content files, and its first job is "Software Architect | High-Scale Web & eCommerce"
+
+#### Scenario: Former company name
+- **WHEN** a home page names atSistemas
+- **THEN** it does so only as the former name of knowmad mood
+
+### Requirement: Same facts in both languages
+The two home pages SHALL state the same jobs, technologies, certifications, courses, education and skills.
+
+#### Scenario: Resumes compared
+- **WHEN** the resumes in English and Spanish are compared
+- **THEN** they have the same number of entries of each kind, in the same order, with the same websites, technologies and skills
+
+### Requirement: No private data
+The home pages SHALL show no contact data of the author other than the contact email address and the public profiles.
+
+#### Scenario: Contact data
+- **WHEN** a home page is built
+- **THEN** the only email address in it is `contact@alvarogonzalezalvarez.com`, and it has no telephone link

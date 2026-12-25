@@ -13,13 +13,6 @@ Every indexable page SHALL have one non-empty title and one non-empty meta descr
 - **WHEN** an indexable page is built
 - **THEN** it has exactly one title and one meta description, and neither is empty
 
-### Requirement: Home page texts are preserved
-Until a later change updates them, the home pages SHALL keep the title, meta description and `h1` that the previous site had in the same language.
-
-#### Scenario: Texts match the previous site
-- **WHEN** the home pages are built
-- **THEN** their title, meta description and `h1` equal the recorded texts of the previous site
-
 ### Requirement: Canonical URL
 Every indexable page SHALL declare one canonical URL: its own absolute URL on `https://alvarogonzalezalvarez.com`.
 
@@ -121,3 +114,17 @@ Every article SHALL include JSON-LD that describes it as an `Article` with its h
 #### Scenario: Same author as the home page
 - **WHEN** the JSON-LD of an article and of the home page are compared
 - **THEN** their `Person` data are identical, and every reference in the article resolves to a node in the same page
+
+### Requirement: Home page describes the author
+The title of each home page SHALL start with the name of the author, and its title and description SHALL fit in a search result.
+
+#### Scenario: Title and description
+- **WHEN** a home page is built
+- **THEN** its title starts with "Álvaro González" and has 65 characters or fewer, its description has 160 or fewer, and its `h1` is "Álvaro González"
+
+### Requirement: Job title matches the resume
+The job title in the structured data SHALL be the one of the current job.
+
+#### Scenario: Structured data and resume
+- **WHEN** a home page is built
+- **THEN** the job title of `#person` is "Software Architect", and the title of the first job starts with it

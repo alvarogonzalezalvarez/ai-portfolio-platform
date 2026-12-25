@@ -6,7 +6,7 @@ Steps marked **Author** are done by hand by the author, never by an agent.
 
 ## Phase 1: replace the current site
 
-The order matters: content and design first, domain second, new texts last, so that the effect of each step on ranking can be measured.
+The order matters: content, design and texts first, domain last. The new texts reach the public with the domain, so their effect on ranking cannot be measured apart from it.
 
 1. **Search baseline.** **Author:** export queries and pages from Search Console (16 months).
 2. **Blog comments:** let readers comment on articles with giscus, which stores the comments in GitHub Discussions. Needs an ADR, because it is the first third-party script. The article stays complete without JavaScript, the script loads only near the comments, and both languages of an article share one thread. The domain switch does not wait for it.
@@ -15,8 +15,8 @@ The order matters: content and design first, domain second, new texts last, so t
    - **Author:** in Cloudflare, add a 301 from `www` to the apex that keeps the path (GitHub Pages sends it today), and check that the Search, Agent and Training policies are set to allow.
    - **Author:** switch the domain to the Worker. Leave the MX and TXT records as they are, and keep the GitHub Pages repositories as the way back.
    - **Author:** submit the sitemap in Search Console. Enable Cloudflare Web Analytics.
-4. **CV and text update:** new title, description, introduction and work history, with facts supplied by the author.
 
 ## Later
 
+- A section on the home pages for personal projects, which the author keeps adding to.
 - AI and MCP demos, each deployed on its own subdomain and linked from the portfolio. They need an ADR first, covering provider-independent LLM access and spending limits.
