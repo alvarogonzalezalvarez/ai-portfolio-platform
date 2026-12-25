@@ -6,9 +6,9 @@ The exact texts of the home pages. What is not here does not change.
 
 | | Spanish | English |
 |---|---|---|
-| Title | Álvaro González \| Arquitecto de software: web, eCommerce e IA | Álvaro González \| Software Architect: Web, eCommerce & AI |
-| Description | Arquitecto de software especializado en web y eCommerce de alta escalabilidad: caché HTTP, CDN y Edge Computing, agentes de IA, MCP y Spec-Driven Development. | Software architect specialized in high-scale web and eCommerce: HTTP caching, CDN and edge computing, AI agents, MCP and Spec-Driven Development. |
-| Introduction | Arquitecto de software de Jerez de la Frontera, especializado en web y eCommerce de alta escalabilidad. Combino la arquitectura web con la ingeniería asistida por IA. | Software architect from Jerez de la Frontera (Spain), specialized in high-scale web and eCommerce. I combine web architecture with AI-assisted engineering. |
+| Title | Álvaro González \| Software Architect: web escalable e IA | Álvaro González \| Software Architect: Scalable Web & AI |
+| Description | Software Architect especializado en web y eCommerce de alta escalabilidad. Aplicaciones optimizadas para caché y CDN, agentes de IA y Spec-Driven Development. | Software Architect specialized in high-scale web and eCommerce. Applications optimized for caching and CDNs, AI agents and Spec-Driven Development. |
+| Introduction | Arquitecto de software especializado en web y eCommerce de alta escalabilidad. Combino la arquitectura web con la ingeniería asistida por IA. | Software architect specialized in high-scale web and eCommerce. I combine web architecture with AI-assisted engineering. |
 | Menu | Sobre mí | No change |
 | First block of the resume | Experiencia | No change |
 | New block of the resume | Cursos | Courses |
@@ -57,7 +57,7 @@ English:
 | ✔ Back End: | Java, Node.js, IBM WebSphere Commerce 7 |
 | ✔ Front End (JavaScript): | FreeMarker, jQuery, AngularJS |
 | ✔ Caché HTTP, CDN y Edge: · ✔ HTTP cache, CDN and edge: | Varnish, Akamai, Fastly, Tencent |
-| ✔ IA: · ✔ AI: | MCP, GitHub Copilot, Claude Code |
+| ✔ IA: · ✔ AI: | MCP, GitHub Copilot, Claude Code, OpenCode |
 
 ## Job for Privalia
 
@@ -81,7 +81,7 @@ LinkedIn gives no date or hours for them, so none is shown.
 
 ## Skills, in both languages
 
-Spec-Driven Development, MCP, Claude Code, GitHub Copilot, Java, Java EE, Node.js, JavaScript, HTML, CSS, SQL, Spring MVC, Varnish, Akamai, Fastly, IBM WebSphere Commerce
+Spec-Driven Development, MCP, Claude Code, OpenCode, GitHub Copilot, Java, Java EE, Node.js, JavaScript, HTML, CSS, SQL, Spring MVC, Varnish, Akamai, Fastly, IBM WebSphere Commerce
 
 ## Certification and education
 
