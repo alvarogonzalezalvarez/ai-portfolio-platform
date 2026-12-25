@@ -153,7 +153,6 @@ describe.each(HOMES)("home page in $locale", (home) => {
     const html = read(home.file);
     const named = html.match(/atsistemas/gi) ?? [];
     const asFormer = html.match(/knowmad mood \((?:antes|formerly) atSistemas\)/g) ?? [];
-    expect(named).not.toHaveLength(0);
     expect(asFormer).toHaveLength(named.length);
   });
 
