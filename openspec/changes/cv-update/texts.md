@@ -27,7 +27,7 @@ The job title in the structured data is "Software Architect".
 
 1. I am a software engineer and architect. I have worked in web development, both front end and back end, since 2008, and in eCommerce since 2012. I design high-scale applications optimized to integrate with and leverage HTTP caching, CDN and edge computing solutions.
 2. Since 2015, I have been part of the Web Architecture team at Inditex (via knowmad mood), working on high-traffic global platforms such as Massimo Dutti, Bershka, Pull&Bear, Stradivarius, Oysho, Zara Home and Lefties. Previously, I developed eCommerce solutions for Privalia and web applications for organizations including Endesa, the Generalitat de Catalunya and the Diputación de Cádiz.
-3. At work, I design, use and optimize AI agents connected to MCP servers to accelerate development workflows, prevent incidents and diagnose complex issues in real time.
+3. At work, I design, use and optimize AI agents connected to MCP servers to accelerate development workflows, prevent incidents and rapidly diagnose complex issues in production.
 4. On my own, I apply Spec-Driven Development (SDD) with Claude Code in personal projects, such as this website, using a tool-agnostic approach and maintaining human control over specification approvals, architectural decisions and deployment.
 5. I am deeply interested in exploring methodologies that allow teams to delegate code generation to agents without compromising quality, security or architectural governance.
 
@@ -49,8 +49,8 @@ English:
 
 > Member of the Web Architecture team, responsible for designing and evolving high-scale solutions for the global eCommerce platforms of Massimo Dutti, Bershka, Pull&Bear, Stradivarius, Oysho, Zara Home, Lefties and Uterqüe.
 >
-> - Architecture and development in Java, Node.js and JavaScript, with applications optimized to integrate and make the most of the HTTP cache layers, the CDN and the edge through strategic management of HTTP headers and invalidation policies. During the first years I worked on IBM WebSphere Commerce 7 (now HCL Commerce).
-> - Design, use and optimization of AI agents connected to MCP servers to accelerate development workflows, prevent incidents and diagnose complex issues in real time.
+> - Architecture and development in Java, Node.js and JavaScript, designing applications optimized to integrate with and leverage HTTP caching layers, CDN and edge computing through strategic HTTP header management and invalidation policies. In the early years, also on IBM WebSphere Commerce 7 (now HCL Commerce).
+> - Design, use and optimization of AI agents connected to MCP servers to accelerate development workflows, prevent incidents and rapidly diagnose complex issues in production.
 
 | Technologies | Items |
 |---|---|
