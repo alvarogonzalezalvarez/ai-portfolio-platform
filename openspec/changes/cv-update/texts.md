@@ -17,19 +17,19 @@ The job title in the structured data is "Software Architect".
 
 ## About, in Spanish
 
-1. Soy ingeniero y arquitecto de software. Desde 2008 me dedico al desarrollo web, tanto Front End como Back End, y desde 2012 al eCommerce. Diseño aplicaciones de alta escalabilidad que sacan el máximo partido a la caché HTTP, la CDN y el Edge Computing.
+1. Ingeniero y arquitecto de software con más de 18 años de experiencia, especializado en desarrollo web de alta escalabilidad para eCommerce (Front End y Back End), diseñando aplicaciones optimizadas para integrar y sacar el máximo partido a soluciones de caché HTTP, CDN y Edge Computing.
 2. Desde 2015 formo parte del equipo de Arquitectura Web de Inditex, a través de knowmad mood, en plataformas globales de tráfico masivo como Massimo Dutti, Bershka, Pull&Bear, Stradivarius, Oysho, Zara Home y Lefties. Antes desarrollé soluciones de comercio electrónico para Privalia y aplicaciones web para Endesa, la Generalitat de Catalunya y la Diputación de Cádiz.
 3. En mi trabajo diseño, uso y optimizo agentes de IA conectados a servidores MCP para acelerar flujos de desarrollo, prevenir incidencias y diagnosticar con rapidez problemas complejos en producción.
-4. Por mi cuenta aplico Spec-Driven Development (SDD) con Claude Code en proyectos personales de investigación y pruebas, como esta web. El enfoque no depende de la herramienta, y soy yo quien aprueba las especificaciones, las decisiones de arquitectura y los despliegues.
-5. Me interesan las metodologías que permiten a los equipos delegar la escritura de código en agentes sin comprometer la calidad, la seguridad ni el gobierno de la arquitectura.
+4. Por mi cuenta, aplico Spec-Driven Development (SDD) con Claude Code en proyectos personales que mantengo para investigación y pruebas, como esta web, implementando siempre un enfoque agnóstico a la herramienta y siendo yo el responsable de la aprobación de especificaciones, decisiones de arquitectura y despliegue.
+5. Muy interesado en explorar metodologías que permitan a los equipos delegar la escritura de código en agentes sin comprometer la calidad, la seguridad ni el gobierno de la arquitectura.
 
 ## About, in English
 
-1. I am a software engineer and architect. I have worked in web development, both front end and back end, since 2008, and in eCommerce since 2012. I design high-scale applications optimized to integrate with and leverage HTTP caching, CDN and edge computing solutions.
+1. Software engineer and architect with over 18 years of experience, specializing in high-scale web development for eCommerce (front end and back end), designing applications optimized to integrate with and leverage HTTP caching, CDN and edge computing solutions.
 2. Since 2015, I have been part of the Web Architecture team at Inditex (via knowmad mood), working on high-traffic global platforms such as Massimo Dutti, Bershka, Pull&Bear, Stradivarius, Oysho, Zara Home and Lefties. Previously, I developed eCommerce solutions for Privalia and web applications for organizations including Endesa, the Generalitat de Catalunya and the Diputación de Cádiz.
 3. At work, I design, use and optimize AI agents connected to MCP servers to accelerate development workflows, prevent incidents and rapidly diagnose complex issues in production.
 4. On my own, I apply Spec-Driven Development (SDD) with Claude Code in personal projects, such as this website, using a tool-agnostic approach and maintaining human control over specification approvals, architectural decisions and deployment.
-5. I am deeply interested in exploring methodologies that allow teams to delegate code generation to agents without compromising quality, security or architectural governance.
+5. Deeply interested in exploring methodologies that allow teams to delegate code generation to agents without compromising quality, security or architectural governance.
 
 ## Current job
 
