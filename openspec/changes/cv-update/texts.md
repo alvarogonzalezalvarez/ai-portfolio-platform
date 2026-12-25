@@ -7,8 +7,8 @@ The exact texts of the home pages. What is not here does not change.
 | | Spanish | English |
 |---|---|---|
 | Title | Álvaro González \| Software Architect: web escalable e IA | Álvaro González \| Software Architect: Scalable Web & AI |
-| Description | Software Architect especializado en web y eCommerce de alta escalabilidad. Aplicaciones optimizadas para caché y CDN, agentes de IA y Spec-Driven Development. | Software Architect specialized in high-scale web and eCommerce. Applications optimized for caching and CDNs, AI agents and Spec-Driven Development. |
-| Introduction | Arquitecto de software especializado en web y eCommerce de alta escalabilidad. Combino la arquitectura web con la ingeniería asistida por IA. | Software architect specialized in high-scale web and eCommerce. I combine web architecture with AI-assisted engineering. |
+| Description | Software Architect especializado en web y eCommerce de alta escalabilidad. Aplicaciones optimizadas para caché y CDN, agentes de IA y Spec-Driven Development. | Software Architect specializing in high-scale web and eCommerce. Applications optimized for caching and CDNs, AI agents and Spec-Driven Development. |
+| Introduction | Arquitecto de software especializado en web y eCommerce de alta escalabilidad. Combino la arquitectura web con la ingeniería asistida por IA. | Software architect specializing in high-scale web and eCommerce. I combine large-scale web architecture with AI-assisted engineering. |
 | Menu | Sobre mí | No change |
 | First block of the resume | Experiencia | No change |
 | New block of the resume | Cursos | Courses |
@@ -25,11 +25,11 @@ The job title in the structured data is "Software Architect".
 
 ## About, in English
 
-1. I am a software engineer and architect. I have worked in web development, both front end and back end, since 2008, and in eCommerce since 2012. I design high-scale applications that make the most of HTTP caching, the CDN and edge computing.
-2. Since 2015 I have been part of the Web Architecture team at Inditex, through knowmad mood, working on global platforms with massive traffic such as Massimo Dutti, Bershka, Pull&Bear, Stradivarius, Oysho, Zara Home and Lefties. Before that, I developed eCommerce solutions for Privalia and web applications for Endesa, the Generalitat de Catalunya and the Diputación de Cádiz.
-3. At work I design, use and optimize AI agents connected to MCP servers to speed up development workflows, prevent incidents and quickly diagnose complex problems in production.
-4. On my own, I apply Spec-Driven Development (SDD) with Claude Code in personal projects for research and testing, such as this website. The approach does not depend on the tool, and I am the one who approves the specifications, the architecture decisions and the deployments.
-5. I am interested in methodologies that let teams delegate writing code to agents without compromising quality, security or architecture governance.
+1. I am a software engineer and architect. I have worked in web development, both front end and back end, since 2008, and in eCommerce since 2012. I design high-scale applications optimized to integrate with and leverage HTTP caching, CDN and edge computing solutions.
+2. Since 2015, I have been part of the Web Architecture team at Inditex (via knowmad mood), working on high-traffic global platforms such as Massimo Dutti, Bershka, Pull&Bear, Stradivarius, Oysho, Zara Home and Lefties. Previously, I developed eCommerce solutions for Privalia and web applications for organizations including Endesa, the Generalitat de Catalunya and the Diputación de Cádiz.
+3. At work, I design, use and optimize AI agents connected to MCP servers to accelerate development workflows, prevent incidents and diagnose complex issues in real time.
+4. On my own, I apply Spec-Driven Development (SDD) with Claude Code in personal projects, such as this website, using a tool-agnostic approach and maintaining human control over specification approvals, architectural decisions and deployment.
+5. I am deeply interested in exploring methodologies that allow teams to delegate code generation to agents without compromising quality, security or architectural governance.
 
 ## Current job
 
@@ -47,16 +47,16 @@ Spanish:
 
 English:
 
-> Member of the Web Architecture team, responsible for designing and evolving high-scale solutions for the global eCommerce sites of Massimo Dutti, Bershka, Pull&Bear, Stradivarius, Oysho, Zara Home, Lefties and Uterqüe.
+> Member of the Web Architecture team, responsible for designing and evolving high-scale solutions for the global eCommerce platforms of Massimo Dutti, Bershka, Pull&Bear, Stradivarius, Oysho, Zara Home, Lefties and Uterqüe.
 >
 > - Architecture and development in Java, Node.js and JavaScript, with applications optimized to integrate and make the most of the HTTP cache layers, the CDN and the edge through strategic management of HTTP headers and invalidation policies. During the first years I worked on IBM WebSphere Commerce 7 (now HCL Commerce).
-> - Design, use and optimization of AI agents connected to MCP servers to speed up development workflows, prevent incidents and quickly diagnose complex problems in production.
+> - Design, use and optimization of AI agents connected to MCP servers to accelerate development workflows, prevent incidents and diagnose complex issues in real time.
 
 | Technologies | Items |
 |---|---|
 | ✔ Back End: | Java, Node.js, IBM WebSphere Commerce 7 |
 | ✔ Front End (JavaScript): | FreeMarker, jQuery, AngularJS |
-| ✔ Caché HTTP, CDN y Edge: · ✔ HTTP cache, CDN and edge: | Varnish, Akamai, Fastly, Tencent |
+| ✔ Integración con caché, CDN y Edge: · ✔ Integration with cache, CDN and edge: | Varnish, Akamai, Fastly, Tencent |
 | ✔ IA: · ✔ AI: | MCP, GitHub Copilot, Claude Code, OpenCode |
 
 ## Job for Privalia
@@ -81,7 +81,7 @@ LinkedIn gives no date or hours for them, so none is shown.
 
 ## Skills, in both languages
 
-Spec-Driven Development, MCP, Claude Code, OpenCode, GitHub Copilot, Java, Java EE, Node.js, JavaScript, HTML, CSS, SQL, Spring MVC, Varnish, Akamai, Fastly, IBM WebSphere Commerce
+Spec-Driven Development, MCP, Claude Code, OpenCode, GitHub Copilot, Java, Java EE, Node.js, JavaScript, HTML, CSS, SQL, Spring MVC, HTTP Caching, Varnish, IBM WebSphere Commerce
 
 ## Certification and education
 
