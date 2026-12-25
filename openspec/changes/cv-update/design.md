@@ -23,7 +23,7 @@ Courses use the same entry as certifications, without a date. The highlights use
 
 ## Risks / Trade-offs
 
-- [A longer introduction reaches the art of the header] → The browser tests of the header art already check it at every width. The new one is shorter than the present one.
+- [A longer introduction reaches the art of the header] → The browser tests of the header art already check it at every width. The new one is about as long as the present one in Spanish, and shorter in English.
 - [The current job becomes long on a phone] → Look at it at 320 and 412 pixels before finishing.
 - [A fact is wrong or should not be public] → Every text is in `texts.md` and is approved before implementation.
 - [Fewer visits from searches for WebSphere Commerce] → Accepted: it no longer describes the present work. The term stays in the resume.
