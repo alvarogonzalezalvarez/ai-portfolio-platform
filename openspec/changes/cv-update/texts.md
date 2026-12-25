@@ -8,7 +8,7 @@ The exact texts of the home pages. What is not here does not change.
 |---|---|---|
 | Title | Álvaro González \| Software Architect: web escalable e IA | Álvaro González \| Software Architect: Scalable Web & AI |
 | Description | Software Architect especializado en web y eCommerce de alta escalabilidad. Aplicaciones optimizadas para caché y CDN, agentes de IA y Spec-Driven Development. | Software Architect specializing in high-scale web and eCommerce. Applications optimized for caching and CDNs, AI agents and Spec-Driven Development. |
-| Introduction | Ingeniero de software dedicado a diseñar aplicaciones web de alta escalabilidad, combinando la arquitectura con la ingeniería asistida por IA. | Software engineer dedicated to designing high-scale web applications, combining architecture with AI-assisted engineering. |
+| Introduction | Ingeniero de software con amplia experiencia en el diseño de aplicaciones web y eCommerce de alta escalabilidad, combinando actualmente la arquitectura con la ingeniería asistida por IA. | Software engineer with extensive experience designing high-scale web and eCommerce applications, currently combining architecture with AI-assisted engineering. |
 | Menu | Sobre mí | No change |
 | First block of the resume | Experiencia | No change |
 | New block of the resume | Cursos | Courses |
