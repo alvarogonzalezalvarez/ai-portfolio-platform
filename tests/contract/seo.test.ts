@@ -53,6 +53,26 @@ describe.each([
   });
 });
 
+describe.each(["index.html", "es/index.html"])("home page %s", (file) => {
+  const root = document(file);
+
+  it("is titled and described for a search result, with the name of the author first", () => {
+    const title = root.querySelector("title")?.text ?? "";
+    const description = root.querySelector('meta[name="description"]')?.getAttribute("content");
+    expect(title.startsWith("Álvaro González")).toBe(true);
+    expect(title.length).toBeLessThanOrEqual(65);
+    expect(description).toBeTruthy();
+    expect(description?.length).toBeLessThanOrEqual(160);
+    expect(root.querySelector("h1")?.text).toBe("Álvaro González");
+  });
+
+  it("gives the author the job title of the current job", () => {
+    const person = graphOf(file).find((node) => node["@type"] === "Person");
+    expect(person?.["jobTitle"]).toBe("Software Architect");
+    expect(root.querySelector("#resume article h4")?.text).toMatch(/^Software Architect /);
+  });
+});
+
 function sharedNodes(file: string): Node[] {
   return graphOf(file).filter((node) => node["@type"] === "Person" || node["@type"] === "WebSite");
 }

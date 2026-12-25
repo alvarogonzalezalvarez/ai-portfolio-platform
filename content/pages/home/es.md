@@ -1,23 +1,27 @@
 ---
-title: "Álvaro González | Java EE, JavaScript, WebSphere Commerce"
-description: "Conoce más sobre Álvaro González Álvarez, Web Developer especializado en eCommerce, Java EE, JavaScript y IBM WebSphere Commerce"
+title: "Álvaro González | Software Architect: web escalable e IA"
+description: "Software Architect especializado en web y eCommerce de alta escalabilidad. Aplicaciones optimizadas para caché y CDN, agentes de IA y Spec-Driven Development."
 heading: "Álvaro González"
-introduction: "Software Engineer de Jerez de la Frontera con amplia experiencia en Java EE, JavaScript y WebSphere Commerce, y siempre interesado en el Desarrollo Web tanto Front End como Back End"
+introduction: "Ingeniero de software con amplia experiencia en el diseño de aplicaciones web y eCommerce de alta escalabilidad, combinando actualmente la arquitectura con la ingeniería asistida por IA."
 nav:
   home: "Inicio"
-  about: "Sobre mi"
+  about: "Sobre mí"
   resume: "CV"
   projects: "Proyectos"
   contact: "Contacto"
 about:
   heading: "Sobre Mí"
   paragraphs:
-    - "Empecé mi carrera como Desarrollador Java EE en 2008 mientras terminaba en paralelo mis estudios en Ingeniería Técnica en Informática de Sistemas. Desde entonces he participado en el desarrollo de multitud de Aplicaciones Web, haciendo uso de diferentes frameworks Java y diversas tecnologías JavaScript."
-    - "A partir de 2012 mi carrera ha estado centrada en el proceso de desarrollo, tanto front-end como back-end, de proyectos e-commerce basados en IBM WebSphere Commerce, lo que me ha permitido obtener la certificación IBM Certified Application Developer - WebSphere Commerce V7."
+    - "Ingeniero y arquitecto de software con más de 18 años de experiencia, especializado en desarrollo web de alta escalabilidad para eCommerce (Front End y Back End), diseñando aplicaciones optimizadas para integrar y sacar el máximo partido a soluciones de caché HTTP, CDN y Edge Computing."
+    - "Desde 2015 formo parte del equipo de Arquitectura Web de Inditex, a través de knowmad mood, en plataformas globales de tráfico masivo como Massimo Dutti, Bershka, Pull&Bear, Stradivarius, Oysho, Zara Home y Lefties. Antes desarrollé soluciones de comercio electrónico para Privalia y aplicaciones web para Endesa, la Generalitat de Catalunya y la Diputación de Cádiz."
+    - "En mi trabajo diseño, uso y optimizo agentes de IA conectados a servidores MCP para acelerar flujos de desarrollo, prevenir incidencias y diagnosticar con rapidez problemas complejos en producción."
+    - "Por mi cuenta, aplico Spec-Driven Development (SDD) con Claude Code en proyectos personales que mantengo para investigación y pruebas, como esta web, implementando siempre un enfoque agnóstico a la herramienta y siendo yo el responsable de la aprobación de especificaciones, decisiones de arquitectura y despliegue."
+    - "Muy interesado en explorar metodologías que permitan a los equipos delegar la escritura de código en agentes sin comprometer la calidad, la seguridad ni el gobierno de la arquitectura."
 resume:
   heading: "CV"
-  work: "CV"
+  work: "Experiencia"
   certifications: "Certificaciones"
+  courses: "Cursos"
   education: "Estudios"
   skills: "Habilidades"
 projects:

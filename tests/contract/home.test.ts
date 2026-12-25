@@ -1,8 +1,10 @@
+import { readFileSync } from "node:fs";
+import type { HTMLElement } from "node-html-parser";
 import { describe, expect, it } from "vitest";
-import { document } from "./dist.ts";
+import { parse as parseYaml } from "yaml";
+import { document, read } from "./dist.ts";
 import { homeEn, homeEs } from "./previous.ts";
-import exceptions from "./text-exceptions.json" with { type: "json" };
-import { compareTexts, normalize } from "./texts.ts";
+import { normalize, parsePage, textBlocks } from "./texts.ts";
 
 const HOMES = [
   {
@@ -16,7 +18,7 @@ const HOMES = [
       "Check out some of the projects I've worked on",
       "Get In Touch",
     ],
-    resume: ["Work", "Certifications", "Education", "Skills"],
+    resume: ["Work", "Certifications", "Courses", "Education", "Skills"],
     navigation: ["Home", "About", "Resume", "Works", "Contact"],
   },
   {
@@ -30,28 +32,108 @@ const HOMES = [
       "Echa un vistazo a algunos de los proyectos en los que he trabajado",
       "Cómo Contactar",
     ],
-    resume: ["CV", "Certificaciones", "Estudios", "Habilidades"],
-    navigation: ["Inicio", "Sobre mi", "CV", "Proyectos", "Contacto"],
+    resume: ["Experiencia", "Certificaciones", "Cursos", "Estudios", "Habilidades"],
+    navigation: ["Inicio", "Sobre mí", "CV", "Proyectos", "Contacto"],
   },
 ] as const;
 
 const SECTIONS = ["about", "resume", "portfolio", "contact"];
 
+/** The texts and the resume that a home page is built from. */
+function contentOf(locale: string): unknown[] {
+  const [, frontMatter = ""] = readFileSync(`content/pages/home/${locale}.md`, "utf8").split(
+    /^---$/m,
+  );
+  const resume: unknown = JSON.parse(readFileSync(`content/resume/${locale}.json`, "utf8"));
+  return [parseYaml(frontMatter), resume];
+}
+
+function strings(value: unknown): string[] {
+  if (typeof value === "string") return [value];
+  if (typeof value !== "object" || value === null) return [];
+  return Object.values(value).flatMap(strings);
+}
+
+/** Email addresses other than the contact one, and telephone links. */
+function privateData(html: string): string[] {
+  const root = parsePage(html);
+  // Both as written and decoded, so that an address written with entities is found too.
+  const decoded = textBlocks(root).join("\n");
+  const emails = `${html}\n${decoded}`.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g) ?? [];
+  const telephones = root.querySelectorAll("a[href]").map((a) => a.getAttribute("href") ?? "");
+  return [
+    ...emails.filter((email) => email !== "contact@alvarogonzalezalvarez.com"),
+    ...telephones.filter((href) => /^\s*tel:/i.test(href)),
+  ];
+}
+
+function textsOf(element: HTMLElement, selector: string): string[] {
+  return element.querySelectorAll(selector).map((match) => match.text);
+}
+
+/** What a resume states that does not depend on its language. */
+function facts(root: HTMLElement) {
+  const blocks: unknown[] = [];
+  let entries: unknown[] = [];
+  for (const child of root.querySelectorAll("#resume .area-content > *")) {
+    if (child.rawTagName === "h3") {
+      entries = [];
+      blocks.push(entries);
+    } else if (child.rawTagName === "ul") {
+      entries.push(...textsOf(child, "li"));
+    } else {
+      entries.push({
+        highlights: child.querySelectorAll(".details > ul:not([class]) li").length,
+        websites: textsOf(child, ".websites li"),
+        technologies: child.querySelectorAll(".stack > div").map((group) => textsOf(group, "li")),
+      });
+    }
+  }
+  return blocks;
+}
+
+it("states the same facts in both languages", () => {
+  const english = facts(document("index.html"));
+  expect(english).toHaveLength(5);
+  expect(facts(document("es/index.html"))).toEqual(english);
+});
+
+it("finds another address or a telephone link in a copy of a home page", () => {
+  const copy = read("index.html").replace(
+    "</main>",
+    '<a href="tel:+34000000000">Call</a><p>other&#64;example.com</p></main>',
+  );
+  expect(privateData(copy)).toEqual(["other@example.com", "tel:+34000000000"]);
+});
+
 describe.each(HOMES)("home page in $locale", (home) => {
   const root = document(home.file);
   const links = root.querySelectorAll('nav a[href^="#"], nav a[href*="blog"]');
 
-  it("keeps the texts of the previous site", () => {
-    const own = exceptions.filter(({ page }) => page === `home-${home.locale}`);
-    expect(compareTexts(home.recorded.texts, root, own)).toEqual([]);
+  it("shows every text of its content files", () => {
+    const shown = new Set(root.querySelectorAll("*").map((element) => normalize(element.text))).add(
+      normalize(root.querySelector('meta[name="description"]')?.getAttribute("content") ?? ""),
+    );
+    const written = strings(contentOf(home.locale)).map(normalize);
+    expect(written.filter((text) => !shown.has(text))).toEqual([]);
   });
 
-  it("keeps its title, description and h1", () => {
-    expect(root.querySelector("title")?.text).toBe(home.recorded.title);
-    expect(root.querySelector('meta[name="description"]')?.getAttribute("content")).toBe(
-      home.recorded.meta.description,
+  it("starts the resume with the current job", () => {
+    expect(root.querySelector("#resume article h4")?.text).toBe(
+      "Software Architect | High-Scale Web & eCommerce",
     );
-    expect(root.querySelector("h1")?.text).toBe(home.recorded.heading);
+  });
+
+  it("names atSistemas only as the former name of knowmad mood", () => {
+    const html = read(home.file);
+    const named = html.match(/atsistemas/gi) ?? [];
+    const asFormer = html.match(/knowmad mood \((?:antes|formerly) atSistemas\)/g) ?? [];
+    expect(named).not.toHaveLength(0);
+    expect(asFormer).toHaveLength(named.length);
+  });
+
+  it("shows no contact data but the contact address", () => {
+    expect(privateData(read(home.file))).toEqual([]);
   });
 
   it("has the four sections in order, each with its heading", () => {
@@ -62,7 +144,7 @@ describe.each(HOMES)("home page in $locale", (home) => {
     expect(sections.map((section) => section.querySelector("h2")?.text)).toEqual(home.headings);
   });
 
-  it("covers work, certifications, education and skills in the resume", () => {
+  it("covers work, certifications, courses, education and skills in the resume", () => {
     expect(root.querySelectorAll("#resume h3").map((heading) => heading.text)).toEqual(home.resume);
   });
 

@@ -1,10 +1,14 @@
 {
   "jobs": [
     {
-      "title": "Software Engineer | JavaScript, Java EE, WebSphere Commerce",
-      "company": "atSistemas | Inditex",
+      "title": "Software Architect | High-Scale Web & eCommerce",
+      "company": "knowmad mood (antes atSistemas) | Inditex",
       "period": "Julio 2015 - Actualidad",
-      "summary": "Miembro del equipo de Arquitectura eCommerce, responsable de diseñar, gestionar e implementar desarrollos y soluciones para los portales e-commerce de las cadenas de tiendas Bershka, Lefties, Massimo Dutti, Oysho, Pull and Bear, Stradivarius, Uterqüe y Zara Home, pertenecientes al grupo Inditex.",
+      "summary": "Miembro del equipo de Arquitectura Web, responsable de diseñar y evolucionar soluciones de alta escalabilidad para los portales eCommerce globales de Massimo Dutti, Bershka, Pull&Bear, Stradivarius, Oysho, Zara Home, Lefties y Uterqüe.",
+      "highlights": [
+        "Arquitectura y desarrollo en Java, Node.js y JavaScript, con aplicaciones optimizadas para integrar y sacar el máximo partido a las capas de caché HTTP, la CDN y el Edge mediante la gestión estratégica de cabeceras HTTP y políticas de invalidación. Durante los primeros años trabajé en IBM WebSphere Commerce 7 (hoy HCL Commerce).",
+        "Diseño, uso y optimización de agentes de IA conectados a servidores MCP para acelerar flujos de desarrollo, prevenir incidencias y diagnosticar con rapidez problemas complejos en producción."
+      ],
       "websites": [
         "https://www.bershka.com",
         "https://www.lefties.com",
@@ -17,19 +21,27 @@
       ],
       "stack": [
         {
-          "title": "✔ Back End (Java EE):",
-          "items": ["IBM WebSphere Commerce 7"]
+          "title": "✔ Back End:",
+          "items": ["Java", "Node.js", "IBM WebSphere Commerce 7"]
         },
         {
           "title": "✔ Front End (JavaScript):",
           "items": ["FreeMarker", "jQuery", "AngularJS"]
+        },
+        {
+          "title": "✔ Integración con caché, CDN y Edge:",
+          "items": ["Varnish", "Akamai", "Fastly", "Tencent"]
+        },
+        {
+          "title": "✔ IA:",
+          "items": ["MCP", "GitHub Copilot", "Claude Code", "OpenCode"]
         }
       ]
     },
     {
-      "title": "Senior Software Developer | Java EE, JavaScript, WebSphere Commerce",
-      "company": "atSistemas | Privalia",
-      "period": "Junio 2012 - Junio 2015",
+      "title": "WebSphere Commerce Senior Developer",
+      "company": "knowmad mood (antes atSistemas) | Privalia",
+      "period": "Junio 2012 - Julio 2015",
       "summary": "Desarrollo Front-End y Back-End de los portales e-commerce de moda online Haburi, Kolibri y Dress-for-less, pertenecientes al grupo Privalia.",
       "websites": [
         "http://www.haburi.com",
@@ -82,6 +94,18 @@
       "date": "Mayo 2014"
     }
   ],
+  "courses": [
+    {
+      "title": "IA-SDD Avanzado",
+      "subject": "Spec-Driven Development",
+      "issuer": "knowmad mood"
+    },
+    {
+      "title": "IA Generativa",
+      "subject": "GitHub Copilot",
+      "issuer": "knowmad mood"
+    }
+  ],
   "education": [
     {
       "institution": "Universidad de Cádiz",
@@ -90,5 +114,22 @@
       "degree": "Ingeniería Técnica en Informática de Sistemas, especialización en Ingeniería del Software."
     }
   ],
-  "skills": ["IBM WebSphere Commerce", "Java", "Spring MVC", "HTML", "JavaScript", "CSS", "SQL"]
+  "skills": [
+    "Spec-Driven Development",
+    "MCP",
+    "Claude Code",
+    "OpenCode",
+    "GitHub Copilot",
+    "Java",
+    "Java EE",
+    "Node.js",
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "SQL",
+    "Spring MVC",
+    "HTTP Caching",
+    "Varnish",
+    "IBM WebSphere Commerce"
+  ]
 }
