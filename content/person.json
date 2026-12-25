@@ -4,7 +4,10 @@
     "shortName": "Álvaro González",
     "jobTitle": "Software Architect",
     "locality": "Jerez de la Frontera",
-    "country": "Spain",
+    "countryCode": "ES",
+    "employer": { "name": "knowmad mood", "url": "https://www.knowmadmood.com/" },
+    "university": { "name": "Universidad de Cádiz", "url": "https://www.uca.es/" },
+    "topics": ["Software Architecture", "Web Scalability", "eCommerce", "CDN", "AI Agents"],
     "profiles": [
       "https://www.linkedin.com/in/alvarogonzalezalvarez",
       "https://github.com/alvarogonzalezalvarez",

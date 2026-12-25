@@ -1,7 +1,8 @@
+import { HTMLElement } from "node-html-parser";
 import { describe, expect, it } from "vitest";
 import { formatDate } from "../../src/domain/dates.ts";
 import { ARTICLE_IDS, LOCALES, PAGES } from "../../src/domain/routes.ts";
-import { document, indexableFiles, read } from "./dist.ts";
+import { document, indexableFiles, isServed, read } from "./dist.ts";
 
 interface Node {
   "@type"?: string;
@@ -70,6 +71,99 @@ describe.each(["index.html", "es/index.html"])("home page %s", (file) => {
     const person = graphOf(file).find((node) => node["@type"] === "Person");
     expect(person?.["jobTitle"]).toBe("Software Architect");
     expect(root.querySelector("#resume article h4")?.text).toMatch(/^Software Architect /);
+  });
+});
+
+describe.each(["index.html", "es/index.html"])("author facts of %s", (file) => {
+  const root = document(file);
+  const person = graphOf(file).find((node) => node["@type"] === "Person");
+  const resume = root.querySelector("#resume");
+
+  /** The entries of the resume under its heading at `position`. */
+  function block(position: number) {
+    const children = resume?.querySelector(".area-content")?.childNodes ?? [];
+    const elements = children.filter((child) => child instanceof HTMLElement);
+    const headings = elements.flatMap((element, i) => (element.tagName === "H3" ? [i] : []));
+    return elements.slice((headings[position] ?? 0) + 1, headings[position + 1]);
+  }
+
+  it("shows the portrait of its first section, which the site serves", () => {
+    const src = root.querySelector("main section img")?.getAttribute("src") ?? "";
+    expect(person?.["image"]).toBe(`${origin}${src}`);
+    expect(isServed(src)).toBe(true);
+  });
+
+  it("lists the topics, then the skills of the resume", () => {
+    const skills = block(4).flatMap((list) => list.querySelectorAll("li").map((li) => li.text));
+    expect(skills).toHaveLength(16);
+    const known = [
+      "Software Architecture",
+      "Web Scalability",
+      "eCommerce",
+      "CDN",
+      "AI Agents",
+      ...skills,
+    ];
+    expect(person?.["knowsAbout"]).toEqual(known);
+    expect(new Set(known).size).toBe(known.length);
+  });
+
+  it("names the university of the education block", () => {
+    expect(person?.["alumniOf"]).toEqual({
+      "@type": "CollegeOrUniversity",
+      name: "Universidad de Cádiz",
+      url: "https://www.uca.es/",
+    });
+    // The English page translates the name in its text.
+    const shown = file === "es/index.html" ? "Universidad de Cádiz" : "University of Cádiz";
+    expect(
+      block(3)
+        .map((entry) => entry.text)
+        .join(" "),
+    ).toContain(shown);
+  });
+
+  it("names the employer of the current job", () => {
+    expect(person?.["worksFor"]).toEqual({
+      "@type": "Organization",
+      name: "knowmad mood",
+      url: "https://www.knowmadmood.com/",
+    });
+    const company = resume?.querySelector("article .company")?.text ?? "";
+    expect(company.startsWith("knowmad mood")).toBe(true);
+  });
+
+  it("gives the country as its code", () => {
+    expect(person?.["address"]).toMatchObject({ addressCountry: "ES" });
+  });
+});
+
+/** Every node that is an organization, however deep. */
+function organizations(value: unknown): Node[] {
+  if (typeof value !== "object" || value === null) return [];
+  const nested = Object.values(value).flatMap((child) => organizations(child));
+  const type = "@type" in value ? String(value["@type"]) : "";
+  return /Organization|University/.test(type) ? [{ ...value }, ...nested] : nested;
+}
+
+const pagesWithData = [
+  "index.html",
+  "es/index.html",
+  ...ARTICLE_IDS.flatMap((id) => LOCALES.map((l) => `${PAGES[id][l].slice(1)}index.html`)),
+];
+
+describe.each(pagesWithData)("organizations and publisher of %s", (file) => {
+  const graph = graphOf(file);
+
+  it("does not name a client as an organization", () => {
+    const named = organizations(graph).map((node) => String(node["name"]));
+    expect(named).not.toHaveLength(0);
+    expect(named.filter((name) => /inditex/i.test(name))).toEqual([]);
+  });
+
+  it("names the author as the publisher of the website", () => {
+    const website = graph.find((node) => node["@type"] === "WebSite");
+    expect(website?.["publisher"]).toEqual({ "@id": `${origin}/#person` });
   });
 });
 
