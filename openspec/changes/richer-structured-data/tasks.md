@@ -4,7 +4,7 @@
 
 - [ ] 1.1 In `content/person.json` and its schema, replace `country` with `countryCode` and add `employer` and `university`, with the values of `proposal.md`. Write `countryCode` as `addressCountry` in the JSON-LD. Check: contract test for the scenario "Country code".
 - [ ] 1.2 Add `worksFor` and `alumniOf` to the `Person`. Check: contract tests for "University", "Employer" and "Client is not an employer". Confirm once that the one for the employer fails when the first job names another company.
-- [ ] 1.3 Add `knowsAbout`, with the skills of the resume passed by `Home.astro` and `Article.astro`. Check: contract test for "Skills", and the existing tests that compare `Person` between languages and with the articles.
+- [ ] 1.3 Add `topics` to `content/person.json` and its schema, with the five of `proposal.md`. Add `knowsAbout`: the topics, then the skills of the resume passed by `Home.astro` and `Article.astro`. Check: contract test for "Topics and skills", and the existing tests that compare `Person` between languages and with the articles.
 - [ ] 1.4 Move the path of the portrait to `PORTRAIT` in `src/domain/site.ts` and add `image`. Check: contract test for "Portrait", and the existing tests of the portrait.
 
 ## 2. Website

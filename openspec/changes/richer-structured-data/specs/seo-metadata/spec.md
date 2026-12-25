@@ -3,15 +3,15 @@
 ## ADDED Requirements
 
 ### Requirement: Author facts in the structured data
-The `Person` in the structured data SHALL state the portrait, skills, university, current employer and country of the author, and they SHALL agree with the home pages.
+The `Person` in the structured data SHALL state the portrait, topics, skills, university, current employer and country of the author, and they SHALL agree with the home pages.
 
 #### Scenario: Portrait
 - **WHEN** a home page is built
 - **THEN** the `image` of `#person` is the absolute URL, on `https://alvarogonzalezalvarez.com`, of the portrait shown in its first section, and the site serves that file
 
-#### Scenario: Skills
+#### Scenario: Topics and skills
 - **WHEN** a home page is built
-- **THEN** the `knowsAbout` of `#person` has the same skills as its resume, in the same order
+- **THEN** the `knowsAbout` of `#person` is "Software Architecture", "Web Scalability", "eCommerce", "CDN" and "AI Agents", followed by the skills of its resume in the same order, with no value repeated
 
 #### Scenario: University
 - **WHEN** the home page in Spanish is built
