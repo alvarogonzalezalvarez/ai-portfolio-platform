@@ -68,6 +68,13 @@ const seo = { page: "home", description, siteName: author.name, preview: AUTHOR_
             <EntryInfo place={job.company} date={job.period} />
             <div class="details">
               <p>{job.summary}</p>
+              {job.highlights && (
+                <ul>
+                  {job.highlights.map((highlight) => (
+                    <li>{highlight}</li>
+                  ))}
+                </ul>
+              )}
               {job.websites.length > 0 && (
                 <ul class="inline websites">
                   {job.websites.map((website) => (
@@ -96,6 +103,15 @@ const seo = { page: "home", description, siteName: author.name, preview: AUTHOR_
           <article class="entry">
             <h4>{certification.title}</h4>
             <EntryInfo place={certification.issuer} date={certification.date} />
+          </article>
+        ))}
+
+        <h3 class="label">{texts.resume.courses}</h3>
+        {resume.courses.map((course) => (
+          <article class="entry">
+            <h4>{course.title}</h4>
+            <EntryInfo place={course.issuer} />
+            <p class="details">{course.subject}</p>
           </article>
         ))}
 

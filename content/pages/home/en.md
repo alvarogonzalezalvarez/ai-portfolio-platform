@@ -1,8 +1,8 @@
 ---
-title: "Álvaro González | Java EE, JavaScript, WebSphere Commerce"
-description: "Let's learn more about Álvaro González Álvarez, Web Developer specialized in eCommerce, Java EE, JavaScript and IBM WebSphere Commerce"
+title: "Álvaro González | Software Architect: Scalable Web & AI"
+description: "Software Architect specializing in high-scale web and eCommerce. Applications optimized for caching and CDNs, AI agents and Spec-Driven Development."
 heading: "Álvaro González"
-introduction: "Software Engineer from Jerez de la Frontera (Spain) with extensive experience working with Java EE, JavaScript and WebSphere Commerce, and interested in both Front End and Back End Web Development"
+introduction: "Software engineer with extensive experience designing high-scale web and eCommerce applications, currently combining architecture with AI-assisted engineering."
 nav:
   home: "Home"
   about: "About"
@@ -12,12 +12,16 @@ nav:
 about:
   heading: "About Me"
   paragraphs:
-    - "I started my career as Java EE Developer in 2008 while finishing my studies in Computer Engineering. Since then, I have developed several Enterprise Web Applications using many Java frameworks and different JavaScript technologies."
-    - "From 2012 my career has been focused on the development process, both front-end and back-end, of e-commerce oriented projects, which enabled me to get the IBM Certified Application Developer - WebSphere Commerce V7 certification."
+    - "Software engineer and architect with over 18 years of experience, specializing in high-scale web development for eCommerce (front end and back end), designing applications optimized to integrate with and leverage HTTP caching, CDN and edge computing solutions."
+    - "Since 2015, I have been part of the Web Architecture team at Inditex (via knowmad mood), working on high-traffic global platforms such as Massimo Dutti, Bershka, Pull&Bear, Stradivarius, Oysho, Zara Home and Lefties. Previously, I developed eCommerce solutions for Privalia and web applications for organizations including Endesa, the Generalitat de Catalunya and the Diputación de Cádiz."
+    - "At work, I design, use and optimize AI agents connected to MCP servers to accelerate development workflows, prevent incidents and rapidly diagnose complex issues in production."
+    - "On my own, I apply Spec-Driven Development (SDD) with Claude Code in personal projects, such as this website, using a tool-agnostic approach and maintaining human control over specification approvals, architectural decisions and deployment."
+    - "Deeply interested in exploring methodologies that allow teams to delegate code generation to agents without compromising quality, security or architectural governance."
 resume:
   heading: "Resume"
   work: "Work"
   certifications: "Certifications"
+  courses: "Courses"
   education: "Education"
   skills: "Skills"
 projects:
