@@ -16,7 +16,7 @@ The roadmap asked for 16 months of Search Console data first. That data does not
 
 Not included:
 
-- Any change to content, URLs or design. The texts of the CV are still the old ones: they are the next step of the roadmap.
+- Any change to content, URLs or design. The texts of the CV are updated before the switch, in the change `cv-update`.
 - Cloudflare Web Analytics. Its automatic mode adds a script to the HTML, so the published files would no longer be the tested ones. It becomes its own roadmap entry.
 - MX and TXT records, and the GitHub Pages repositories, which stay as the way back.
 
@@ -44,7 +44,7 @@ None.
 1. Switch without a search baseline. If traffic falls later, there will be little to compare it with. The risk for ranking itself does not change: the 39 URLs of the inventory are served or redirected.
 2. Connect the domain in the Cloudflare dashboard and not in `wrangler.jsonc`, so that no deployment can touch the domain, and the token of CI needs no permission on the zone.
 3. Keep the production copy on `workers.dev`, with `noindex`. CI checks it before the domain.
-4. Update the texts right after the switch, not before it.
+4. Update the texts before the switch, in the change `cv-update`. Without a search baseline there is no effect to measure separately, and visitors get the new design and the current CV at once.
 
 ### Assumptions
 
