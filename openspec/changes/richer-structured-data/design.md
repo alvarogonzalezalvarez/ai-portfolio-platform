@@ -20,8 +20,11 @@
 ### Skills come from the resume
 Both views pass `resume.skills` to the builder as `skills`; `Article.astro` reads the resume of its language for it. The `home-page` spec already requires the same skills in both languages, so `Person` stays identical. *Alternative:* a list in `person.json`. It would be a copy to keep up to date.
 
+### Topics go in `person.json`
+A new list, `topics`, which the builder puts before the skills. They are written once, in English, because `Person` must be identical in both languages. *Alternative:* add them to the skills of the resume. That would change the visible page, which this change does not do.
+
 ### Employer and university go in `person.json`
-Two new fields, `employer` and `university`, each with `name` and `url`. The resume cannot supply them: its company is "knowmad mood | Inditex", which mixes employer and client, and the name of the university changes with the language. Contract tests compare both with the visible resume, so a change of job that updates only one place fails. *Alternative:* split `company` into employer and client. It is cleaner, but changes the content model and the view for one property.
+Two more fields, `employer` and `university`, each with `name` and `url`. The resume cannot supply them: its company is "knowmad mood | Inditex", which mixes employer and client, and the name of the university changes with the language. Contract tests compare both with the visible resume, so a change of job that updates only one place fails. *Alternative:* split `company` into employer and client. It is cleaner, but changes the content model and the view for one property.
 
 ### Country as a code
 `country` in `person.json` becomes `countryCode`, validated as two capital letters. Only the JSON-LD uses it.
@@ -38,6 +41,7 @@ It refers to `#person`. schema.org accepts a `Person`, and the site has no organ
 ## Risks / Trade-offs
 
 - [Data that a page does not show: articles carry the whole `Person`, but not the resume] → It is already so for the job title and the address. Every fact is visible on the home page, the `url` of the `Person`.
+- [The topics are not checked against the resume, whose words differ] → They are few and general, and the author approved them. Review them when the current job changes.
 - [The author changes job and only the resume is edited] → The contract test for the employer fails.
 - [Each article grows by less than 1 KB before compression] → Accepted. The Lighthouse minimums stay.
 - [The validators of Google and schema.org need a public address or pasted code] → The author can paste the built JSON-LD in them before the merge. It is not a condition to finish.
