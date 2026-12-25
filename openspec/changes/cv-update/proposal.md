@@ -66,6 +66,6 @@ Source: screenshots of the author's LinkedIn profile, sent by the author on 2026
 ### Decisions
 
 1. Leave out the internship at González Byass (2007 to 2008). It was user support, and the site never had it.
-2. Show only the two courses about AI. The other fourteen are from the first years, and what they taught is already in the jobs.
+2. Show only the two courses about AI. The other thirteen in the screenshots are about older or basic technologies, mostly from the first job, and what they taught is already in the jobs.
 3. Say "since 2008" and not "more than 18 years", which would become outdated.
 4. In Spanish, correct two texts of the previous site: "Sobre mi" in the menu becomes "Sobre mí", and the first block of the resume, called "CV" like its section, becomes "Experiencia".
