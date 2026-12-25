@@ -58,7 +58,7 @@ Source: screenshots of the author's LinkedIn profile, sent by the author on 2026
 ### Assumptions
 
 1. knowmad mood is the present name of atSistemas. LinkedIn shows one company for both jobs, since June 2012.
-2. Name, city, contact address, photo and public profiles are not "personal data" in the sense of the author's request. They are already on the site. No phone, private address, birth date or name of another person is added.
+2. Name, city, contact address, photo and public profiles are not "personal data" in the sense of the author's request. They are already on the site. The city leaves the visible texts, because it matters little with remote work, and stays only in the structured data, where it helps to tell the author from others with the same name. No phone, private address, birth date or name of another person is added.
 3. The description of the work for Inditex can be published, because the author already does so on LinkedIn.
 4. The English texts are translations written for this proposal. The author has an English version of the profile, which was not seen. Where they differ, the author's version wins.
 5. Skills not seen in the screenshots, whose list was cut, stay if the site already had them: Spring MVC, CSS and SQL.
