@@ -84,3 +84,8 @@ it("starts with a YAML block that survives quotes and colons", () => {
 it("rejects a page without its metadata", () => {
   expect(() => pageMarkdown("<main><p>Text</p></main>")).toThrow("The page has no title");
 });
+
+it("keeps apart two lists that follow each other", () => {
+  const lists = "<ul><li>One</li></ul><ul><li>Two</li></ul><ul><li>Three</li></ul>";
+  expect(body(lists)).toBe("-   One\n\n*   Two\n\n-   Three");
+});

@@ -33,6 +33,22 @@ turndown.addRule("linkAroundHeading", {
   },
 });
 
+// Markdown joins two lists that follow each other into one. A change of bullet keeps them apart.
+turndown.addRule("listAfterList", {
+  filter: (node) => {
+    if (node.nodeName !== "UL") return false;
+    let before = 0;
+    let previous = node.previousElementSibling;
+    while (previous?.nodeName === "UL") {
+      before += 1;
+      previous = previous.previousElementSibling;
+    }
+    return before % 2 === 1;
+  },
+  // Only the items of this list: those of a list inside it are indented.
+  replacement: (content) => `\n\n${content.trim().replace(/^-(?= )/gm, "*")}\n\n`,
+});
+
 // A "!" right before a link would turn it into an image. Turndown escapes one text at a
 // time and cannot see the link, so the "!" is marked in the HTML and escaped at the end.
 const BANG_BEFORE_LINK = "\u{E000}";
