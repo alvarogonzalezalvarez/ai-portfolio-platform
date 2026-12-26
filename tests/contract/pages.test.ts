@@ -1,4 +1,4 @@
-import { statSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import { ARTICLE_IDS, LOCALES, PAGES, pageUrl, type PageId } from "../../src/domain/routes.ts";
@@ -137,9 +137,10 @@ describe("preview picture of the author", () => {
     const [en, es] = LOCALES.map((locale) => {
       const home = previewTag(PAGES.home[locale], "og:image");
       expect(previewTag(PAGES.blog[locale], "og:image")).toBe(home);
-      return home;
+      return { url: home, file: readFileSync(DIST + new URL(home ?? "").pathname, "base64") };
     });
-    expect(en).not.toBe(es);
+    expect(en?.url).not.toBe(es?.url);
+    expect(en?.file === es?.file, "both languages have the same file").toBe(false);
   });
 
   it.each(authorPages)("has the size that $path declares", async ({ path }) => {
