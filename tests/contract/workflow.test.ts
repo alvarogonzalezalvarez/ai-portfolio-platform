@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
+import { SITE_ORIGIN } from "../../src/domain/site.ts";
 
 interface Step {
   run?: string;
@@ -61,6 +62,17 @@ describe("publication", () => {
     expect(jobs["production-gate"]?.steps.at(-1)?.run).toBe(
       "node scripts/check-environment.ts production",
     );
+  });
+
+  it("checks the production address after its deployment, and then the domain", () => {
+    const steps = jobs["production"]?.steps ?? [];
+    const deployment = steps.findIndex(({ run }) => run?.includes("wrangler deploy"));
+    const checks = steps
+      .slice(deployment + 1)
+      .filter(({ run }) => run === "pnpm test:http")
+      .map(({ env }) => env?.["BASE_URL"]);
+    expect(deployment).toBeGreaterThan(-1);
+    expect(checks).toEqual(["${{ steps.published.outputs.url }}", SITE_ORIGIN]);
   });
 
   it("builds once", () => {

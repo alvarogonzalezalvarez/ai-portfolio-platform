@@ -1,5 +1,6 @@
 // Two Workers that only hold static files, so `_headers` and `_redirects` apply to every
-// answer. Neither declares a route or a custom domain: they live on workers.dev.
+// answer. Neither declares a route or a custom domain. The author connects the domain to
+// production in the Cloudflare dashboard, so that no deployment can change it.
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   // A deployment without `--env` must not reach production.

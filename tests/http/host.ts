@@ -12,13 +12,19 @@ export function baseUrl(): URL {
   return new URL(value);
 }
 
-/** Requests `path` exactly as written, without following redirects. */
-export async function get(path: string) {
-  const url = baseUrl().origin + path;
-  // workers.dev rejects some default library user agents.
+/** Requests `path` of the host exactly as written, without following redirects. */
+export function get(path: string, userAgent?: string) {
+  return getUrl(baseUrl().origin + path, userAgent);
+}
+
+/**
+ * Requests an address of any host, without following redirects. It always sends a user
+ * agent, because workers.dev rejects some default ones of libraries.
+ */
+export async function getUrl(url: string, userAgent = "ai-portfolio-platform-contract") {
   const response = await fetch(url, {
     redirect: "manual",
-    headers: { "User-Agent": "ai-portfolio-platform-contract" },
+    headers: { "User-Agent": userAgent },
   });
   const location = response.headers.get("location");
   const bytes = Buffer.from(await response.arrayBuffer());
@@ -29,6 +35,7 @@ export async function get(path: string) {
     robotsTag: response.headers.get("x-robots-tag"),
     contentType: response.headers.get("content-type"),
     link: response.headers.get("link"),
+    cacheControl: response.headers.get("cache-control"),
     body: bytes.toString("utf8"),
     bytes,
   };
