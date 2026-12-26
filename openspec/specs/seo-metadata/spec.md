@@ -28,8 +28,12 @@ Every indexable page SHALL declare the Open Graph type, title, description, URL,
 - **THEN** its Open Graph title, description and URL equal its title, meta description and canonical URL, and its Twitter title and description equal the Open Graph ones
 
 #### Scenario: Preview images match the previous site
+- **WHEN** an article that existed on the previous site is built
+- **THEN** its `og:image`, Twitter image and Twitter card type equal the recorded values
+
+#### Scenario: Account matches the previous site
 - **WHEN** a page that existed on the previous site is built
-- **THEN** its `og:image`, Twitter image, Twitter card type, `twitter:site` and `twitter:creator` equal the recorded values
+- **THEN** its `twitter:site` and `twitter:creator` equal the recorded values
 
 #### Scenario: Preview images exist
 - **WHEN** an indexable page is built
@@ -162,3 +166,22 @@ The `WebSite` in the structured data SHALL name the author as its publisher.
 #### Scenario: Publisher
 - **WHEN** a page with structured data is built
 - **THEN** the `publisher` of `#website` is a reference to `https://alvarogonzalezalvarez.com/#person`
+
+### Requirement: Preview picture of the author
+The home page and the blog index of each language SHALL have a preview picture in that language, large enough for a large card, and SHALL describe it in text.
+
+#### Scenario: Large card
+- **WHEN** a home page or a blog index is built
+- **THEN** its Twitter card is `summary_large_image`, and its `og:image` and Twitter image are the same URL
+
+#### Scenario: Picture of each language
+- **WHEN** the home pages and blog indexes are compared
+- **THEN** those in the same language have the same preview picture, and those in different languages have different ones
+
+#### Scenario: Size of the picture
+- **WHEN** the file of a preview picture is read
+- **THEN** it is a JPEG of 1200 × 630 pixels and at most 300 kB, without EXIF, XMP or IPTC metadata, and the page declares that width and height
+
+#### Scenario: Description of the picture
+- **WHEN** a home page or a blog index is built
+- **THEN** its `og:image:alt` and `twitter:image:alt` are equal, and include both the text before and the text after the separator `|` in the title of the home page of its language
