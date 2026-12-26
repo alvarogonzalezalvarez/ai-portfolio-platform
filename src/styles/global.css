@@ -880,7 +880,7 @@ pre code {
 /* At its own size, so that its texts are as large as they were drawn. */
 .prose .scroll img {
   max-width: none;
-  margin: 0;
+  margin: 0 auto;
 }
 
 figcaption {
