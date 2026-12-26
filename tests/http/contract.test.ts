@@ -67,6 +67,26 @@ it("names no canonical URL on any other file", async () => {
   expect(answers.filter(({ link }) => canonicalOf(link)).map(({ url }) => url)).toEqual([]);
 });
 
+const isFingerprinted = (path: string) => path.startsWith("/_astro/");
+
+it("lets browsers keep the files whose name changes with their content, and no other", async () => {
+  const answers = await Promise.all(files.map(({ path }) => get(path)));
+  const kept = answers.filter(({ cacheControl }) => cacheControl?.includes("immutable"));
+  const expected = files.filter(({ path }) => isFingerprinted(path));
+  expect(expected).not.toEqual([]);
+  expect(kept.map(({ url }) => new URL(url).pathname)).toEqual(expected.map(({ path }) => path));
+  for (const { url, cacheControl } of kept) {
+    expect(cacheControl, url).toBe("public, max-age=31536000, immutable");
+  }
+});
+
+// A browser would remember the error for a year, also after the file is published.
+it("does not let browsers keep an error below /_astro/", async () => {
+  const { url, status, cacheControl } = await get("/_astro/does-not-exist.css");
+  expect({ url, status }).toEqual({ url, status: 404 });
+  expect(cacheControl ?? "", url).not.toMatch(/immutable|max-age=[1-9]/);
+});
+
 it("lets crawlers reach every page, so that they can see the headers", async () => {
   const { body } = await get("/robots.txt");
   expect(body).not.toMatch(/^\s*disallow:\s*\S/im);

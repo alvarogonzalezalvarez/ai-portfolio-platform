@@ -37,6 +37,13 @@
 	@markdown path_regexp markdown ^(/|/(?:es|blog|es/blog|blog/github-pages-cloudflare-and-google-domains-epic-win|es/blog/github-pages-cloudflare-y-google-domains-epic-win)/)index\.md$
 	header @markdown Link "<https://alvarogonzalezalvarez.com{re.markdown.1}>; rel=\"canonical\""
 
+	# As scripts/asset-headers.ts does. Only files that exist: an error must not be stored.
+	@fingerprinted {
+		path /_astro/*
+		file
+	}
+	header @fingerprinted Cache-Control "public, max-age=31536000, immutable"
+
 	file_server {
 		hide _redirects _headers
 	}

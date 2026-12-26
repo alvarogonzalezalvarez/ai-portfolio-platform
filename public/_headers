@@ -3,6 +3,8 @@
 https://:worker.:subdomain.workers.dev/*
   X-Robots-Tag: noindex
 
+# `scripts/asset-headers.ts` adds a rule for each file of `/_astro/` at the end of the build.
+
 # The Markdown version of each page names the page as canonical, so that search engines
 # show the page and not this copy of it. Cloudflare sends these files without a charset, which
 # `wrangler dev` adds, so their content types are declared here too.
