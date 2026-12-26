@@ -38,7 +38,7 @@ const seo = {
   description,
   siteName: author.name,
   preview: { image: image.src },
-  article: { published, tags: tags.map((tag) => tagName(tag, locale)) },
+  article: { author: author.name, published, tags: tags.map((tag) => tagName(tag, locale)) },
   feed: true,
 } as const;
 ---
