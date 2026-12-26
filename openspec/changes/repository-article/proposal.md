@@ -35,7 +35,9 @@ None.
 - **Tests:** several contract tests assume that the blog has one article. They are extended to several without losing any check.
 - **Dependencies and decision records:** none.
 
-## For the author to approve
+## Approved by the author
+
+The author approved everything below on 2026-12-27, without changes. The author has not said whether the repository is already public, so assumption 1 is confirmed before the merge.
 
 ### 1. Addresses, titles and tags
 
@@ -57,7 +59,7 @@ They come from the site and from this repository. The article states no other.
 
 ### 3. Opinions that the article signs as the author
 
-The article is written in the first person, so these need a yes, a no or other words:
+The article is written in the first person, so the author approved them:
 
 1. The specification is worth its cost because it is where the author decides. Reading a proposal takes less than reading its code.
 2. A rule that a script can check should not be left to the instructions of the agent.
