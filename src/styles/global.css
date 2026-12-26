@@ -68,7 +68,8 @@ a {
   text-underline-offset: 0.2em;
 }
 
-a:focus-visible {
+/* The second one is an area of an article that scrolls. */
+:is(a, [tabindex="0"]):focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 3px;
   border-radius: 2px;

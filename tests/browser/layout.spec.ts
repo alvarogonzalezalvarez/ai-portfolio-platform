@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { ARTICLE_IDS, LOCALES, PAGES } from "../../src/domain/routes.ts";
+import { fileWidths } from "./images.ts";
 import { ALL_PAGES } from "./pages.ts";
 
 const HOMES = LOCALES.map((locale) => PAGES.home[locale]);
@@ -237,19 +238,7 @@ for (const { path } of ALL_PAGES) {
     for (const width of [412, 768, 1280, 1920]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);
-      const images = await page.locator("img").evaluateAll((elements) =>
-        Promise.all(
-          elements
-            .filter((element) => element instanceof HTMLImageElement)
-            .map(async (image) => {
-              image.loading = "eager";
-              await image.decode();
-              const { width: shown } = image.getBoundingClientRect();
-              return { src: image.src, shown, file: image.naturalWidth };
-            }),
-        ),
-      );
-      for (const { src, shown, file } of images) {
+      for (const { src, shown, file } of await fileWidths(page)) {
         expect(shown, src).toBeGreaterThan(0);
         expect(shown, src).toBeLessThanOrEqual(src.includes("portrait") ? file / 2 : file);
       }

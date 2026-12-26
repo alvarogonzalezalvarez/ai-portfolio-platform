@@ -1,9 +1,11 @@
-import { globSync, readFileSync } from "node:fs";
+import { globSync, readFileSync, statSync } from "node:fs";
 import type { HTMLElement } from "node-html-parser";
+import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
 import tags from "../../content/tags.json" with { type: "json" };
-import { document, htmlFiles, isServed, read } from "./dist.ts";
+import { coverCopies } from "../../src/domain/images.ts";
+import { DIST, document, htmlFiles, isServed, read } from "./dist.ts";
 import { article, blog, feed } from "./previous.ts";
 import exceptions from "./text-exceptions.json" with { type: "json" };
 import { compareTexts, normalize, parsePage, textBlocks } from "./texts.ts";
@@ -240,6 +242,49 @@ describe.each(LANGUAGES)("feed in $locale", (language) => {
       const url = new URL(reference);
       if (url.origin === origin) expect(isServed(url.pathname)).toBe(true);
     }
+  });
+});
+
+describe.each(LANGUAGES)("images of the article in $locale", (language) => {
+  const text = articleOf(language.article).querySelectorAll(".prose img");
+  const originals = text.map((image) => image.getAttribute("src") ?? "");
+  const cover = new URL(
+    attributes(page(language.article), 'meta[property="og:image"]', "content")[0] ?? "",
+  ).pathname;
+
+  it("have copies that the site serves, lighter and as wide as the original", async () => {
+    const width = (await sharp(DIST + cover).metadata()).width;
+    const images = [
+      { original: cover, copies: coverCopies({ src: cover, width }).map(({ src }) => src) },
+      ...text.map((image) => ({
+        original: image.getAttribute("src") ?? "",
+        copies: [image.getAttribute("srcset") ?? ""],
+      })),
+    ].filter(({ original }) => /\.(png|jpe?g)$/.test(original));
+    expect(images.length).toBeGreaterThan(1);
+    for (const { original, copies } of images) {
+      const sizes = await Promise.all(
+        copies.map(async (copy) => {
+          expect(isServed(copy), `${original} has no copy: run scripts/article-images.ts`).toBe(
+            true,
+          );
+          expect(statSync(DIST + copy).size, copy).toBeLessThan(statSync(DIST + original).size);
+          const { format, width: own } = await sharp(DIST + copy).metadata();
+          expect(format).toBe("webp");
+          return own;
+        }),
+      );
+      expect(Math.max(...sizes), original).toBe((await sharp(DIST + original).metadata()).width);
+    }
+  });
+
+  it("are the original files in the feed and in the structured data", () => {
+    const [item] = readFeed(read(`${language.blog.slice(1)}feed.xml`)).items;
+    const feedImages = parsePage(item?.content ?? "");
+    expect(attributes(feedImages, "img", "src")).toEqual(originals.map((src) => origin + src));
+    expect(feedImages.querySelectorAll("[srcset]")).toEqual([]);
+    const data = page(language.article).querySelector('script[type="application/ld+json"]');
+    expect(data?.rawText).toContain(`"image":"${origin}${cover}"`);
   });
 });
 

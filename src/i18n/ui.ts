@@ -1,3 +1,4 @@
+import type { AreaLabels } from "../domain/article-html.ts";
 import type { Locale } from "../domain/routes.ts";
 
 /** Interface texts. The type makes a missing translation fail `pnpm check:types`. */
@@ -10,6 +11,8 @@ interface UiTexts {
   blogLabel: string;
   profilesLabel: string;
   emailLabel: string;
+  /** What each area of an article that can scroll has inside. */
+  areas: AreaLabels;
   notFound: {
     title: string;
     message: string;
@@ -26,6 +29,7 @@ export const ui: Record<Locale, UiTexts> = {
     blogLabel: "Blog",
     profilesLabel: "Public profiles",
     emailLabel: "e-mail",
+    areas: { table: "Table", code: "Code", diagram: "Diagram" },
     notFound: {
       title: "Page not found",
       message: "There is no page at this address.",
@@ -40,6 +44,7 @@ export const ui: Record<Locale, UiTexts> = {
     blogLabel: "Blog",
     profilesLabel: "Perfiles públicos",
     emailLabel: "e-mail",
+    areas: { table: "Tabla", code: "Código", diagram: "Diagrama" },
     notFound: {
       title: "Página no encontrada",
       message: "No hay ninguna página en esta dirección.",

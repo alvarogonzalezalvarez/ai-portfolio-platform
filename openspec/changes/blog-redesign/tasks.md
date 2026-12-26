@@ -10,9 +10,9 @@ The tags and the texts to use are in "Approved by the author" in `proposal.md`.
 
 ## 2. Images
 
-- [ ] 2.1 Write `scripts/article-images.ts`, run it and commit its files. Check: a contract test finds, for each PNG or JPEG image of the articles, copies that are lighter and as wide as the original; the originals are unchanged in Git.
-- [ ] 2.2 Write the function that completes the HTML of an article, and use it in `Article.astro`. Check: unit tests for images, tables, code and diagrams; the feeds are identical to those of `main` except for their categories.
-- [ ] 2.3 Measure the real file in the test "does not enlarge its images". Check: it fails with a 360-pixel file shown at 400 pixels.
+- [x] 2.1 Write `scripts/article-images.ts`, run it and commit its files. Check: a contract test finds, for each PNG or JPEG image of the articles, copies that are lighter and as wide as the original; the originals are unchanged in Git.
+- [x] 2.2 Write the function that completes the HTML of an article, and use it in `Article.astro`. Check: unit tests for images, tables, code and diagrams; the feeds are identical to those of `main` except for their categories.
+- [x] 2.3 Measure the real file in the test "does not enlarge its images". Check: it fails with a 360-pixel file shown at 400 pixels.
 
 ## 3. Pages
 
