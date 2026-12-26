@@ -6,6 +6,8 @@ import { ALL_PAGES } from "./pages.ts";
 const SCHEMES = ["light", "dark"] as const;
 /** The text of a page: a paragraph outside its header, and without code, which has its own font. */
 const PARAGRAPH = "main p:not(.masthead *):not(:has(code))";
+/** Everything that the Tab key stops at: links, and the areas of an article that scroll. */
+const FOCUSABLE = 'a[href], [tabindex="0"]';
 const HOMES = LOCALES.map((locale) => PAGES.home[locale]);
 
 /** The background that shows behind an element: its own, or the nearest one that has any. */
@@ -109,11 +111,11 @@ for (const { path } of ALL_PAGES) {
     test(`${path} shows the keyboard focus with the ${colorScheme} scheme`, async ({ page }) => {
       await page.emulateMedia({ colorScheme });
       await page.goto(path);
-      const total = await page.locator("a[href]").count();
+      const total = await page.locator(FOCUSABLE).count();
       const order: number[] = [];
       for (let step = 0; step < total; step++) {
         await page.keyboard.press("Tab");
-        const focused = await page.evaluate(() => {
+        const focused = await page.evaluate((selector) => {
           const link = document.activeElement;
           if (!link) return undefined;
           const { outlineColor, outlineStyle, outlineWidth } = getComputedStyle(link);
@@ -123,10 +125,10 @@ for (const { path } of ALL_PAGES) {
             around = getComputedStyle(element).backgroundColor;
             if (around !== "rgba(0, 0, 0, 0)") break;
           }
-          const index = [...document.querySelectorAll("a[href]")].indexOf(link);
+          const index = [...document.querySelectorAll(selector)].indexOf(link);
           const { width, height } = link.getBoundingClientRect();
           return { index, outlineColor, outlineStyle, outlineWidth, around, area: width * height };
-        });
+        }, FOCUSABLE);
         if (!focused) throw new Error("Nothing has the focus");
         order.push(focused.index);
         expect(focused.outlineStyle).toBe("solid");

@@ -31,6 +31,13 @@ export async function getArticle(id: ArticleId, locale: Locale) {
   return entry;
 }
 
+/** The text of an article as HTML, as its feed gives it. */
+export async function getArticleHtml(id: ArticleId, locale: Locale): Promise<string> {
+  const html = (await getArticle(id, locale)).rendered?.html;
+  if (!html) throw new Error(`content/articles/${id}/${locale}.md was not rendered`);
+  return html;
+}
+
 /** Every article in a language, newest first. */
 export async function getArticles(locale: Locale) {
   const articles = await Promise.all(
