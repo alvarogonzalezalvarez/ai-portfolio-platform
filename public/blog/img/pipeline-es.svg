@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="636" viewBox="0 0 360 636">
+  <style>
+    rect { fill: #f3f7f6; stroke: #0b6b74; stroke-width: 2 }
+    .key { fill: #0a4a52 }
+    path { fill: none; stroke: #56635f; stroke-width: 2 }
+    text { fill: #17201f; font: 600 16px system-ui, sans-serif; text-anchor: middle }
+    .note { fill: #56635f; font-weight: 400; font-size: 14px }
+    .on-key { fill: #fff }
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #1a2422; stroke: #56cfd2 }
+      .key { fill: #8fe3e2 }
+      path { stroke: #a3b1ad }
+      text { fill: #e8eeec }
+      .note { fill: #a3b1ad }
+      .on-key { fill: #111817 }
+    }
+  </style>
+  <path d="M180 66v23m-6-8l6 8 6-8M180 148v23m-6-8l6 8 6-8M180 298v23m-6-8l6 8 6-8M180 380v23m-6-8l6 8 6-8M180 462v23m-6-8l6 8 6-8M180 544v23m-6-8l6 8 6-8" />
+  <rect x="10" y="10" width="340" height="56" rx="8" />
+  <text x="180" y="34">Una sola build</text>
+  <text class="note" x="180" y="53">los mismos ficheros hasta el final</text>
+  <rect x="10" y="92" width="340" height="56" rx="8" />
+  <text x="180" y="116">Pruebas sobre los ficheros</text>
+  <text class="note" x="180" y="135">HTML, enlaces, metadatos, redirecciones</text>
+  <rect x="10" y="174" width="164" height="56" rx="8" />
+  <text x="92" y="198">Contenedor</text>
+  <text class="note" x="92" y="217">contrato HTTP</text>
+  <rect x="186" y="174" width="164" height="56" rx="8" />
+  <text x="268" y="198">Worker local</text>
+  <text class="note" x="268" y="217">contrato HTTP</text>
+  <rect x="10" y="242" width="164" height="56" rx="8" />
+  <text x="92" y="266">Navegador</text>
+  <text class="note" x="92" y="285">accesibilidad</text>
+  <rect x="186" y="242" width="164" height="56" rx="8" />
+  <text x="268" y="266">Lighthouse</text>
+  <text class="note" x="268" y="285">puntuaciones</text>
+  <rect x="10" y="324" width="340" height="56" rx="8" />
+  <text x="180" y="348">Preview</text>
+  <text class="note" x="180" y="367">contrato HTTP en su dirección</text>
+  <rect class="key" x="10" y="406" width="340" height="56" rx="8" />
+  <text class="on-key" x="180" y="430">Aprobación</text>
+  <text class="note on-key" x="180" y="449">el autor</text>
+  <rect x="10" y="488" width="340" height="56" rx="8" />
+  <text x="180" y="512">Producción</text>
+  <text class="note" x="180" y="531">contrato HTTP en su dirección</text>
+  <rect x="10" y="570" width="340" height="56" rx="8" />
+  <text x="180" y="594">Dominio</text>
+  <text class="note" x="180" y="613">contrato HTTP, una vez más</text>
+</svg>

@@ -381,6 +381,51 @@ describe.each(ARTICLE_IDS)("both versions of the article %s", (id) => {
   });
 });
 
+const REPOSITORY = "https://github.com/alvarogonzalezalvarez/ai-portfolio-platform";
+
+describe.each([
+  ["/blog/", "/blog/building-a-website-with-ai-agents-and-spec-driven-development/"],
+  ["/es/blog/", "/es/blog/crear-una-web-con-agentes-de-ia-y-spec-driven-development/"],
+])("article on how the site was built, listed in %s", (list, path) => {
+  const text = articleOf(path);
+
+  it("is listed before the 2016 article", () => {
+    const listed = attributes(page(list), "main article h3 a", "href");
+    const migrated = listed.findIndex((href) => href === EN || href === ES);
+    expect(listed).toContain(path);
+    expect(listed.indexOf(path)).toBeLessThan(migrated);
+  });
+
+  it("has tables, diagrams and code with its language", () => {
+    const diagrams = attributes(text, "figure img", "src").filter((src = "") => isDiagram(src));
+    const languages = attributes(text, "pre", "data-language");
+    expect(text.querySelectorAll("table").length).toBeGreaterThanOrEqual(3);
+    expect(diagrams.length).toBeGreaterThanOrEqual(2);
+    expect(languages.length).toBeGreaterThanOrEqual(4);
+    expect(languages.filter((language) => !language || language === "plaintext")).toEqual([]);
+  });
+
+  it("has a title and a description that fit in a search result", () => {
+    const title = page(path).querySelector("title")?.text ?? "";
+    expect(title).not.toBe("");
+    expect(title.length).toBeLessThanOrEqual(65);
+    expect(description(path)).toBeTruthy();
+    expect(description(path)?.length).toBeLessThanOrEqual(160);
+  });
+
+  it("links to the files of the repository at a commit, and not at a branch", () => {
+    const links = attributes(text, "a", "href").map((href = "") => href);
+    // Everything below the repository, except its own page and those of its commits.
+    const files = links.filter(
+      (href) => href.startsWith(`${REPOSITORY}/`) && !href.startsWith(`${REPOSITORY}/commit/`),
+    );
+    expect(files.length).toBeGreaterThan(0);
+    for (const file of files) {
+      expect(file.slice(REPOSITORY.length)).toMatch(/^\/(blob|tree)\/[0-9a-f]{40}\/./);
+    }
+  });
+});
+
 it("keeps the length of the 2016 article in both languages", () => {
   for (const path of [EN, ES]) expect(structure(textOf(path)).length).toBeGreaterThan(40);
 });

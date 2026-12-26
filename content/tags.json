@@ -1,4 +1,12 @@
 {
+  "ai-agents": {
+    "en": "AI Agents",
+    "es": "Agentes de IA"
+  },
+  "spec-driven-development": {
+    "en": "Spec-Driven Development",
+    "es": "Spec-Driven Development"
+  },
   "web-technologies": {
     "en": "Web Technologies",
     "es": "Tecnologías Web"

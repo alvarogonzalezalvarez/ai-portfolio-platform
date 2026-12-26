@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="650" viewBox="0 0 360 650">
+  <style>
+    rect { fill: #f3f7f6; stroke: #0b6b74; stroke-width: 2 }
+    .key { fill: #0a4a52 }
+    path { fill: none; stroke: #56635f; stroke-width: 2 }
+    text { fill: #17201f; font: 600 16px system-ui, sans-serif; text-anchor: middle }
+    .note { fill: #56635f; font-weight: 400; font-size: 14px }
+    .on-key { fill: #fff }
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #1a2422; stroke: #56cfd2 }
+      .key { fill: #8fe3e2 }
+      path { stroke: #a3b1ad }
+      text { fill: #e8eeec }
+      .note { fill: #a3b1ad }
+      .on-key { fill: #111817 }
+    }
+  </style>
+  <path d="M180 66v23m-6-8l6 8 6-8M180 148v23m-6-8l6 8 6-8M180 230v23m-6-8l6 8 6-8M180 312v23m-6-8l6 8 6-8M180 394v23m-6-8l6 8 6-8M180 476v23m-6-8l6 8 6-8M180 558v23m-6-8l6 8 6-8" />
+  <rect x="10" y="10" width="340" height="56" rx="8" />
+  <text x="180" y="34">Propuesta</text>
+  <text class="note" x="180" y="53">un agente escribe las specs y tareas</text>
+  <rect class="key" x="10" y="92" width="340" height="56" rx="8" />
+  <text class="on-key" x="180" y="116">Aprobación</text>
+  <text class="note on-key" x="180" y="135">el autor, antes de que haya código</text>
+  <rect x="10" y="174" width="340" height="56" rx="8" />
+  <text x="180" y="198">Implementación</text>
+  <text class="note" x="180" y="217">una sesión nueva, solo con el cambio</text>
+  <rect x="10" y="256" width="340" height="56" rx="8" />
+  <text x="180" y="280">Verificación</text>
+  <text class="note" x="180" y="299">un comando lanza todos los controles</text>
+  <rect x="10" y="338" width="340" height="56" rx="8" />
+  <text x="180" y="362">Revisión</text>
+  <text class="note" x="180" y="381">otro agente, con el contexto limpio</text>
+  <rect x="10" y="420" width="340" height="56" rx="8" />
+  <text x="180" y="444">Archivado</text>
+  <text class="note" x="180" y="463">las specs pasan al contrato</text>
+  <rect class="key" x="10" y="502" width="340" height="56" rx="8" />
+  <text class="on-key" x="180" y="526">Merge</text>
+  <text class="note on-key" x="180" y="545">el autor</text>
+  <rect class="key" x="10" y="584" width="340" height="56" rx="8" />
+  <text class="on-key" x="180" y="608">Producción</text>
+  <text class="note on-key" x="180" y="627">el autor aprueba el despliegue</text>
+</svg>
