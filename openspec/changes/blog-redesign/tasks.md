@@ -1,12 +1,12 @@
 # Tasks
 
-The author must answer points 1 and 2 of "For the author to approve" in `proposal.md` before group 1 starts.
+The author must answer what is marked as pending in "For the author to approve" in `proposal.md` before group 1 starts.
 
 ## 1. Tags
 
-- [ ] 1.1 Add `content/tags.json` and `TAGS`, and change `tag` to `tags` in the schema and in both versions of the article. Check: the build fails with an unknown tag and with a repeated one, and passes with the approved ones.
+- [ ] 1.1 Add `content/tags.json`, and change `tag` to `tags` in the schema and in both versions of the article. Check: the build fails with an unknown tag and with a repeated one, and passes with the approved ones.
 - [ ] 1.2 Give the feed one category per tag and the article one `article:tag` per tag. Check: the contract tests of the feed and of the previews pass, with the recorded category in first place.
-- [ ] 1.3 Write the order and the filter of the articles as pure functions. Check: unit tests with several articles, equal dates and a tag without articles.
+- [ ] 1.3 Write the order of the articles as a pure function. Check: unit tests with several articles and equal dates, and a contract test that fails if a tag has no article.
 
 ## 2. Images
 
@@ -19,10 +19,9 @@ The author must answer points 1 and 2 of "For the author to approve" in `proposa
 - [ ] 3.1 Extract `Masthead.astro` and use it on the home page. Check: screenshots of `/` and `/es/` at 412 and 1280 pixels, in both schemes, are identical to those of `main`.
 - [ ] 3.2 Use it on the index and the articles, with the approved texts and the tags. Check: the tests of "Portrait on the blog" and "Header art" pass at all their widths.
 - [ ] 3.3 Build the compact list with the tags. Check: the tests of "Blog page" and "Compact list of articles" pass, the last one also with twelve repeated entries.
-- [ ] 3.4 Record in `tests/contract/text-exceptions.json` the texts of the previous blog page that the approved ones replace. Check: the comparison with the previous blog page passes, with no other exception.
-- [ ] 3.5 Add the tag pages, the filter and the language switch between them. Check: the contract tests of "Page of a tag", "Filter by tag", "Tag pages stay out of search" and "Preview of a tag page" pass, and the sitemap and `llms.txt` do not change.
-- [ ] 3.6 Add the tag pages to the browser tests of every page (accessibility, 320 pixels, colours, focus, fonts). Check: they appear in the list of tests and pass.
-- [ ] 3.7 Add the 301 redirects of the tag URLs to `_redirects`, `Caddyfile` and `redirect-cases.ts`. Check: `pnpm test:container` and `pnpm test:worker` pass, and `dist/_headers` still has 12 rules.
+- [ ] 3.4 Put the approved titles, descriptions and texts in `content/pages/blog/`, and limit the comparison with the previous site to what the specs keep, with the replaced texts in `tests/contract/text-exceptions.json`. Check: the tests of "Blog page describes the blog", "Blog texts are preserved" and "Blog feed" pass, and `llms.txt` has the new title.
+- [ ] 3.5 Add the filter. Check: the tests of "Filter by tag" pass with JavaScript turned off, on the real page and with twelve invented entries of several tags.
+- [ ] 3.6 Make the test of the keyboard focus expect the filter in its place. Check: it passes on every page, and fails if the filter shows no outline.
 
 ## 4. Article elements
 
@@ -35,12 +34,12 @@ The author must answer points 1 and 2 of "For the author to approve" in `proposa
 ## 5. Approval of the design
 
 - [ ] 5.1 Measure `/blog/` and `/es/blog/` with Lighthouse, and add the limit of "Main content of the blog appears soon" to `lighthouserc.js`. Ask for the first image earlier only if it is still the largest element. Check: `pnpm test:lighthouse` passes.
-- [ ] 5.2 Take screenshots at 412 and 1280 pixels, in light and dark, of the index, the index with twelve entries, a tag page, the article, and an article with a table, code and a diagram. Check: the files exist and the author has their paths.
+- [ ] 5.2 Take screenshots at 412 and 1280 pixels, in light and dark, of the index, the index with twelve entries and a tag chosen, the article, and an article with a table, code and a diagram. Check: the files exist and the author has their paths.
 - [ ] 5.3 **Author:** approve the screenshots. Check: the author says so in the chat. Nothing of groups 3 and 4 is committed before.
 
 ## 6. Integration
 
-- [ ] 6.1 Compare the build with the one of `main`. Check: the home pages have the same text, links and metadata, and no URL of `main` is missing.
+- [ ] 6.1 Compare the build with the one of `main`. Check: the home pages have the same text, links and metadata, no URL of `main` is missing, the only new files are the WebP images, and `dist/_headers` still has 12 rules.
 - [ ] 6.2 Run `pnpm verify`, `pnpm test:container`, `pnpm test:worker`, `pnpm test:browser` and `pnpm test:lighthouse`. Check: all pass.
 
 ## Workflow follow-up

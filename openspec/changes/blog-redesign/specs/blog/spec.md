@@ -3,68 +3,42 @@
 ## ADDED Requirements
 
 ### Requirement: Tags of an article
-Each article SHALL have between one and five tags, the same ones in both languages and in the same order. The name of each tag SHALL be written in the language of the page, and SHALL link to the page of that tag wherever the tags of an article are shown.
+Each article SHALL have between one and five tags, the same ones in both languages and in the same order. The name of each tag SHALL be written in the language of the page.
 
 #### Scenario: Tags in an article
 - **WHEN** an article is built
-- **THEN** its header shows all its tags, each one as a link to the page of that tag in the same language
+- **THEN** its header shows the names of all its tags
 
 #### Scenario: Same tags in both languages
 - **WHEN** the tags of both versions of an article are compared
-- **THEN** they lead to the same tags, in the same order
+- **THEN** they are the same tags of the list of the site, in the same order
 
 #### Scenario: Unknown tag
 - **WHEN** an article names a tag that is not in the list of tags of the site, or repeats one
 - **THEN** the build or the verification fails and names the article
 
-### Requirement: Page of a tag
-The site SHALL serve, at `/blog/tags/<tag>/` in English and `/es/blog/tags/<tag>/` in Spanish, a page for each tag, which lists every article with that tag as the blog page does. The last part of the URL SHALL be written in the language of the page.
-
-#### Scenario: Articles of a tag
-- **WHEN** the page of a tag is built
-- **THEN** it lists all the articles that have that tag, newest first, and no other
-
-#### Scenario: Tag without articles
-- **WHEN** a tag of the list has no article
-- **THEN** verification fails and names the tag
-
-#### Scenario: Other language
-- **WHEN** a reader follows the language switch on the page of a tag
-- **THEN** they reach the page of the same tag in the other language
-
-#### Scenario: URL variants
-- **WHEN** a client requests the URL of a tag page without its final slash, or followed by `index.html`
-- **THEN** the site answers with a 301 to the URL of that page
-
-#### Scenario: Unknown tag URL
-- **WHEN** a client requests `/blog/tags/does-not-exist/` or `/es/blog/tags/does-not-exist/`
-- **THEN** the site answers with status 404 and the error page
-
 ### Requirement: Filter by tag
-The blog page and the tag pages SHALL have, before the list, a link to the blog page and one to each tag of the site, in the language of the page. The current one SHALL be marked. The filter SHALL work without JavaScript.
+The blog page SHALL have, before the list, a control to choose one tag of the site or all the articles. Choosing a tag SHALL leave in the list only the articles that have it, without JavaScript, without loading another page and without changing the URL.
 
-#### Scenario: Filter on the blog page
+#### Scenario: Before choosing
+- **WHEN** a blog page is opened
+- **THEN** the option for all the articles is chosen, and every article is shown
+
+#### Scenario: Choosing a tag
+- **WHEN** a reader without JavaScript chooses a tag
+- **THEN** the articles with that tag are shown in the same order, the others are hidden also from screen readers, and the URL is the same
+
+#### Scenario: Back to all
+- **WHEN** a reader chooses all the articles after a tag
+- **THEN** every article is shown again
+
+#### Scenario: Options
 - **WHEN** a blog page is built
-- **THEN** its filter has a link to itself, marked as the current page, and one to every tag page in its language
+- **THEN** its filter has the option for all and one for each tag of the site, with its name in the language of the page, and each tag has at least one article
 
-#### Scenario: Filter on a tag page
-- **WHEN** a tag page is built
-- **THEN** its filter has the same links, and only the one of that tag is marked as the current page
-
-### Requirement: Tag pages stay out of search
-Until a later change decides otherwise, tag pages SHALL ask not to be indexed, and SHALL NOT appear in the sitemap or in `/llms.txt`. They SHALL declare no canonical URL, language alternate or Markdown version. They SHALL declare the feed of their language.
-
-#### Scenario: Not indexed
-- **WHEN** a tag page is built
-- **THEN** it has `noindex` without `nofollow`, no canonical, `hreflang` or `text/markdown` link, and its URL is not in the sitemap or in `/llms.txt`
-
-#### Scenario: No Markdown version
-- **WHEN** a client requests the URL of a tag page followed by `index.md`
-- **THEN** the site answers with status 404 and the error page
-
-#### Scenario: Feed
-- **WHEN** a tag page is built
-- **THEN** it declares the absolute URL of the feed in its language, and no other, as its RSS alternate
+#### Scenario: Keyboard and screen reader
+- **WHEN** a reader uses the filter with the keyboard
+- **THEN** every option can be chosen, the one with the focus shows an outline with a contrast of at least 3:1, and the group and its options have accessible names
 
 ### Requirement: Light article images
 The blog list and the articles SHALL offer browsers a WebP copy of each PNG or JPEG image, lighter than the original, in a size that suits the screen. The original SHALL stay as the image of the markup, so that other readers get it, and at its URL.
@@ -145,22 +119,22 @@ The site SHALL serve at `/blog/` in English, and at `/es/blog/` in Spanish, a pa
 
 #### Scenario: Tags listed
 - **WHEN** a blog page is built
-- **THEN** each article of its list shows all its tags, each one as a link to the page of that tag in the same language
+- **THEN** each article of its list shows the names of all its tags
 
 #### Scenario: Order
 - **WHEN** a list has several articles
 - **THEN** each one has a publication date equal to or earlier than the one before it
 
 #### Scenario: Way back
-- **WHEN** a reader is on a blog page, on a tag page or on an article
-- **THEN** the page has a link to the home page in the same language, and the tag page and the article also have one to the blog page in the same language
+- **WHEN** a reader is on a blog page or on an article
+- **THEN** the page has a link to the home page in the same language, and the article also has one to the blog page in the same language
 
 ### Requirement: Blog feed
-The site SHALL serve an RSS 2.0 feed for each language, at `/blog/feed.xml` and `/es/blog/feed.xml`, with every published article in that language, its full content and one category for each of its tags. Each English article SHALL keep the identifier and publication date it had in the previous feed.
+The site SHALL serve an RSS 2.0 feed for each language, at `/blog/feed.xml` and `/es/blog/feed.xml`, with every published article in that language, its full content and one category for each of its tags. Its channel SHALL have the title and the description of the blog page. Each English article SHALL keep the identifier and publication date it had in the previous feed.
 
 #### Scenario: Subscribers see no duplicates
 - **WHEN** the English feed is compared with the recorded data of the previous one
-- **THEN** the title and link of the channel, and the title, link, identifier and publication date of the article, are the same, and its first category is the recorded one
+- **THEN** the link of the channel, and the title, link, identifier and publication date of the article, are the same, and its first category is the recorded one
 
 #### Scenario: Categories
 - **WHEN** a feed is parsed
@@ -176,4 +150,4 @@ The site SHALL serve an RSS 2.0 feed for each language, at `/blog/feed.xml` and 
 
 #### Scenario: Language of the feed
 - **WHEN** a feed is parsed
-- **THEN** its channel declares its language and links to the blog page in that language
+- **THEN** its channel declares its language, links to the blog page in that language, and has its title and description
