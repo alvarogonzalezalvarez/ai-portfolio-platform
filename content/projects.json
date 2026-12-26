@@ -18,7 +18,7 @@
     "id": "bershka",
     "order": 1,
     "name": "Bershka",
-    "url": "http://www.bershka.com/",
+    "url": "https://www.bershka.com/",
     "image": {
       "src": "/images/portfolio/bershka.png",
       "width": 284,
@@ -33,7 +33,7 @@
     "id": "lefties",
     "order": 2,
     "name": "Lefties",
-    "url": "http://www.lefties.com/",
+    "url": "https://www.lefties.com/",
     "image": {
       "src": "/images/portfolio/lefties.png",
       "width": 284,
@@ -48,7 +48,7 @@
     "id": "massimo-dutti",
     "order": 3,
     "name": "Massimo Dutti",
-    "url": "http://www.massimodutti.com/",
+    "url": "https://www.massimodutti.com/",
     "image": {
       "src": "/images/portfolio/massimodutti.png",
       "width": 284,
@@ -63,7 +63,7 @@
     "id": "oysho",
     "order": 4,
     "name": "Oysho",
-    "url": "http://www.oysho.com/",
+    "url": "https://www.oysho.com/",
     "image": {
       "src": "/images/portfolio/oysho.png",
       "width": 284,
@@ -78,7 +78,7 @@
     "id": "pull-and-bear",
     "order": 5,
     "name": "Pull and Bear",
-    "url": "http://www.pullandbear.com/",
+    "url": "https://www.pullandbear.com/",
     "image": {
       "src": "/images/portfolio/pullandbear.png",
       "width": 284,
@@ -93,7 +93,7 @@
     "id": "stradivarius",
     "order": 6,
     "name": "Stradivarius",
-    "url": "http://www.stradivarius.com/",
+    "url": "https://www.stradivarius.com/",
     "image": {
       "src": "/images/portfolio/stradivarius.png",
       "width": 284,
@@ -108,7 +108,7 @@
     "id": "zara-home",
     "order": 7,
     "name": "Zara Home",
-    "url": "http://www.zarahome.com/",
+    "url": "https://www.zarahome.com/",
     "image": {
       "src": "/images/portfolio/zarahome.png",
       "width": 284,

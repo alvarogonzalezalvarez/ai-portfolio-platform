@@ -195,7 +195,8 @@ describe.each(HOMES)("home page in $locale", (home) => {
       name: texts[start + index * 2],
       type: texts[start + index * 2 + 1],
       src,
-      href: recorded[first + index],
+      // The previous site linked to most of them over `http`.
+      href: recorded[first + index]?.replace(/^http:/, "https:"),
     }));
     const shown = root.querySelectorAll("#portfolio li").map((item) => {
       const image = item.querySelector("img");
