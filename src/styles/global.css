@@ -372,8 +372,10 @@ article > .masthead {
   content: "";
 }
 
-/* The part of the drawing that these windows show, in a file of its own that is much lighter. */
-@media (width <= 27.5rem) {
+/* The part of the drawing that these windows show, in a file of its own that is much lighter. The
+   drawing does not grow with the font of the browser, and the portrait does: with a large font
+   the first limit stops a window too wide for this part, and with a small one the second. */
+@media (width <= 440px) and (width <= 27.5rem) {
   .with-portrait::after {
     background-image: url("../assets/art/swell-code-phone.webp");
     background-position: 0 20%;

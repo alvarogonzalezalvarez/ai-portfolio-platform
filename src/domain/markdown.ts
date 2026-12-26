@@ -52,11 +52,16 @@ turndown.addRule("listAfterList", {
 // Tables. A cell is one line, and its "|" would start another one, even inside code.
 turndown.addRule("tableCell", {
   filter: ["th", "td"],
-  replacement: (content) =>
-    ` ${content
-      .trim()
-      .replace(/\\?\n+/g, " ")
-      .replaceAll("|", "\\|")} |`,
+  replacement: (content, node) => {
+    const code =
+      "getElementsByTagName" in node ? Array.from(node.getElementsByTagName("code")) : [];
+    // The escaped "|" would follow that backslash, and end the cell.
+    if (code.some(({ textContent }) => textContent?.includes("\\|"))) {
+      throw new Error(`Markdown cannot have this code in a table: ${node.textContent}`);
+    }
+    const line = content.trim().replace(/\\?\n+/g, " ");
+    return ` ${line.replaceAll("|", "\\|")} |`;
+  },
 });
 
 turndown.addRule("tableRow", {

@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { chromium, expect, test, type Page } from "@playwright/test";
 import sharp from "sharp";
 import { LOCALES, PAGES } from "../../src/domain/routes.ts";
 import { contrast, DEEP, parseColour, type Colour } from "./colours.ts";
@@ -193,5 +193,38 @@ for (const path of PATHS) {
       .filter((name) => name !== undefined);
     expect(names.length).toBeGreaterThan(0);
     for (const name of names) expect(known).toContain(name.replace(/^"|"$/g, ""));
+  });
+}
+
+// The limits of the media queries follow the font of the browser, which no style can imitate.
+for (const font of [10, 16, 24, 32]) {
+  test(`the code is not cut at one side with a font of ${font} pixels`, async ({ baseURL }) => {
+    const browser = await chromium.launch({ args: [`--blink-settings=defaultFontSize=${font}`] });
+    try {
+      const page = await browser.newPage({ baseURL: baseURL ?? "" });
+      for (const path of [PAGES.home.en, PAGES.blog.en, PAGES["epic-win"].en]) {
+        await page.goto(path);
+        expect(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize)).toBe(
+          `${font}px`,
+        );
+        for (const width of [320, 412, 440, 441, 550, 660, 880]) {
+          await page.setViewportSize({ width, height: 900 });
+          const { area, drawn, cropped } = await page.locator(".masthead").evaluate((header) => {
+            const style = getComputedStyle(header, "::after");
+            const start = parseFloat(style.backgroundPositionX);
+            return {
+              area: parseFloat(style.width),
+              drawn: start + parseFloat(style.backgroundSize),
+              cropped: style.backgroundImage.includes("phone"),
+            };
+          });
+          // The whole drawing fades out before its end, and the part for phones does not.
+          if (cropped) expect(drawn, `${path} at ${width}`).toBeGreaterThanOrEqual(area);
+          if (font === 16) expect(cropped, `${path} at ${width}`).toBe(width <= 440);
+        }
+      }
+    } finally {
+      await browser.close();
+    }
   });
 }
