@@ -1,0 +1,32 @@
+---
+import type { Locale } from "../domain/routes.ts";
+import { FILTER_NAME } from "../domain/filter.ts";
+import { TAG_IDS, tagName } from "../domain/tags.ts";
+
+/** Chooses one tag, or all the articles, without JavaScript: see `filterStyles`. */
+interface Props {
+  locale: Locale;
+  legend: string;
+  all: string;
+}
+
+const { locale, legend, all } = Astro.props;
+const options = [
+  { value: "", name: all },
+  ...TAG_IDS.map((tag) => ({ value: tag, name: tagName(tag, locale) })),
+];
+---
+
+<fieldset class="filter">
+  <legend>{legend}</legend>
+  <ul>
+    {options.map(({ value, name }) => (
+      <li>
+        <label>
+          <input type="radio" name={FILTER_NAME} value={value} checked={value === ""} />
+          <span>{name}</span>
+        </label>
+      </li>
+    ))}
+  </ul>
+</fieldset>

@@ -1,0 +1,37 @@
+---
+import { getAuthor } from "../content.ts";
+import { coverCopies, srcsetOf, type Picture } from "../domain/images.ts";
+import { PORTRAIT } from "../domain/site.ts";
+
+/** Header of a page: its main heading, a picture inside the art, and the texts of the slot. */
+interface Props {
+  heading: string;
+  id?: string;
+  /** For a heading that is a sentence and not a name. */
+  long?: boolean;
+  /** Shown instead of the portrait of the author. */
+  cover?: Picture & { height: number };
+}
+
+const { heading, id, long = false, cover } = Astro.props;
+const { name } = await getAuthor();
+---
+
+<section id={id} class="masthead with-portrait art deep">
+  <h1 class={long ? "long" : undefined}>{heading}</h1>
+  {cover ? (
+    // The title next to it says what it is about.
+    <img
+      class="cover"
+      src={cover.src}
+      srcset={srcsetOf(coverCopies(cover)) || undefined}
+      sizes="(width >= 60rem) 17rem, 11rem"
+      alt=""
+      width={cover.width}
+      height={cover.height}
+    />
+  ) : (
+    <img class="portrait" src={PORTRAIT} alt={name} width="480" height="480" />
+  )}
+  <slot />
+</section>

@@ -70,6 +70,11 @@
   --color-accent: light-dark(#0b6b74, #56cfd2);
   --color-line: light-dark(#d9e0de, #2c3937);
   --color-deep: #0a4a52;
+
+  /* The parts of the code, each readable on the tint. */
+  --color-code-keyword: light-dark(#7a3e9d, #d0a6f0);
+  --color-code-text: light-dark(#2e6b1f, #a5d68a);
+  --color-code-value: light-dark(#9a4a00, #f0b37e);
   --font-heading:
     newsreader, "Newsreader fallback", "Newsreader fallback for Android", georgia, serif;
   --font-body: inter, "Inter fallback", "Inter fallback for Linux", system-ui, sans-serif;
@@ -123,4 +128,5 @@
   --color-muted: #cfe6e5;
   --color-accent: #8fe3e2;
   --color-line: #2b6870;
+  --color-tint: #115761;
 }

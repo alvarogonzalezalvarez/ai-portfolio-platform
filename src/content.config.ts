@@ -39,8 +39,10 @@ const blog = defineCollection({
     title: text,
     description: text,
     heading: text,
-    subheading: text,
-    recent: text,
+    introduction: text,
+    /** Title of the list of articles. */
+    list: text,
+    filter: z.strictObject({ legend: text, all: text }),
   }),
 });
 

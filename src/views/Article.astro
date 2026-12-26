@@ -1,6 +1,8 @@
 ---
+import Masthead from "../components/Masthead.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import Tags from "../components/Tags.astro";
 import { getArticle, getArticleHtml, getAuthor, getResume } from "../content.ts";
 import { completeArticle } from "../domain/article-html.ts";
 import { formatDate } from "../domain/dates.ts";
@@ -46,13 +48,13 @@ const seo = {
   <SiteHeader page={id} locale={locale} />
   <main>
     <article>
-      <div class="masthead art deep">
-        <h1 class="long">{title}</h1>
+      <Masthead heading={title} long cover={image}>
         <p>
           <time datetime={published.toISOString()}>{formatDate(published, locale)}</time>
           {` • ${author.name}`}
         </p>
-      </div>
+        <Tags tags={tags} locale={locale} />
+      </Masthead>
       <div class="area reading prose">
         <Fragment set:html={content} />
       </div>

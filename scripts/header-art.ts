@@ -201,6 +201,18 @@ async function draw(canvas: Canvas, content: string, density: number): Promise<B
   return picture;
 }
 
+/** Writes a picture of the code from its transparency, which has the whole drawing. */
+async function writeCode(name: string, alpha: Buffer): Promise<void> {
+  const { width, height } = await sharp(alpha).metadata();
+  // The colour is the same everywhere, so only the transparency needs quality. `exact` keeps
+  // the flat colour where nothing shows.
+  const webp = await sharp({ create: { width, height, channels: 3, background: COLOUR } })
+    .joinChannel(alpha)
+    .webp({ quality: 1, alphaQuality: 20, effort: 6, exact: true })
+    .toBuffer();
+  writeFileSync(root(`src/assets/art/${name}`), webp);
+}
+
 try {
   writeFileSync(
     root("src/assets/art/swell-lines.svg"),
@@ -212,22 +224,21 @@ try {
     svgOf(codeCanvas, verticalFade(codeOf(codeCanvas), codeCanvas)),
     DENSITY,
   );
-  // The colour is the same everywhere and the drawing is in the transparency, so only the
-  // second one needs quality. `exact` keeps the flat colour where nothing shows.
-  const { width, height } = await sharp(code).metadata();
   const alpha = await sharp(code).extractChannel("alpha").toBuffer();
-  const webp = await sharp({
-    create: {
-      width,
-      height,
-      channels: 3,
-      background: COLOUR,
-    },
-  })
-    .joinChannel(alpha)
-    .webp({ quality: 1, alphaQuality: 20, effort: 6, exact: true })
+  await writeCode("swell-code.webp", alpha);
+
+  // On a phone the drawing is 684 pixels wide, and a window of 440 shows 288 of them from the
+  // number 60. `src/styles/global.css` has the same numbers.
+  const small = await sharp(alpha)
+    .resize(684 * DENSITY)
+    .png()
+    .toBuffer({ resolveWithObject: true });
+  const visible = await sharp(small.data)
+    .extract({ left: 60 * DENSITY, top: 0, width: 300 * DENSITY, height: small.info.height })
+    .extractChannel(0)
+    .png()
     .toBuffer();
-  writeFileSync(root("src/assets/art/swell-code.webp"), webp);
+  await writeCode("swell-code-phone.webp", visible);
 
   const background = `<path fill="${DEEP}" d="M0 0h${coverCanvas.width}v${coverCanvas.height}H0z"/>`;
   const cover = background + linesOf(coverCanvas) + codeOf(coverCanvas);

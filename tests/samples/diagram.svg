@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <style>
+    rect { fill: #f3f7f6; stroke: #0b6b74; stroke-width: 2 }
+    .key { fill: #0a4a52 }
+    path { fill: none; stroke: #56635f; stroke-width: 2 }
+    text { fill: #17201f; font: 16px system-ui, sans-serif; text-anchor: middle }
+    .note { fill: #56635f; font-size: 14px }
+    .on-key { fill: #fff }
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #1a2422; stroke: #56cfd2 }
+      .key { fill: #8fe3e2 }
+      path { stroke: #a3b1ad }
+      text { fill: #e8eeec }
+      .note { fill: #a3b1ad }
+      .on-key { fill: #111817 }
+    }
+  </style>
+  <path d="M200 60h40m-8-6l8 6-8 6M400 60h40m-8-6l8 6-8 6M520 90v110m-6-8l6 8 6-8M440 230H400m8-6l-8 6 8 6" />
+  <rect x="20" y="30" width="180" height="60" rx="8" />
+  <text x="110" y="66">Proposal</text>
+  <rect class="key" x="240" y="30" width="160" height="60" rx="8" />
+  <text class="on-key" x="320" y="66">Approval</text>
+  <rect x="440" y="30" width="180" height="60" rx="8" />
+  <text x="530" y="66">Implementation</text>
+  <text class="note" x="320" y="115">by the author</text>
+  <rect x="440" y="200" width="180" height="60" rx="8" />
+  <text x="530" y="236">Review</text>
+  <rect class="key" x="220" y="200" width="180" height="60" rx="8" />
+  <text class="on-key" x="310" y="236">Publication</text>
+</svg>

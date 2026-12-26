@@ -1,10 +1,16 @@
 ---
+import Masthead from "../components/Masthead.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import TagFilter from "../components/TagFilter.astro";
+import Tags from "../components/Tags.astro";
 import { getArticles, getAuthor, getBlogTexts } from "../content.ts";
 import { formatDate } from "../domain/dates.ts";
+import { filterStyles } from "../domain/filter.ts";
+import { coverCopies, loadingOf, srcsetOf } from "../domain/images.ts";
 import { AUTHOR_PREVIEW } from "../domain/preview.ts";
 import { PAGES, type Locale } from "../domain/routes.ts";
+import { TAG_IDS } from "../domain/tags.ts";
 import Base from "../layouts/Base.astro";
 
 interface Props {
@@ -12,7 +18,7 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const { title, description, heading, subheading, recent } = await getBlogTexts(locale);
+const { title, description, heading, introduction, list, filter } = await getBlogTexts(locale);
 const articles = await getArticles(locale);
 const author = await getAuthor();
 const seo = {
@@ -25,24 +31,27 @@ const seo = {
 ---
 
 <Base lang={locale} title={title} seo={seo}>
+  <Fragment slot="head" set:html={`<style>${filterStyles(TAG_IDS)}</style>`} />
   <SiteHeader page="blog" locale={locale} />
   <main>
-    <div class="masthead art deep">
-      <h1 class="long">
-        {heading} <span class="subheading">{subheading}</span>
-      </h1>
-    </div>
+    <Masthead heading={heading}>
+      <p class="lead">{introduction}</p>
+    </Masthead>
     <div class="area split">
-      <h2>{recent}</h2>
+      <h2>{list}</h2>
       <div class="area-content">
-        {articles.map(({ id, entry: { data } }) => (
-          <article class="teaser">
+        <TagFilter locale={locale} {...filter} />
+        {articles.map(({ id, entry: { data } }, index) => (
+          <article class="teaser" data-tags={data.tags.join(" ")}>
             <a href={PAGES[id][locale]}>
               <img
                 src={data.image.src}
+                srcset={srcsetOf(coverCopies(data.image)) || undefined}
+                sizes="(width >= 40rem) 14.5rem, 33vw"
                 alt={data.title}
                 width={data.image.width}
                 height={data.image.height}
+                loading={loadingOf(index)}
               />
             </a>
             <p class="byline">
@@ -54,7 +63,8 @@ const seo = {
             <h3>
               <a href={PAGES[id][locale]}>{data.title}</a>
             </h3>
-            <p class="text">{data.description}</p>
+            <p class="summary">{data.description}</p>
+            <Tags tags={data.tags} locale={locale} />
           </article>
         ))}
         <p>

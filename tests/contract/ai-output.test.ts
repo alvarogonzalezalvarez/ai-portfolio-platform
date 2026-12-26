@@ -12,6 +12,8 @@ import {
   type Locale,
 } from "../../src/domain/routes.ts";
 import person from "../../content/person.json" with { type: "json" };
+import { pageMarkdown } from "../../src/domain/markdown.ts";
+import { sampleText, withText } from "../samples/samples.ts";
 import { DIST, document, fileFor, indexableFiles, isServed, read } from "./dist.ts";
 import { parseRedirects, redirectFor } from "./redirects.ts";
 import { normalize, parsePage, textBlocks } from "./texts.ts";
@@ -19,7 +21,12 @@ import { normalize, parsePage, textBlocks } from "./texts.ts";
 const ORIGIN = "https://alvarogonzalezalvarez.com";
 const LLMS = `${ORIGIN}/llms.txt`;
 // The parser of the site, with the same options, and none of the code of the converter.
-const features = { gfm: false, frontmatter: false };
+const plain = { gfm: false, frontmatter: false };
+/** Only a page with a table needs the extensions of GitHub, which also make links of addresses. */
+const featuresFor = (root: HTMLElement) => ({
+  ...plain,
+  gfm: root.querySelector("table") !== null,
+});
 
 const versions = PAGE_IDS.flatMap((page) =>
   LOCALES.map((locale) => ({
@@ -48,7 +55,13 @@ const headings = (root: HTMLElement) =>
     .querySelectorAll("h1, h2, h3, h4, h5, h6")
     .map((heading) => [heading.rawTagName.toLowerCase(), normalize(heading.text)]);
 const links = (root: HTMLElement, base: string) =>
-  root.querySelectorAll("a").map((a) => new URL(a.getAttribute("href") ?? "", base).href);
+  root
+    .querySelectorAll("a")
+    // An address that is its own text is not told apart from a plain one with those extensions.
+    .filter(
+      (a) => !/^(https?:\/\/|www\.)\S+$/.test(a.text) || !a.getAttribute("href")?.endsWith(a.text),
+    )
+    .map((a) => new URL(a.getAttribute("href") ?? "", base).href);
 const images = (root: HTMLElement, base: string) =>
   root
     .querySelectorAll("img")
@@ -56,6 +69,29 @@ const images = (root: HTMLElement, base: string) =>
 const code = (root: HTMLElement) => ({
   blocks: root.querySelectorAll("pre").map((pre) => pre.text.replace(/\n$/, "")),
   all: root.querySelectorAll("code").map((own) => own.text.replace(/\n$/, "")),
+  languages: root
+    .querySelectorAll("pre code")
+    .map((own) => /language-(\S+)/.exec(own.getAttribute("class") ?? "")?.[1]),
+});
+const tables = (root: HTMLElement) =>
+  root
+    .querySelectorAll("table")
+    .map((table) =>
+      table
+        .querySelectorAll("tr")
+        .map((row) => row.querySelectorAll("th, td").map((cell) => normalize(cell.text))),
+    );
+const mainOf = (html: string) => element(parsePage(html), "main");
+const render = (markdown: string, root: HTMLElement) =>
+  parsePage(`<main>${markdownToHtml(markdown, { features: featuresFor(root) }).html}</main>`);
+/** Everything that a page and its Markdown version must have in common. */
+const contents = (root: HTMLElement, base: string) => ({
+  texts: textBlocks(root),
+  headings: headings(root),
+  links: links(root, base),
+  images: images(root, base),
+  code: code(root),
+  tables: tables(root),
 });
 
 it("has a Markdown version of every indexable page, and no other", () => {
@@ -64,19 +100,11 @@ it("has a Markdown version of every indexable page, and no other", () => {
 });
 
 describe.each(versions)("$markdown", ({ html, markdown, url }) => {
-  const main = () => element(parsePage(read(html)), "main");
-  const rendered = () =>
-    parsePage(`<main>${markdownToHtml(split(markdown).body, { features }).html}</main>`);
+  const main = () => mainOf(read(html));
+  const rendered = () => render(split(markdown).body, main());
 
-  it("has the same texts and headings as its page, in order", () => {
-    expect(textBlocks(rendered())).toEqual(textBlocks(main()));
-    expect(headings(rendered())).toEqual(headings(main()));
-  });
-
-  it("has the same links, images and code as its page", () => {
-    expect(links(rendered(), url)).toEqual(links(main(), url));
-    expect(images(rendered(), url)).toEqual(images(main(), url));
-    expect(code(rendered())).toEqual(code(main()));
+  it("has the same texts, headings, links, images, code and tables as its page", () => {
+    expect(contents(rendered(), url)).toEqual(contents(main(), url));
   });
 
   it("has no HTML tags outside its code", () => {
@@ -85,7 +113,7 @@ describe.each(versions)("$markdown", ({ html, markdown, url }) => {
       if (node.type === "html") tags.push(String(node.value));
       if (Array.isArray(node.children)) node.children.forEach(visit);
     };
-    visit(markdownToMdast(split(markdown).body, { features }));
+    visit(markdownToMdast(split(markdown).body, { features: featuresFor(main()) }));
     expect(tags).toEqual([]);
   });
 
@@ -118,8 +146,28 @@ describe.each(versions)("$markdown", ({ html, markdown, url }) => {
   });
 });
 
+describe("an article with a table, code and a diagram", async () => {
+  const path = PAGES["epic-win"].en;
+  const page = withText(read(fileFor(path).slice(1)), await sampleText("en"));
+  const markdown = pageMarkdown(page);
+
+  it("has the same contents in its Markdown version", () => {
+    const main = mainOf(page);
+    const { tables: found, code: samples } = contents(main, ORIGIN);
+    expect(found).toHaveLength(1);
+    expect(samples.languages).toEqual(["ts", "json", "yaml", "bash", "css"]);
+    const body = markdown.split("\n---\n")[1] ?? "";
+    expect(contents(render(body, main), ORIGIN)).toEqual(contents(main, ORIGIN));
+  });
+
+  it("has the caption of the table as a paragraph before it", () => {
+    expect(markdown).toContain("\n\nChecks of each change\n\n| Check | Command |");
+  });
+});
+
 /** `llms.txt` as HTML, from the same parser as the pages. */
-const llms = () => parsePage(`<main>${markdownToHtml(read("llms.txt"), { features }).html}</main>`);
+const llms = () =>
+  parsePage(`<main>${markdownToHtml(read("llms.txt"), { features: plain }).html}</main>`);
 const blocks = () =>
   element(llms(), "main").childNodes.filter(
     (node): node is HTMLElement => "rawTagName" in node && !!node.rawTagName,

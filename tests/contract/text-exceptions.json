@@ -9,5 +9,17 @@
     "text": "e-mail: alvaro@alvarogonzalezalvarez.com",
     "reason": "One contact address is published on every page.",
     "replacement": "e-mail: contact@alvarogonzalezalvarez.com"
+  },
+  {
+    "page": "blog",
+    "text": "Álvaro González Web Development and Programming Blog",
+    "reason": "The heading is only the name, as on the home page, and the introduction says what the blog is about.",
+    "replacement": "Blog on web development and architecture, and AI-assisted software engineering."
+  },
+  {
+    "page": "blog",
+    "text": "Recent posts",
+    "reason": "The list has every article, and can be filtered.",
+    "replacement": "Articles"
   }
 ]

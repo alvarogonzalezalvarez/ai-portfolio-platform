@@ -29,11 +29,26 @@ export const ci = {
     settings: { chromeFlags: "--headless=new --no-sandbox" },
   },
   assert: {
-    assertions: {
-      "categories:performance": minimum(0.95),
-      "categories:accessibility": minimum(1),
-      "categories:best-practices": minimum(0.95),
-      "categories:seo": minimum(1),
-    },
+    assertMatrix: [
+      {
+        matchingUrlPattern: ".*",
+        assertions: {
+          "categories:performance": minimum(0.95),
+          "categories:accessibility": minimum(1),
+          "categories:best-practices": minimum(0.95),
+          "categories:seo": minimum(1),
+        },
+      },
+      {
+        // The blog page in each language, and not its articles.
+        matchingUrlPattern: "/blog/$",
+        assertions: {
+          "largest-contentful-paint": [
+            "error",
+            { maxNumericValue: 1200, aggregationMethod: "median" },
+          ],
+        },
+      },
+    ],
   },
 };

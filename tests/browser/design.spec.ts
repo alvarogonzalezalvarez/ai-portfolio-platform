@@ -6,8 +6,8 @@ import { ALL_PAGES } from "./pages.ts";
 const SCHEMES = ["light", "dark"] as const;
 /** The text of a page: a paragraph outside its header, and without code, which has its own font. */
 const PARAGRAPH = "main p:not(.masthead *):not(:has(code))";
-/** Everything that the Tab key stops at: links, and the areas of an article that scroll. */
-const FOCUSABLE = 'a[href], [tabindex="0"]';
+/** What the Tab key stops at: links, the chosen option of a filter, and areas that scroll. */
+const FOCUSABLE = 'a[href], input:checked, [tabindex="0"]';
 const HOMES = LOCALES.map((locale) => PAGES.home[locale]);
 
 /** The background that shows behind an element: its own, or the nearest one that has any. */

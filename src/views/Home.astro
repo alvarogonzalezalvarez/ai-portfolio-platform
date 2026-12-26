@@ -1,5 +1,6 @@
 ---
 import EntryInfo from "../components/EntryInfo.astro";
+import Masthead from "../components/Masthead.astro";
 import ProfileLinks from "../components/ProfileLinks.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
@@ -7,7 +8,6 @@ import { getAuthor, getHomeTexts, getProjects, getResume } from "../content.ts";
 import { profilePageGraph, serializeJsonLd } from "../domain/jsonld.ts";
 import { AUTHOR_PREVIEW } from "../domain/preview.ts";
 import { PAGES, pageUrl, type Locale } from "../domain/routes.ts";
-import { PORTRAIT } from "../domain/site.ts";
 import { ui } from "../i18n/ui.ts";
 import Base from "../layouts/Base.astro";
 
@@ -48,12 +48,10 @@ const seo = {
   <script is:inline slot="head" type="application/ld+json" set:html={serializeJsonLd(jsonLd)} />
   <SiteHeader page="home" locale={locale} links={links} />
   <main>
-    <section id="home" class="masthead with-portrait art deep">
-      <h1>{texts.heading}</h1>
-      <img class="portrait" src={PORTRAIT} alt={author.name} width="480" height="480" />
+    <Masthead id="home" heading={texts.heading}>
       <p class="lead">{texts.introduction}</p>
       <ProfileLinks locale={locale} />
-    </section>
+    </Masthead>
 
     <section id="about" class="area split">
       <h2>{texts.about.heading}</h2>
