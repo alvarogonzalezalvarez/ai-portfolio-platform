@@ -44,9 +44,9 @@
       "period": "June 2012 - July 2015",
       "summary": "Front-End and Back-End development for the three online fashion e-commerce websites: Haburi, Kolibri and Dress-for-less, owned by Privalia group.",
       "websites": [
-        "http://www.haburi.com",
-        "http://www.dress-for-less.com",
-        "http://www.kolibrishop.com"
+        "https://www.haburi.com",
+        "https://www.dress-for-less.com",
+        "https://www.kolibrishop.com"
       ],
       "stack": [
         {
@@ -98,12 +98,14 @@
     {
       "title": "Advanced AI-SDD",
       "subject": "Spec-Driven Development",
-      "issuer": "knowmad mood"
+      "issuer": "knowmad mood",
+      "period": "14 - 16 December 2026"
     },
     {
       "title": "Generative AI",
       "subject": "GitHub Copilot",
-      "issuer": "knowmad mood"
+      "issuer": "knowmad mood",
+      "period": "16 - 30 November 2026"
     }
   ],
   "education": [

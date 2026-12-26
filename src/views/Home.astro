@@ -116,7 +116,7 @@ const seo = {
         {resume.courses.map((course) => (
           <article class="entry">
             <h4>{course.title}</h4>
-            <EntryInfo place={course.issuer} />
+            <EntryInfo place={course.issuer} date={course.period} />
             <p class="details">{course.subject}</p>
           </article>
         ))}

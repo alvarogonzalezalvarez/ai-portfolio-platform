@@ -75,7 +75,7 @@ const resume = defineCollection({
       }),
     ),
     certifications: z.array(z.strictObject({ title: text, issuer: text, date: text })),
-    courses: z.array(z.strictObject({ title: text, subject: text, issuer: text })),
+    courses: z.array(z.strictObject({ title: text, subject: text, issuer: text, period: text })),
     education: z.array(
       z.strictObject({ institution: text, school: text, period: text, degree: text }),
     ),
