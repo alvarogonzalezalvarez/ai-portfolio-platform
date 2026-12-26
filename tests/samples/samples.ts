@@ -54,9 +54,14 @@ export interface Entry {
   tags: TagId[];
 }
 
-const [first, second, third, fourth] = TAG_IDS;
-if (!first || !second || !third || !fourth) throw new Error("The samples need four tags");
-const TAG_SETS: TagId[][] = [[first, second], [third], [first, fourth, third], [second]];
+/**
+ * The tags of each entry: its own one and, in every other entry, also the next two. So each tag
+ * of the site is in some entries and not in others.
+ */
+const tagsOf = (index: number): TagId[] =>
+  (index % 2 === 0 ? [0, 1, 2] : [0]).flatMap(
+    (offset) => TAG_IDS[(index + offset) % TAG_IDS.length] ?? [],
+  );
 const TITLES = [
   "How a specification becomes a pull request",
   "Caching at the edge",
@@ -67,7 +72,7 @@ const TITLES = [
 /** Twelve invented articles, with different tags. */
 export const ENTRIES: Entry[] = Array.from({ length: 12 }, (_, index) => ({
   title: `${TITLES[index % TITLES.length]} (${index + 1})`,
-  tags: TAG_SETS[index % TAG_SETS.length] ?? [],
+  tags: tagsOf(index),
 }));
 
 /** A blog page whose list has the invented articles, each made from the entry of the real one. */

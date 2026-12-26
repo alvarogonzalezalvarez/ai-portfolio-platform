@@ -70,7 +70,7 @@ test("the width of a file is not taken from its markup", async ({ page }) => {
 });
 
 for (const locale of LOCALES) {
-  const [home, blog, article] = [PAGES.home[locale], PAGES.blog[locale], PAGES["epic-win"][locale]];
+  const [home, blog] = [PAGES.home[locale], PAGES.blog[locale]];
   const portraitOf = async (page: Page, path: string, width: number) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(path);
@@ -90,37 +90,39 @@ for (const locale of LOCALES) {
     }
   });
 
-  test(`${article} has its cover in the place of the portrait`, async ({ page }) => {
-    const portrait = await portraitOf(page, home, 1280);
-    await page.goto(article);
-    const cover = page.locator(".masthead img");
-    await expect(cover).toHaveCount(1);
-    await cover.evaluate(async (image) => {
-      if (image instanceof HTMLImageElement) await image.decode();
-    });
-    const wide = await boxOf(cover);
-    const proportions = await cover.evaluate((image) => {
-      return Number(image.getAttribute("width")) / Number(image.getAttribute("height"));
-    });
-    expect(wide.width / wide.height).toBeCloseTo(proportions, 1);
-    expect(wide.right).toBeCloseTo(portrait.box.right, 0);
-    expect((await boxOf(page.locator("h1"))).right).toBeLessThanOrEqual(wide.x);
+  for (const article of ARTICLE_IDS.map((id) => PAGES[id][locale])) {
+    test(`${article} has its cover in the place of the portrait`, async ({ page }) => {
+      const portrait = await portraitOf(page, home, 1280);
+      await page.goto(article);
+      const cover = page.locator(".masthead img");
+      await expect(cover).toHaveCount(1);
+      await cover.evaluate(async (image) => {
+        if (image instanceof HTMLImageElement) await image.decode();
+      });
+      const wide = await boxOf(cover);
+      const proportions = await cover.evaluate((image) => {
+        return Number(image.getAttribute("width")) / Number(image.getAttribute("height"));
+      });
+      expect(wide.width / wide.height).toBeCloseTo(proportions, 1);
+      expect(wide.right).toBeCloseTo(portrait.box.right, 0);
+      expect((await boxOf(page.locator("h1"))).right).toBeLessThanOrEqual(wide.x);
 
-    await page.setViewportSize({ width: 412, height: 900 });
-    const narrow = await boxOf(cover);
-    expect(narrow.height).toBeLessThanOrEqual(100);
-    expect(narrow.bottom).toBeLessThanOrEqual((await boxOf(page.locator("h1"))).y);
-  });
+      await page.setViewportSize({ width: 412, height: 900 });
+      const narrow = await boxOf(cover);
+      expect(narrow.height).toBeLessThanOrEqual(100);
+      expect(narrow.bottom).toBeLessThanOrEqual((await boxOf(page.locator("h1"))).y);
+    });
+  }
 
   for (const [name, open] of [
-    ["the real article", (page: Page) => page.goto(blog)],
+    ["the real articles", (page: Page) => page.goto(blog)],
     ["twelve articles", (page: Page) => openSampleList(page, locale)],
   ] as const) {
     test(`${blog} is compact with ${name}`, async ({ page }) => {
       await page.setViewportSize({ width: 1280, height: 900 });
       await open(page);
       const entries = await page.locator("article.teaser").all();
-      expect(entries.length).toBe(name === "twelve articles" ? 12 : 1);
+      expect(entries.length).toBe(name === "twelve articles" ? 12 : ARTICLE_IDS.length);
       for (const entry of entries) {
         const image = await boxOf(entry.locator("img"));
         expect(image.right).toBeLessThanOrEqual((await boxOf(entry.locator("h3"))).x);
@@ -169,15 +171,29 @@ for (const locale of LOCALES) {
       expect(await shown()).toEqual(every);
     });
 
-    test(`${blog} keeps its real article with each of its tags`, async ({ page }) => {
+    test(`${blog} shows its real articles with each of their tags`, async ({ page }) => {
       await page.goto(blog);
       const group = page.getByRole("group", { name: FILTER[locale].legend });
       await expect(
         group.getByRole("radio", { name: FILTER[locale].all, exact: true }),
       ).toBeChecked();
+      const entries = await page.locator("article.teaser").evaluateAll((elements) =>
+        elements.map((entry) => ({
+          title: entry.querySelector("h3")?.textContent?.trim() ?? "",
+          tags: [...entry.querySelectorAll(".tags li")].map((tag) => tag.textContent?.trim()),
+        })),
+      );
+      expect(entries).toHaveLength(ARTICLE_IDS.length);
       for (const tag of TAG_IDS) {
-        await group.getByText(tagName(tag, locale), { exact: true }).click();
-        await expect(page.getByRole("article")).toHaveCount(1);
+        const name = tagName(tag, locale);
+        await group.getByText(name, { exact: true }).click();
+        const expected = entries.filter(({ tags }) => tags.includes(name));
+        expect(expected.length).toBeGreaterThan(0);
+        const shown = await page.getByRole("article").getByRole("heading").allTextContents();
+        expect(
+          shown.map((title) => title.trim()),
+          name,
+        ).toEqual(expected.map(({ title }) => title));
       }
     });
   });
