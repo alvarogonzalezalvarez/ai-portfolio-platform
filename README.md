@@ -29,7 +29,7 @@ pnpm test:browser                      # accessibility, design and widths
 pnpm test:lighthouse                   # Lighthouse scores
 ```
 
-The picture of the page headers and the LinkedIn cover are drawn by `scripts/header-art.ts`, which is run by hand only to change them.
+The picture of the page headers, the LinkedIn cover and the pictures of the link previews are drawn by `scripts/header-art.ts`, which is run by hand only to change them.
 
 ## Publishing
 

@@ -1,6 +1,9 @@
+import { statSync } from "node:fs";
+import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import { ARTICLE_IDS, LOCALES, PAGES, pageUrl, type PageId } from "../../src/domain/routes.ts";
 import {
+  DIST,
   document,
   fileFor,
   htmlFiles,
@@ -96,19 +99,73 @@ describe.each(versions)("$page page in $locale", ({ page, locale }) => {
   });
 });
 
-describe.each(PREVIOUS_PAGES)("previews of $path", ({ path, recorded }) => {
-  const root = document(fileOf(path));
-  const content = (selector: string) => root.querySelector(selector)?.attributes["content"];
-  const meta: Record<string, string> = recorded.meta;
+/** The content of an Open Graph or Twitter tag of a page. */
+function previewTag(path: string, name: string): string | undefined {
+  const attribute = name.startsWith("og:") ? "property" : "name";
+  return document(fileOf(path)).querySelector(`meta[${attribute}="${name}"]`)?.attributes[
+    "content"
+  ];
+}
 
-  it("match the previous site", () => {
-    expect(content('meta[property="og:image"]')).toBe(meta["og:image"]);
-    // The previous article used the older name of the Twitter image.
-    expect(content('meta[name="twitter:image"]')).toBe(
-      meta["twitter:image"] ?? meta["twitter:image:src"],
-    );
-    for (const name of ["twitter:card", "twitter:site", "twitter:creator"]) {
-      expect(content(`meta[name="${name}"]`)).toBe(meta[name]);
+it.each(PREVIOUS_PAGES)("keeps the X account of the previous site on $path", (previous) => {
+  for (const name of ["twitter:site", "twitter:creator"] as const) {
+    expect(previewTag(previous.path, name)).toBe(previous.recorded.meta[name]);
+  }
+});
+
+it("keeps the preview picture and card of the previous article", () => {
+  const { meta } = previousArticle;
+  const path = PAGES["epic-win"].en;
+  expect(previewTag(path, "og:image")).toBe(meta["og:image"]);
+  // The previous article used the older name of the Twitter image.
+  expect(previewTag(path, "twitter:image")).toBe(meta["twitter:image:src"]);
+  expect(previewTag(path, "twitter:card")).toBe(meta["twitter:card"]);
+});
+
+describe("preview picture of the author", () => {
+  const authorPages = LOCALES.flatMap((locale) =>
+    [PAGES.home[locale], PAGES.blog[locale]].map((path) => ({ locale, path })),
+  );
+
+  it.each(authorPages)("is a large card on $path", ({ path }) => {
+    expect(previewTag(path, "twitter:card")).toBe("summary_large_image");
+    expect(previewTag(path, "og:image")).toBeTruthy();
+    expect(previewTag(path, "twitter:image")).toBe(previewTag(path, "og:image"));
+  });
+
+  it("is the same for a language and different between languages", () => {
+    const [en, es] = LOCALES.map((locale) => {
+      const home = previewTag(PAGES.home[locale], "og:image");
+      expect(previewTag(PAGES.blog[locale], "og:image")).toBe(home);
+      return home;
+    });
+    expect(en).not.toBe(es);
+  });
+
+  it.each(authorPages)("has the size that $path declares", async ({ path }) => {
+    const file = DIST + new URL(previewTag(path, "og:image") ?? "").pathname;
+    const { format, width, height, exif, xmp, iptc } = await sharp(file).metadata();
+    expect({ format, width, height, exif, xmp, iptc }).toEqual({
+      format: "jpeg",
+      width: 1200,
+      height: 630,
+    });
+    expect(statSync(file).size).toBeLessThanOrEqual(300_000);
+    expect(previewTag(path, "og:image:width")).toBe("1200");
+    expect(previewTag(path, "og:image:height")).toBe("630");
+  });
+
+  it.each(authorPages)("is described on $path with the title of the home", ({ locale, path }) => {
+    const description = previewTag(path, "og:image:alt");
+    expect(previewTag(path, "twitter:image:alt")).toBe(description);
+    const title = document(fileOf(PAGES.home[locale])).querySelector("title")?.text ?? "";
+    const parts = title.split("|").map((part) => part.trim());
+    expect(parts).toHaveLength(2);
+    for (const part of parts) {
+      expect(
+        description,
+        "The title changed: update src/domain/preview.ts and run scripts/header-art.ts again",
+      ).toContain(part);
     }
   });
 });

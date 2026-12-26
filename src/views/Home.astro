@@ -36,7 +36,12 @@ const links = [
   { href: "#contact", label: nav.contact },
   { href: PAGES.blog[locale], label: ui[locale].blogLabel },
 ];
-const seo = { page: "home", description, siteName: author.name, preview: AUTHOR_PREVIEW } as const;
+const seo = {
+  page: "home",
+  description,
+  siteName: author.name,
+  preview: AUTHOR_PREVIEW[locale],
+} as const;
 ---
 
 <Base lang={locale} title={title} seo={seo}>
