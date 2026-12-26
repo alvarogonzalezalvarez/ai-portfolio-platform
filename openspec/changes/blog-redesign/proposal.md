@@ -53,11 +53,11 @@ None.
 - **Dependencies:** none. The highlighter comes with Astro, and `sharp` is already installed.
 - **Decision record:** none. The stack does not change.
 
-## For the author to approve
+## Approved by the author
 
-The author chose on 2026-12-26 the filter without addresses, the heading and the subject of the introduction. The implementation needs an answer to what is marked as pending.
+The author approved the tags and all the texts below on 2026-12-26, and chose the filter without addresses.
 
-### 1. Tags of the 2016 article — PENDING
+### 1. Tags of the 2016 article, in this order
 
 | Tag in English | Tag in Spanish | Reason |
 |---|---|---|
@@ -70,14 +70,14 @@ The order matters: the first tag is the category that the English feed already h
 
 ### 2. Texts of the blog page
 
-| Text | English | Spanish | State |
-|---|---|---|---|
-| Heading (`h1`) | Álvaro González | Álvaro González | Chosen by the author |
-| Introduction | Blog on web development and architecture, and AI-assisted software engineering. | Blog sobre desarrollo y arquitectura web e ingeniería de software con IA. | PENDING: the text of the author, with "e" in place of the comma, and its translation |
-| Title in search results | Álvaro González \| Blog: Web Architecture & AI Engineering | Álvaro González \| Blog: Arquitectura web e ingeniería con IA | PENDING |
-| Description in search results | Articles by Álvaro González Álvarez on web development and architecture, and AI-assisted software engineering. | Artículos de Álvaro González Álvarez sobre desarrollo y arquitectura web e ingeniería de software con IA. | PENDING |
-| Title of the list | Articles | Artículos | PENDING |
-| Filter | Filter by tag · All | Filtrar por etiqueta · Todos | PENDING |
+| Text | English | Spanish |
+|---|---|---|
+| Heading (`h1`) | Álvaro González | Álvaro González |
+| Introduction | Blog on web development and architecture, and AI-assisted software engineering. | Blog sobre desarrollo y arquitectura web e ingeniería de software con IA. |
+| Title in search results | Álvaro González \| Blog: Web Architecture & AI Engineering | Álvaro González \| Blog: Arquitectura web e ingeniería con IA |
+| Description in search results | Articles by Álvaro González Álvarez on web development and architecture, and AI-assisted software engineering. | Artículos de Álvaro González Álvarez sobre desarrollo y arquitectura web e ingeniería de software con IA. |
+| Title of the list | Articles | Artículos |
+| Filter | Filter by tag · All | Filtrar por etiqueta · Todos |
 
 These texts announce AI-assisted engineering, which no article covers until the next one is published.
 
