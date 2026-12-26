@@ -34,6 +34,8 @@ The footer shows the year of the build. If the year changes between the last pub
 
 - [The apex has a CNAME record, and a custom domain cannot be created over it] → Note the record, delete it and add the domain at once. Between both, resolvers can remember for about half an hour that the domain does not exist. The documentation does not say what happens with A and AAAA records: try first without deleting them.
 - [Cloudflare answers with stored files of the previous site] → Purge the cache of the zone after the switch.
+- [A rule of the zone stores HTML at the edge] → Cloudflare does not do it by default, but `/` and `/blog/` answered `cf-cache-status: HIT` with an age of more than four days on 2026-12-26. If the rule also applies to the Worker, each publication would stay hidden behind the previous one. Step 5 removes it.
+- [The redirect from `http` may come from a rule that does not apply to a Worker] → Cloudflare documents that some page rules are ignored in front of one. Step 5 turns on the setting of the zone instead.
 - [Recent visitors keep the previous pages for up to eight days] → It cannot be undone from the server. It ends by itself, and `max-age=0` avoids it from then on.
 - [Protection against bots stops the requests of GitHub Actions or of a crawler] → The contract names the address and the status. The author then reviews the security events of the zone. No check is removed.
 - [A request that names itself as a crawler is not the real crawler] → The check finds a rule by name, not one by address. The author also reviews the crawler settings in the dashboard.
@@ -47,9 +49,12 @@ All the steps in Cloudflare are for the author. Names of menus can differ a litt
 
 1. Search Console, page indexing: export the indexed and the not indexed pages, if there is data. An agent compares them with `tests/contract/legacy-urls.json`. If the report is still empty, continue without it.
 2. DNS, Records: export the zone file and keep it outside the repository. Note the type and content of the apex and `www` records.
-3. Rules, Redirect Rules: create the rule for `www`. Check that `https://www.alvarogonzalezalvarez.com/blog/` still leads to the apex.
+3. Rules, Redirect Rules: create the rule for `www`. Check that `https://www.alvarogonzalezalvarez.com/blog/` still leads to the apex, and that the answer no longer has the header `x-github-request-id`: GitHub Pages gives the same 301, so without this a missing rule goes unnoticed.
 4. Turn off the setting that writes or adds text to `robots.txt`, and check that no setting blocks AI crawlers.
-5. Caching, Configuration: set the browser cache to respect the existing headers.
+5. Caching and `http`:
+   - Caching, Configuration: set the browser cache to respect the existing headers.
+   - Rules, Page Rules and Cache Rules: note and turn off any rule that stores HTML ("Cache Everything", "Eligible for cache") or sets a time for the browser or edge cache.
+   - SSL/TLS, Edge Certificates: turn on "Always Use HTTPS". Then turn off any page rule that only redirects `http` to `https`.
 
 **Switch**
 
@@ -63,4 +68,4 @@ All the steps in Cloudflare are for the author. Names of menus can differ a litt
 10. Merge the branch and approve production.
 11. Search Console: submit `https://alvarogonzalezalvarez.com/sitemap.xml`, and ask for the indexing of `/` and `/es/`.
 
-**Way back:** remove the custom domain from the Worker, create the apex records again as noted in step 2, with the proxy on, and purge the cache. The rule for `www` can stay. Keep the GitHub Pages repositories and their domain setting. This is quick during the first weeks. Later, the certificate that GitHub holds for the domain may have expired, and an encrypted connection to it could fail.
+**Way back:** remove the custom domain from the Worker, create the apex records again as noted in step 2, with the proxy on, and purge the cache. The rule for `www` and the settings of step 5 can stay. Keep the GitHub Pages repositories and their domain setting. This is quick during the first weeks. Later, the certificate that GitHub holds for the domain may have expired, and an encrypted connection to it could fail.
