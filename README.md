@@ -35,7 +35,7 @@ The picture of the page headers, the LinkedIn cover and the pictures of the link
 
 1. Write `content/articles/<id>/en.md` and `es.md`. The YAML block has the title, the description, the publication date, the tags and the cover: a PNG or JPEG image in `public/blog/img/`, with its size and at least as wide as 16:9.
 2. Choose from one to five tags of `content/tags.json`, the same ones and in the same order in both languages. A new tag is a new entry in that file, with its name in each language. The filter of the blog and the feeds take it from there.
-3. Add the URLs of the article to `PAGES` and its identifier to `ARTICLE_IDS`, in `src/domain/routes.ts`, and its texts to `src/pages/llms.txt.ts`. In `public/_redirects`, `public/_headers` and `Caddyfile`, repeat what the other article has.
+3. Add the URLs of the article to `PAGES` and its identifier to `ARTICLE_IDS`, in `src/domain/routes.ts`, and its texts to `src/pages/llms.txt.ts`. In `public/_redirects`, `public/_headers`, `Caddyfile` and `tests/contract/redirect-cases.ts`, repeat what the other articles have.
 4. Run `pnpm exec node scripts/article-images.ts`, which writes the WebP copies of the images, and commit them with the originals.
 
 The text is Markdown, with HTML for what Markdown lacks:
@@ -43,7 +43,7 @@ The text is Markdown, with HTML for what Markdown lacks:
 - **Images:** `<img src="/blog/img/name.png" alt="…" width="…" height="…" loading="lazy">`, with the real size of the file.
 - **Tables:** `<table>` with a `<caption>`, a `<thead>` and `<th scope="col">` or `<th scope="row">`. Leave no blank line inside. A cell holds one line of text, without lists or paragraphs, and its code cannot have `\|`, which Markdown cannot write there.
 - **Code:** a fenced block with its language, such as `ts`, `json`, `yaml`, `bash` or `css`.
-- **Diagrams:** an SVG file in a `<figure>`, as an `<img>` with its alternative text and its size, followed by a `<figcaption>`. Draw it at most 640 units wide, with texts of 14 units or more and a `prefers-color-scheme` rule for its dark colours. `tests/samples/diagram.svg` is an example.
+- **Diagrams:** an SVG file in a `<figure>`, as an `<img>` with its alternative text and its size, followed by a `<figcaption>`. Draw it at most 640 units wide, with texts of 14 units or more and a `prefers-color-scheme` rule for its dark colours. `tests/samples/diagram.svg` is an example. If it has texts, draw one file for each language.
 
 A wide table, a long line of code and a wide diagram scroll on their own. The build fails if a table or a diagram has no caption.
 

@@ -5,6 +5,7 @@ import { brotliDecompressSync } from "node:zlib";
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import person from "../../content/person.json" with { type: "json" };
+import { LOCALES, PAGE_IDS } from "../../src/domain/routes.ts";
 import { DIST, document, htmlFiles } from "./dist.ts";
 import { textBlocks } from "./texts.ts";
 
@@ -174,7 +175,8 @@ it("has the year of the build next to the copyright, on every page with a footer
     const footer = document(file).querySelector("#footer");
     return footer ? [{ footer, year: statSync(`${DIST}/${file}`).mtime.getUTCFullYear() }] : [];
   });
-  expect(footers).toHaveLength(6);
+  // Every page but the error page.
+  expect(footers).toHaveLength(PAGE_IDS.length * LOCALES.length);
   for (const { footer, year } of footers) {
     const texts = footer.querySelectorAll("li").map((item) => item.text.trim());
     expect(texts).toContain(`© Copyright ${year}`);

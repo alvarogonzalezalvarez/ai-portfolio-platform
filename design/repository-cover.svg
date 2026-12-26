@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- Cover of the article on this repository: a specification, a gate that opens and the site.
+       public/blog/img/repository-cover.png is made from this file. -->
+  <rect width="1200" height="630" fill="#cfe6e5" />
+  <!-- The way from one to the other -->
+  <path d="M370 505H700" fill="none" stroke="#0b6b74" stroke-width="20" stroke-dasharray="44 28" />
+  <!-- The specification -->
+  <path d="M70 95h210l90 90v350H70z" fill="#fff" stroke="#0a4a52" stroke-width="20" stroke-linejoin="round" />
+  <path d="M280 95v90h90" fill="#8fe3e2" stroke="#0a4a52" stroke-width="20" stroke-linejoin="round" />
+  <g fill="none" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#0b6b74" d="M118 262l20 20 34-40M118 352l20 20 34-40M118 442l20 20 34-40" />
+    <path stroke="#0a4a52" d="M218 266h100M218 356h100M218 446h70" />
+  </g>
+  <!-- The gate, open -->
+  <g transform="rotate(-62 492 395)">
+    <rect x="492" y="374" width="330" height="42" rx="21" fill="#fff" stroke="#0a4a52" stroke-width="14" />
+    <path d="M572 381h44l-20 28h-44zM662 381h44l-20 28h-44zM752 381h44l-20 28h-44z" fill="#0b6b74" />
+  </g>
+  <rect x="450" y="350" width="84" height="215" rx="14" fill="#0a4a52" />
+  <circle cx="492" cy="395" r="20" fill="#8fe3e2" />
+  <!-- The site -->
+  <rect x="710" y="125" width="420" height="410" rx="24" fill="#fff" stroke="#0a4a52" stroke-width="20" />
+  <path d="M710 205v-56a24 24 0 0 1 24-24h372a24 24 0 0 1 24 24v56z" fill="#0a4a52" />
+  <g fill="#8fe3e2">
+    <circle cx="762" cy="166" r="14" />
+    <circle cx="808" cy="166" r="14" />
+    <circle cx="854" cy="166" r="14" />
+  </g>
+  <rect x="760" y="255" width="320" height="110" rx="10" fill="#0b6b74" />
+  <path d="M771 412h298M771 470h190" fill="none" stroke="#0a4a52" stroke-width="22" stroke-linecap="round" />
+</svg>

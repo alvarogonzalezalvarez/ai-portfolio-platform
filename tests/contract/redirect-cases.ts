@@ -13,6 +13,22 @@ export const REDIRECTS = [
   ["/es/blog", "/es/blog/"],
   ["/es/blog/index.html", "/es/blog/"],
   [
+    "/blog/building-a-website-with-ai-agents-and-spec-driven-development",
+    "/blog/building-a-website-with-ai-agents-and-spec-driven-development/",
+  ],
+  [
+    "/blog/building-a-website-with-ai-agents-and-spec-driven-development/index.html",
+    "/blog/building-a-website-with-ai-agents-and-spec-driven-development/",
+  ],
+  [
+    "/es/blog/crear-una-web-con-agentes-de-ia-y-spec-driven-development",
+    "/es/blog/crear-una-web-con-agentes-de-ia-y-spec-driven-development/",
+  ],
+  [
+    "/es/blog/crear-una-web-con-agentes-de-ia-y-spec-driven-development/index.html",
+    "/es/blog/crear-una-web-con-agentes-de-ia-y-spec-driven-development/",
+  ],
+  [
     "/blog/github-pages-cloudflare-and-google-domains-epic-win",
     "/blog/github-pages-cloudflare-and-google-domains-epic-win/",
   ],

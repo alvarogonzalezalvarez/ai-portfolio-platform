@@ -25,6 +25,7 @@ async function linksIn(locale: Locale) {
   const texts: Record<PageId, { title: string; description: string }> = {
     home: await getHomeTexts(locale),
     blog: await getBlogTexts(locale),
+    repository: (await getArticle("repository", locale)).data,
     "epic-win": (await getArticle("epic-win", locale)).data,
   };
   return PAGE_IDS.map((page) => {

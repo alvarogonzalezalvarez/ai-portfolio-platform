@@ -10,6 +10,10 @@ export const DEFAULT_LOCALE: Locale = "en";
 export const PAGES = {
   home: { en: "/", es: "/es/" },
   blog: { en: "/blog/", es: "/es/blog/" },
+  repository: {
+    en: "/blog/building-a-website-with-ai-agents-and-spec-driven-development/",
+    es: "/es/blog/crear-una-web-con-agentes-de-ia-y-spec-driven-development/",
+  },
   "epic-win": {
     en: "/blog/github-pages-cloudflare-and-google-domains-epic-win/",
     es: "/es/blog/github-pages-cloudflare-y-google-domains-epic-win/",
@@ -22,7 +26,7 @@ const isPageId = (key: string): key is PageId => key in PAGES;
 export const PAGE_IDS: readonly PageId[] = Object.keys(PAGES).filter(isPageId);
 
 /** The pages that are articles, each with its texts in `content/articles/<id>/`. */
-export const ARTICLE_IDS = ["epic-win"] as const satisfies readonly PageId[];
+export const ARTICLE_IDS = ["repository", "epic-win"] as const satisfies readonly PageId[];
 export type ArticleId = (typeof ARTICLE_IDS)[number];
 
 /** The RSS feed of each language. A feed is not a page, so it is not in `PAGES`. */
