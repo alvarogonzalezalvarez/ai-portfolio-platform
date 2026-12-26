@@ -31,6 +31,12 @@ describe.skipIf(!isDomain)("domain", () => {
       },
     );
 
+    // GitHub Pages redirects www too, so the answer alone does not show that the rule exists.
+    it("redirects www with the rule of the zone, not with the previous host", async () => {
+      const { url, isFromGitHub } = await getUrl(`https://www.${host}${PATH}`);
+      expect({ url, isFromGitHub }).toEqual({ url, isFromGitHub: false });
+    });
+
     it("leads http with www to the domain in two redirects at most, all of them 301", async () => {
       const first = await getUrl(`http://www.${host}${PATH}`);
       const hops = [first];
