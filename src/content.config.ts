@@ -64,7 +64,11 @@ const articles = defineCollection({
       .min(1)
       .max(5)
       .refine((tags) => new Set(tags).size === tags.length, "A tag is repeated"),
-    image,
+    // A phone shows the cover 176 pixels wide, and a higher one would push the title down.
+    image: image.refine(
+      ({ width, height }) => width / height >= 16 / 9,
+      "The cover must be at least as wide as 16:9",
+    ),
   }),
 });
 

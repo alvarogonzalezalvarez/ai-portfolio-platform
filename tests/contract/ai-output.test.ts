@@ -54,14 +54,17 @@ const headings = (root: HTMLElement) =>
   root
     .querySelectorAll("h1, h2, h3, h4, h5, h6")
     .map((heading) => [heading.rawTagName.toLowerCase(), normalize(heading.text)]);
-const links = (root: HTMLElement, base: string) =>
-  root
+/** A link whose text is its own address, which the extensions of GitHub make by themselves. */
+const isAddress = (a: HTMLElement) =>
+  /^(https?:\/\/|www\.)\S+$/.test(a.text) && !!a.getAttribute("href")?.endsWith(a.text);
+const links = (root: HTMLElement, base: string) => {
+  // Only next to a table are those extensions on, and such a link the same as a plain address.
+  const extended = root.querySelector("table") !== null;
+  return root
     .querySelectorAll("a")
-    // An address that is its own text is not told apart from a plain one with those extensions.
-    .filter(
-      (a) => !/^(https?:\/\/|www\.)\S+$/.test(a.text) || !a.getAttribute("href")?.endsWith(a.text),
-    )
+    .filter((a) => !extended || !isAddress(a))
     .map((a) => new URL(a.getAttribute("href") ?? "", base).href);
+};
 const images = (root: HTMLElement, base: string) =>
   root
     .querySelectorAll("img")

@@ -108,6 +108,11 @@ describe("tables", () => {
     );
   });
 
+  it("rejects code that would end its cell, instead of losing the rest", () => {
+    const table = `<table>${head}<tbody><tr><td><code>a\\|b</code></td><td>c</td></tr></tbody></table>`;
+    expect(() => body(table)).toThrow("Markdown cannot have this code in a table");
+  });
+
   it("rejects a table without a header", () => {
     expect(() => body("<table><tbody><tr><td>1</td></tr></tbody></table>")).toThrow("no header");
   });
