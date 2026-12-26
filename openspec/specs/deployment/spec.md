@@ -101,6 +101,21 @@ The domain SHALL make browsers check that a page is current before showing a sto
 - **WHEN** a client requests a page from the domain
 - **THEN** its `Cache-Control` header has `max-age=0` or `no-cache`
 
+### Requirement: Unchanging files are kept
+Every host of the site SHALL let browsers keep the files whose name changes with their content, and no other, so that a later visit does not ask for them again.
+
+#### Scenario: File with a fingerprint
+- **WHEN** a client requests a file of the site below `/_astro/`
+- **THEN** its `Cache-Control` header is `public, max-age=31536000, immutable`
+
+#### Scenario: Any other file
+- **WHEN** a client requests any other file of the site
+- **THEN** its `Cache-Control` header does not have `immutable`
+
+#### Scenario: Missing file
+- **WHEN** a client requests a file below `/_astro/` that does not exist
+- **THEN** it gets a 404 that browsers are not told to keep
+
 ### Requirement: Crawlers are not blocked
 The domain SHALL answer a request that names itself as a search or AI crawler as it answers any other.
 
