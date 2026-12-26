@@ -1,5 +1,6 @@
 ---
 import headingFont from "../assets/fonts/newsreader-latin-opsz-normal.woff2?url";
+import type { Preview } from "../domain/preview.ts";
 import {
   absoluteUrl,
   alternates,
@@ -13,13 +14,6 @@ import {
 } from "../domain/routes.ts";
 import { TWITTER_HANDLE } from "../domain/site.ts";
 import "../styles/global.css";
-
-/** What a link preview shows of a page, as site paths. */
-export interface Preview {
-  image: string;
-  twitterImage: string;
-  card: "summary" | "summary_large_image";
-}
 
 /** A page without `seo` asks not to be indexed and declares no URL of its own. */
 interface Props {
@@ -37,6 +31,7 @@ interface Props {
 }
 
 const { lang, title, seo } = Astro.props;
+const details = seo?.preview.details;
 const canonical = seo && pageUrl(seo.page, lang);
 ---
 
@@ -70,16 +65,24 @@ const canonical = seo && pageUrl(seo.page, lang);
         <meta property="og:url" content={canonical} />
         <meta property="og:site_name" content={seo.siteName} />
         <meta property="og:image" content={absoluteUrl(seo.preview.image)} />
+        {details && (
+          <>
+            <meta property="og:image:width" content={String(details.width)} />
+            <meta property="og:image:height" content={String(details.height)} />
+            <meta property="og:image:alt" content={details.alt} />
+          </>
+        )}
         {seo.article && (
           <>
             <meta property="article:published_time" content={seo.article.published.toISOString()} />
             <meta property="article:tag" content={seo.article.tag} />
           </>
         )}
-        <meta name="twitter:card" content={seo.preview.card} />
+        <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={seo.description} />
-        <meta name="twitter:image" content={absoluteUrl(seo.preview.twitterImage)} />
+        <meta name="twitter:image" content={absoluteUrl(seo.preview.image)} />
+        {details && <meta name="twitter:image:alt" content={details.alt} />}
         <meta name="twitter:site" content={TWITTER_HANDLE} />
         <meta name="twitter:creator" content={TWITTER_HANDLE} />
       </>

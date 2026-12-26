@@ -1,5 +1,6 @@
-// Draws the swell of the page headers and the LinkedIn cover, and writes them to the
-// repository. It is run by hand, only to change the drawing: the build uses its output.
+// Draws the swell of the page headers, the LinkedIn cover and the pictures of the link
+// previews, and writes them to the repository. It is run by hand, only to change the drawing
+// or the texts of the previews: the build uses its output.
 // Usage: pnpm exec node scripts/header-art.ts
 //
 // The code is an excerpt of `src/domain/`, kept in `header-art-code.txt` so that the drawing
@@ -7,6 +8,11 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
 import sharp from "sharp";
+import { parse } from "yaml";
+import { AUTHOR_PREVIEW } from "../src/domain/preview.ts";
+import { LOCALES, type Locale } from "../src/domain/routes.ts";
+import { PORTRAIT, SITE_ORIGIN } from "../src/domain/site.ts";
+import { isRecord } from "./is-record.ts";
 
 const COLOUR = "#5cc4c6";
 const DEEP = "#0a4a52";
@@ -28,6 +34,14 @@ const linesCanvas: Canvas = { width: 1630, height: HEIGHT, centre: 1300 };
 const codeCanvas: Canvas = { width: 1140, height: HEIGHT, centre: -160 };
 // The crest, half a thousand pixels right of the centre, at 72% of the width.
 const coverCanvas: Canvas = { width: 1584, height: 396, centre: 1584 * 0.72 - 500 };
+
+// The same place as in the page headers, where the portrait is 424 pixels right of the centre.
+const PORTRAIT_CENTRE = 965;
+const previewCanvas: Canvas = {
+  width: 1200,
+  height: 630,
+  centre: PORTRAIT_CENTRE - 424,
+};
 
 const excerpt = readFileSync(new URL("header-art-code.txt", import.meta.url), "utf8")
   .trim()
@@ -125,25 +139,71 @@ function verticalFade(content: string, { width, height }: Canvas): string {
 const svgOf = ({ width, height }: Canvas, content: string) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">${content}</svg>\n`;
 
+const root = (path: string) => new URL(`../${path}`, import.meta.url);
+const base64 = (path: string) => readFileSync(root(path)).toString("base64");
+const escaped = (text: string) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
+
+/** The name, the job title and the speciality, as the title of the home page says them. */
+function textsOf(locale: Locale): string[] {
+  const page = readFileSync(root(`content/pages/home/${locale}.md`), "utf8");
+  const data: unknown = parse(/^---\n(.*?)\n---/s.exec(page)?.[1] ?? "");
+  const title = isRecord(data) ? String(data["title"]) : "";
+  const parts = /^(.+) \| (.+?): (.+)$/.exec(title)?.slice(1);
+  if (!parts) throw new Error(`The home title in "${locale}" is not "name | job: speciality"`);
+  return parts;
+}
+
+/** Text on the left and portrait on the right, over the art. The code starts after the text. */
+function previewOf(locale: Locale): string {
+  const [name = "", job = "", speciality = ""] = textsOf(locale).map(escaped);
+  const { width, height } = previewCanvas;
+  const font = (family: string, file: string) =>
+    `@font-face{font-family:${family};font-weight:200 800;src:url(data:font/woff2;base64,${base64(`src/assets/fonts/${file}`)})}`;
+  return `<style>
+    ${font("Newsreader", "newsreader-latin-opsz-normal.woff2")}
+    ${font("Inter", "inter-latin-wght-normal.woff2")}
+    main{position:relative;width:${width}px;height:${height}px;background:${DEEP};color:#fff;font-family:Inter}
+    main > *{position:absolute}
+    .lines{opacity:.7}
+    img{left:${PORTRAIT_CENTRE - 170}px;top:${height / 2 - 170}px;width:340px;border-radius:50%}
+    .texts{left:72px;top:0;height:100%;display:flex;flex-direction:column;justify-content:center;white-space:nowrap}
+    p{margin:0}
+    .name{font:500 86px/1 Newsreader;letter-spacing:-.025em}
+    .job{margin-top:30px;font-size:48px;font-weight:600}
+    .speciality{margin-top:10px;font-size:48px;color:#8fe3e2}
+    .domain{margin-top:44px;font-size:32px;color:#cfe6e5}
+  </style>
+  <main>
+    <div class="lines">${svgOf(previewCanvas, linesOf(previewCanvas))}</div>
+    ${svgOf(previewCanvas, codeOf(previewCanvas))}
+    <img src="data:image/jpeg;base64,${base64(`public${PORTRAIT}`)}">
+    <div class="texts">
+      <p class="name">${name}</p>
+      <p class="job">${job}</p>
+      <p class="speciality">${speciality}</p>
+      <p class="domain">${new URL(SITE_ORIGIN).host}</p>
+    </div>
+  </main>`;
+}
+
 const browser = await chromium.launch();
 
-async function draw(canvas: Canvas, svg: string, density: number): Promise<Buffer> {
+async function draw(canvas: Canvas, content: string, density: number): Promise<Buffer> {
   const { width, height } = canvas;
   const page = await browser.newPage({
     viewport: { width, height },
     deviceScaleFactor: density,
   });
-  await page.setContent(`<style>body{margin:0}svg{display:block}</style>${svg}`);
+  await page.setContent(`<style>body{margin:0}svg{display:block}</style>${content}`);
+  await page.evaluate(() => document.fonts.ready);
   const picture = await page.screenshot({ omitBackground: true });
   await page.close();
   return picture;
 }
 
-const output = (path: string) => new URL(`../${path}`, import.meta.url);
-
 try {
   writeFileSync(
-    output("src/assets/art/swell-lines.svg"),
+    root("src/assets/art/swell-lines.svg"),
     svgOf(linesCanvas, verticalFade(linesOf(linesCanvas), linesCanvas)),
   );
 
@@ -167,14 +227,22 @@ try {
     .joinChannel(alpha)
     .webp({ quality: 1, alphaQuality: 20, effort: 6, exact: true })
     .toBuffer();
-  writeFileSync(output("src/assets/art/swell-code.webp"), webp);
+  writeFileSync(root("src/assets/art/swell-code.webp"), webp);
 
   const background = `<path fill="${DEEP}" d="M0 0h${coverCanvas.width}v${coverCanvas.height}H0z"/>`;
   const cover = background + linesOf(coverCanvas) + codeOf(coverCanvas);
   writeFileSync(
-    output("design/linkedin-cover.png"),
+    root("design/linkedin-cover.png"),
     await draw(coverCanvas, svgOf(coverCanvas, cover), 1),
   );
+
+  for (const locale of LOCALES) {
+    // Full colour resolution, so that the edges of the coloured text stay clean.
+    const preview = await sharp(await draw(previewCanvas, previewOf(locale), 1))
+      .jpeg({ quality: 88, chromaSubsampling: "4:4:4", mozjpeg: true })
+      .toBuffer();
+    writeFileSync(root(`public${AUTHOR_PREVIEW[locale].image}`), preview);
+  }
 } finally {
   await browser.close();
 }
