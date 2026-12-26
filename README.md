@@ -1,8 +1,8 @@
 # ai-portfolio-platform
 
-Source of the personal website, CV and technical portfolio of Álvaro González Álvarez, planned to replace the current site at [alvarogonzalezalvarez.com](https://alvarogonzalezalvarez.com/). It is also a public lab for AI-assisted engineering: Spec-Driven Development, deterministic verification and human approval gates.
+Source of the personal website, CV and technical portfolio of Álvaro González Álvarez, published at [alvarogonzalezalvarez.com](https://alvarogonzalezalvarez.com/). It is also a public lab for AI-assisted engineering: Spec-Driven Development, deterministic verification and human approval gates.
 
-> **Status:** home page in English and Spanish, with its URL, language and metadata rules checked by scripts. CI publishes a preview and, once the author approves it, a production copy, both on `workers.dev` and not indexed. The domain is still served from another repository.
+> **Status:** CV and blog in English and Spanish, with the URL, language and metadata rules checked by scripts. CI publishes a preview and, once the author approves it, production, which the domain serves. The copies on `workers.dev` are not indexed.
 
 Architecture decisions are recorded in `docs/adr/`. The rules every coding agent follows are in [`AGENTS.md`](AGENTS.md).
 
@@ -33,7 +33,9 @@ The picture of the page headers and the LinkedIn cover are drawn by `scripts/hea
 
 ## Publishing
 
-One build goes through the pipeline in `.github/workflows/ci.yml`: checks, preview (pull requests from this repository and `main`) and, for `main` only, production after approval in GitHub. To go back to an earlier version, redeploy it.
+One build goes through the pipeline in `.github/workflows/ci.yml`: checks, preview (pull requests from this repository and `main`) and, for `main` only, production after approval in GitHub. The HTTP contract runs on each published address, and after production also on the domain. To go back to an earlier version, redeploy it.
+
+The domain is connected to the production Worker by hand in the Cloudflare dashboard, not in `wrangler.jsonc`, so no deployment changes it. A rule of the zone redirects `www` to it.
 
 ## License
 
