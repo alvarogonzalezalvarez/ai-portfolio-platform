@@ -168,6 +168,11 @@ jobs:
         run: pnpm test:http
         env:
           BASE_URL: ${{ steps.published.outputs.url }}
+      # The same Worker behind the zone, whose settings can alter its answers.
+      - name: Check the HTTP contract on the domain
+        run: pnpm test:http
+        env:
+          BASE_URL: https://alvarogonzalezalvarez.com
 
   workflows:
     name: workflows
