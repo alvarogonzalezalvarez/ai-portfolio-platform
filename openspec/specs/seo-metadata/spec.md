@@ -41,7 +41,7 @@ Every indexable page SHALL declare the Open Graph type, title, description, URL,
 
 #### Scenario: Article preview
 - **WHEN** an article is built
-- **THEN** its Open Graph type is `article`, and it declares its publication date and its tag
+- **THEN** its Open Graph type is `article`, and it declares its publication date and one `article:tag` for each of its tags, in the order in which the page shows them
 
 ### Requirement: Structured data identity
 Every home page SHALL include JSON-LD that describes the author, the website and the page. The author and website SHALL keep the identifiers `https://alvarogonzalezalvarez.com/#person` and `https://alvarogonzalezalvarez.com/#website`.
@@ -95,11 +95,11 @@ Every file served from a `workers.dev` address SHALL carry the header `X-Robots-
 - **THEN** each rule that sets `X-Robots-Tag` names a `workers.dev` host
 
 ### Requirement: Blog texts are preserved
-Until a later change updates them, `/blog/` and the 2016 article in English SHALL keep the title, meta description and `h1` that they had on the previous site.
+Until a later change updates it, the 2016 article in English SHALL keep the title, meta description and `h1` that it had on the previous site.
 
 #### Scenario: Blog texts match the previous site
-- **WHEN** `/blog/` and the English article are built
-- **THEN** their title, meta description and `h1` equal the recorded texts of the previous site
+- **WHEN** the English article is built
+- **THEN** its title, meta description and `h1` equal the recorded texts of the previous site
 
 ### Requirement: Favicon
 Every page, including the error page, SHALL declare `/favicon.png` as its icon.
@@ -185,3 +185,18 @@ The home page and the blog index of each language SHALL have a preview picture i
 #### Scenario: Description of the picture
 - **WHEN** a home page or a blog index is built
 - **THEN** its `og:image:alt` and `twitter:image:alt` are equal, and include both the text before and the text after the separator `|` in the title of the home page of its language
+
+### Requirement: Blog page describes the blog
+The title of each blog page SHALL start with the name of the author and say that it is a blog, and its title and description SHALL fit in a search result.
+
+#### Scenario: Title and description
+- **WHEN** a blog page is built
+- **THEN** its title starts with "Álvaro González" and includes "Blog", and has 65 characters or fewer, its description has 160 or fewer, and its `h1` is "Álvaro González"
+
+#### Scenario: Different from the home page
+- **WHEN** a blog page and the home page in the same language are compared
+- **THEN** their titles, their descriptions and the introductions below their `h1` are different
+
+#### Scenario: Former subjects
+- **WHEN** a blog page is built
+- **THEN** its title and its description do not name Java, JavaScript or WebSphere Commerce

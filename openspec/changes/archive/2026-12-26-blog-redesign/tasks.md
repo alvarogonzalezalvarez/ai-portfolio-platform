@@ -40,8 +40,8 @@ The tags and the texts to use are in "Approved by the author" in `proposal.md`.
 
 ## 6. Integration
 
-- [ ] 6.1 Compare the build with the one of `main`. Check: the home pages have the same text, links and metadata, no URL of `main` is missing, the only new files are the WebP images and the drawing for phones, and `dist/_headers` has 13 rules.
-- [ ] 6.2 Run `pnpm verify`, `pnpm test:container`, `pnpm test:worker`, `pnpm test:browser` and `pnpm test:lighthouse`. Check: all pass.
+- [x] 6.1 Compare the build with the one of `main`. Check: the home pages have the same text, links and metadata, no URL of `main` is missing, the only new files are the WebP images and the drawing for phones, and `dist/_headers` has 13 rules.
+- [x] 6.2 Run `pnpm verify`, `pnpm test:container`, `pnpm test:worker`, `pnpm test:browser` and `pnpm test:lighthouse`. Check: all pass.
 
 ## Workflow follow-up
 
