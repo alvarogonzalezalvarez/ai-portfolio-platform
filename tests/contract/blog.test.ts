@@ -1,5 +1,8 @@
+import { globSync, readFileSync } from "node:fs";
 import type { HTMLElement } from "node-html-parser";
 import { describe, expect, it } from "vitest";
+import { parse as parseYaml } from "yaml";
+import tags from "../../content/tags.json" with { type: "json" };
 import { document, htmlFiles, isServed, read } from "./dist.ts";
 import { article, blog, feed } from "./previous.ts";
 import exceptions from "./text-exceptions.json" with { type: "json" };
@@ -15,6 +18,15 @@ const LANGUAGES = [
   { locale: "es", home: "/es/", blog: "/es/blog/", article: ES, date: "21 de enero de 2016" },
 ] as const;
 
+/** The tags in the YAML block of an article. */
+function tagsOf(file: string): string[] {
+  const data: unknown = parseYaml(readFileSync(file, "utf8").split("---\n")[1] ?? "");
+  if (typeof data !== "object" || data === null || !("tags" in data) || !Array.isArray(data.tags)) {
+    throw new Error(`${file} has no tags`);
+  }
+  return data.tags.map(String);
+}
+
 const fileOf = (path: string) => `${path.slice(1)}index.html`;
 /** `pre` must be parsed, to compare the code block too. */
 const page = (path: string) => parsePage(read(fileOf(path)));
@@ -27,6 +39,31 @@ const attributes = (root: HTMLElement, selector: string, name: string) =>
   root.querySelectorAll(selector).map((element) => element.getAttribute(name));
 const description = (path: string) =>
   attributes(page(path), 'meta[name="description"]', "content")[0];
+
+/** The tags that the author approved for the article, in order, as `content/tags.json` names them. */
+const TAGS = ["web-technologies", "cloudflare", "cdn", "github-pages"] as const;
+const namesOf = (locale: "en" | "es") => TAGS.map((tag) => tags[tag][locale]);
+
+describe.each(LANGUAGES)("tags of the article in $locale", (language) => {
+  it("are declared to link previews, in order", () => {
+    expect(attributes(page(language.article), 'meta[property="article:tag"]', "content")).toEqual(
+      namesOf(language.locale),
+    );
+  });
+});
+
+it("has at least one article for each tag of the site", () => {
+  const used = globSync("content/articles/*/*.md").flatMap((file) => tagsOf(file));
+  expect(Object.keys(tags).filter((tag) => !used.includes(tag))).toEqual([]);
+});
+
+it("gives every article the same tags in both languages, in the same order", () => {
+  const folders = globSync("content/articles/*");
+  expect(folders.length).toBeGreaterThan(0);
+  for (const folder of folders) {
+    expect(tagsOf(`${folder}/es.md`), folder).toEqual(tagsOf(`${folder}/en.md`));
+  }
+});
 
 describe.each(LANGUAGES)("blog in $locale", (language) => {
   const list = page(language.blog);
@@ -187,6 +224,10 @@ describe.each(LANGUAGES)("feed in $locale", (language) => {
     );
   });
 
+  it("has the tags of the article as its categories", () => {
+    expect(item?.categories).toEqual(namesOf(language.locale));
+  });
+
   it("has only absolute links and images, which the site serves", () => {
     const content = parsePage(item?.content ?? "");
     const references = [
@@ -205,7 +246,11 @@ describe.each(LANGUAGES)("feed in $locale", (language) => {
 it("gives subscribers of the previous feed no duplicates", () => {
   const { channel, items } = readFeed(read("blog/feed.xml"));
   expect({ title: channel.title, link: channel.link }).toEqual(feed.channel);
-  expect(items.map(({ content: _content, ...item }) => item)).toEqual(feed.items);
+  const kept = items.map(({ content: _content, categories, ...item }) => ({
+    ...item,
+    category: categories[0],
+  }));
+  expect(kept).toEqual(feed.items);
 });
 
 it.each(["<a><b></a></b>", "<a>&nbsp;</a>", "<a>Tom & Jerry</a>", "<a><br></a>"])(

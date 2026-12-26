@@ -93,7 +93,7 @@ export function readFeed(source: string) {
       link: textOf(item, "link"),
       guid: textOf(item, "guid"),
       pubDate: textOf(item, "pubDate"),
-      category: textOf(item, "category"),
+      categories: childrenOf(item, "category").map((category) => category.text),
       content: textOf(item, "description") ?? "",
     })),
   };

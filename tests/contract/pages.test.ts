@@ -171,7 +171,7 @@ describe("preview picture of the author", () => {
   });
 });
 
-it("declares the publication date and tag of an article", () => {
+it("declares the publication date of an article, and its previous tag first", () => {
   const root = document(fileOf(PAGES["epic-win"].en));
   const content = (name: string) =>
     root.querySelector(`meta[property="${name}"]`)?.attributes["content"] ?? "";

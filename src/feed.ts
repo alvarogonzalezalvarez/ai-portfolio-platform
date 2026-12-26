@@ -1,6 +1,7 @@
 import { getArticles, getBlogTexts } from "./content.ts";
 import { rssFeed } from "./domain/feed.ts";
 import { absoluteUrl, FEEDS, pageUrl, type Locale } from "./domain/routes.ts";
+import { tagName } from "./domain/tags.ts";
 
 export async function feedResponse(locale: Locale): Promise<Response> {
   const { title, description } = await getBlogTexts(locale);
@@ -8,8 +9,9 @@ export async function feedResponse(locale: Locale): Promise<Response> {
   const items = articles.map(({ id, entry }) => {
     const content = entry.rendered?.html;
     if (!content) throw new Error(`content/articles/${id}/${locale}.md was not rendered`);
-    const { title: headline, published, tag } = entry.data;
-    return { title: headline, url: pageUrl(id, locale), published, category: tag, content };
+    const { title: headline, published, tags } = entry.data;
+    const categories = tags.map((tag) => tagName(tag, locale));
+    return { title: headline, url: pageUrl(id, locale), published, categories, content };
   });
   const feed = rssFeed({
     title,
