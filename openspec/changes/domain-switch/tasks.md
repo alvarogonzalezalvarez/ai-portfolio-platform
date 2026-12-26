@@ -11,9 +11,9 @@ Tasks marked **Author** are done by hand in Cloudflare or Search Console, with t
 
 ## 2. Switch
 
-- [ ] 2.1 **Author:** steps 1 to 5 of the migration plan. Check: `https://www.alvarogonzalezalvarez.com/blog/` answers with a 301 to the apex, and the agent has compared the exported pages with the inventory, or the author has said that there are none.
-- [ ] 2.2 **Author:** steps 6 and 7. Check: the author sees the new site on the domain.
-- [ ] 2.3 Run `BASE_URL=https://alvarogonzalezalvarez.com pnpm test:http`. Check: everything passes, with no domain check skipped. If it fails and the cause is not a setting that the author can correct at once, recommend the way back.
+- [x] 2.1 **Author:** steps 1 to 5 of the migration plan. Check: `https://www.alvarogonzalezalvarez.com/blog/` answers with a 301 to the apex, and the agent has compared the exported pages with the inventory, or the author has said that there are none.
+- [x] 2.2 **Author:** steps 6 and 7. Check: the author sees the new site on the domain.
+- [x] 2.3 Run `BASE_URL=https://alvarogonzalezalvarez.com pnpm test:http`. Check: everything passes, with no domain check skipped. If it fails and the cause is not a setting that the author can correct at once, recommend the way back.
 - [ ] 2.4 Compare the MX and TXT records with those of 1.3. Check: they are equal, and the author confirms that a test email arrives.
 
 ## 3. Documentation
