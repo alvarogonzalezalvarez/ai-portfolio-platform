@@ -24,7 +24,7 @@ interface Props {
     description: string;
     siteName: string;
     preview: Preview;
-    article?: { published: Date; tags: string[] };
+    article?: { author: string; published: Date; tags: string[] };
     /** Offers the feed of the language to readers. */
     feed?: boolean;
   };
@@ -46,6 +46,7 @@ const canonical = seo && pageUrl(seo.page, lang);
     {seo ? (
       <>
         <meta name="description" content={seo.description} />
+        {seo.article && <meta name="author" content={seo.article.author} />}
         <link rel="canonical" href={canonical} />
         {alternates(seo.page).map(({ hreflang, href }) => (
           <link rel="alternate" hreflang={hreflang} href={href} />

@@ -243,6 +243,15 @@ describe.each(articleVersions)("structured data of $file", ({ file, locale }) =>
     expect(root.querySelector("main time")?.text).toBe(formatDate(new Date(published), locale));
   });
 
+  it("names its author once in its metadata, as in its header", () => {
+    const names = root
+      .querySelectorAll('meta[name="author" i]')
+      .map((m) => m.getAttribute("content"));
+    expect(names).toEqual([personOf(file)?.["name"]]);
+    expect(names[0]).toBeTruthy();
+    expect(root.querySelector("main article .masthead p")?.text).toContain(names[0]);
+  });
+
   it("names the author of the home page, and resolves every reference", () => {
     expect(article).toMatchObject({ author: { "@id": `${origin}/#person` } });
     expect(personOf(file)).toEqual(personOf("index.html"));
