@@ -13,7 +13,7 @@ La web que estás leyendo la han escrito agentes de IA. No he programado a mano 
 
 La pregunta evidente es cómo sé que el código está bien. Mi respuesta tiene dos mitades: una persona decide qué se construye, y unos scripts deciden si está bien hecho. El agente trabaja entre las dos.
 
-En este artículo explico el flujo de trabajo, enseño los ficheros que lo hacen funcionar y cuento los casos en los que falló. Puedes comprobarlo todo, porque [el repositorio](https://github.com/alvarogonzalezalvarez/ai-portfolio-platform) es público. Las cifras son las del commit `9b835c9`, y los enlaces a ficheros llevan a ese mismo commit, ya que el proyecto sigue cambiando.
+En este artículo explico el flujo de trabajo, enseño los ficheros que lo hacen funcionar y cuento los casos en los que falló. Puedes comprobarlo casi todo, porque [el repositorio](https://github.com/alvarogonzalezalvarez/ai-portfolio-platform) es público. Las cifras son las del commit `9b835c9`, y los enlaces a ficheros llevan a ese mismo commit, ya que el proyecto sigue cambiando.
 
 <h2 id="que-habia-que-construir">Qué había que construir</h2>
 
@@ -29,7 +29,7 @@ Había dos condiciones más: todas las páginas están en inglés y en español,
 <tr><th scope="row">Lenguaje</th><td>TypeScript 7, en su modo más estricto</td><td>Con tipos estrictos, el agente sabe enseguida que algo va mal</td></tr>
 <tr><th scope="row">Contenido</th><td>Markdown y JSON en Git</td><td>Una sola fuente de verdad, validada con un esquema en la build</td></tr>
 <tr><th scope="row">Lint y formato</th><td>Oxlint y Oxfmt</td><td>La alternativa habitual aún no era compatible con TypeScript 7</td></tr>
-<tr><th scope="row">Pruebas</th><td>Vitest y Playwright</td><td>El mismo contrato se puede lanzar contra cualquier servidor</td></tr>
+<tr><th scope="row">Pruebas</th><td>Vitest y Playwright</td><td>El contrato HTTP se puede lanzar contra cualquier servidor, y las páginas, en un navegador real</td></tr>
 <tr><th scope="row">Alojamiento</th><td>Cloudflare Workers</td><td>Las peticiones de ficheros estáticos son gratis y controlo las cabeceras</td></tr>
 </tbody>
 </table>
@@ -38,11 +38,11 @@ Elegí Astro porque esta web es contenido, y Astro parte de ahí: HTML estático
 
 <h2 id="primero-la-especificacion">Primero, la especificación</h2>
 
-Lo que le pides a un agente en un chat desaparece con el chat. La sesión siguiente no sabe qué se acordó ni por qué. Por eso aquí no se acuerda nada en un chat: cada funcionalidad empieza como una propuesta escrita en el repositorio, y el código llega después de que yo la apruebe. Es lo que se conoce como Spec-Driven Development.
+Lo que le pides a un agente en un chat desaparece con el chat. La sesión siguiente no sabe qué se acordó ni por qué. Por eso aquí una funcionalidad de cierto tamaño empieza como una propuesta escrita en el repositorio, y el código llega después de que yo la apruebe. Es lo que se conoce como Spec-Driven Development.
 
 Uso [OpenSpec](https://github.com/Fission-AI/OpenSpec), que separa dos cosas. La carpeta `openspec/specs/` es el contrato: lo que la web hace hoy. La carpeta `openspec/changes/` guarda las propuestas: lo que alguien quiere que haga. Cuando un cambio se termina, se archiva, y sus especificaciones pasan a formar parte del contrato. En el commit de este artículo hay 10 cambios archivados, y el contrato tiene 9 capacidades, 85 requisitos y 198 escenarios.
 
-Todos los cambios siguen el mismo camino. Las cajas rellenas son mías.
+Todos los cambios con propuesta siguen el mismo camino. Las cajas rellenas son mías.
 
 <figure>
 <img src="/blog/img/workflow-es.svg" alt="Ocho pasos de arriba abajo: propuesta, aprobación del autor, implementación en una sesión nueva, verificación, revisión con el contexto limpio, archivado, merge del autor y producción, que aprueba el autor." width="360" height="650" loading="lazy">
@@ -169,7 +169,7 @@ TypeScript 7.1 tenía cuatro días cuando tuve que elegir, y la pieza que le per
 
 <h3 id="bien-en-local">2. Bien en mi máquina, mal en Cloudflare</h3>
 
-La web publica una versión en Markdown de cada página. Cloudflare servía esos ficheros sin decir que su texto es UTF-8, así que un lector podía mostrar mal los acentos. Su simulador local sí añade ese dato, de modo que ninguna prueba en local podía darse cuenta. [El arreglo](https://github.com/alvarogonzalezalvarez/ai-portfolio-platform/commit/3b4f8c1196206dc759f975d136798eeedb80df9a) declara el tipo de cada fichero, y una prueba nueva comprueba esa declaración en lugar de fiarse del simulador.
+La web publica una versión en Markdown de cada página. Cloudflare servía esos ficheros sin decir que su texto es UTF-8, así que el programa que los leyera podía mostrar mal los acentos. Su simulador local sí añade ese dato, de modo que ninguna prueba en local podía darse cuenta. [El arreglo](https://github.com/alvarogonzalezalvarez/ai-portfolio-platform/commit/3b4f8c1196206dc759f975d136798eeedb80df9a) declara el tipo de cada fichero, y una prueba nueva comprueba esa declaración en lugar de fiarse del simulador.
 
 <h3 id="una-prueba-que-no-probaba-nada">3. Una prueba que no probaba nada</h3>
 
@@ -189,9 +189,9 @@ Los casos 2, 3 y 4 tienen algo en común: una comprobación podía estar en verd
 
 De los 141 commits, 79 son documentación: especificaciones, planes y decisiones. Más de la mitad del historial no es código. Los 141 nombran a Claude como coautor, también los de los documentos.
 
-No todo recorre el camino entero. Un arreglo que devuelve lo que el contrato ya dice, un cambio de herramientas o una corrección en un texto no necesitan especificación. Aun así, algunos cambios tienen más documentos que código, y para un prototipo de usar y tirar esto es demasiado. Ahí no lo usaría.
+No todo recorre el camino entero. Un arreglo que restablece lo que el contrato ya dice, un cambio de herramientas o una corrección en un texto no necesitan especificación. Algunos ajustes pequeños del diseño tampoco tuvieron propuesta: el agente cambió directamente el contrato, en el commit anterior al del código. Aun así, algunos cambios tienen más documentos que código, y para un prototipo de usar y tirar esto es demasiado. Ahí no lo usaría.
 
-No doy horas ni dinero, porque el repositorio no los registra y prefiero no inventarlos.
+No doy horas ni dinero, porque el repositorio no los registra y prefiero no hacer suposiciones.
 
 <h2 id="que-puedes-aprovechar">Qué puedes aprovechar</h2>
 
@@ -201,7 +201,7 @@ Trabajo con Claude Code, con los modelos Opus y Sonnet, y con OpenSpec, pero el 
 2. **Un fichero de reglas para los agentes.** Corto, con lo que no pueden deducir del código: qué no se puede romper, qué no deben tocar y cuándo tienen que parar.
 3. **Un hook que lance las comprobaciones rápidas.** El agente encuentra sus propios errores antes que tú.
 4. **Una especificación antes de cada funcionalidad.** Escrita con casos que un script pueda comprobar, y aprobada antes del código.
-5. **Un revisor con el contexto limpio.** Otra sesión, que recibe la especificación y el código, y no las explicaciones de quien lo escribió.
+5. **Un revisor con el contexto limpio.** Otro agente, que recibe la especificación y el código, y no las explicaciones de quien lo escribió.
 
 Después de construir así la web, me quedo con tres opiniones. La especificación compensa lo que cuesta porque es donde yo decido, y leer una propuesta me lleva menos que leer su código. Una regla que un script puede comprobar no debería quedarse en las instrucciones del agente. Y un revisor que no ha visto cómo se implementaba encuentra lo que se le escapa a quien escribió el código.
 

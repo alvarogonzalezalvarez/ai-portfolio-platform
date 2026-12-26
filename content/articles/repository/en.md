@@ -13,11 +13,11 @@ The site you are reading was written by coding agents. I wrote none of its featu
 
 The obvious question is how I know that the code is right. My answer has two halves: a person decides what is built, and scripts decide whether it is right. The agent works in between.
 
-This article explains the workflow, shows the files that make it work and tells the cases where it failed. You can check all of it, because [the repository](https://github.com/alvarogonzalezalvarez/ai-portfolio-platform) is public. The figures are those of commit `9b835c9`, and the links to files lead to that same commit, since the project keeps changing.
+This article explains the workflow, shows the files that make it work and describes the cases where it failed. You can check almost all of it, because [the repository](https://github.com/alvarogonzalezalvarez/ai-portfolio-platform) is public. The figures are those of commit `9b835c9`, and the links to files lead to that same commit, since the project keeps changing.
 
 <h2 id="what-had-to-be-built">What had to be built</h2>
 
-This did not start from a blank page. The site replaces a site that had been online for years, and the main condition was to lose none of its addresses. A [file in the tests](https://github.com/alvarogonzalezalvarez/ai-portfolio-platform/blob/9b835c9dc974d474d4b276cd8470335b8aaaca8a/tests/contract/legacy-urls.json) lists the 39 that were known. Each one has to be served, or redirected with a 301 to a page that is. If one is missing, the tests fail and name it.
+This did not start from a blank page. The site replaces one that had been online for years, and the main condition was to lose none of its addresses. A [file in the tests](https://github.com/alvarogonzalezalvarez/ai-portfolio-platform/blob/9b835c9dc974d474d4b276cd8470335b8aaaca8a/tests/contract/legacy-urls.json) lists the 39 that were known. Each one has to be served, or redirected with a 301 to a page that is. If one is missing, the tests fail and name it.
 
 There were two more conditions: every page exists in English and in Spanish, and its content is complete without JavaScript. People, search engines and AI crawlers all get the same HTML.
 
@@ -29,7 +29,7 @@ There were two more conditions: every page exists in English and in Spanish, and
 <tr><th scope="row">Language</th><td>TypeScript 7, strictest settings</td><td>Strict types tell an agent at once that something is wrong</td></tr>
 <tr><th scope="row">Content</th><td>Markdown and JSON in Git</td><td>One source of truth, checked against a schema in the build</td></tr>
 <tr><th scope="row">Lint and format</th><td>Oxlint and Oxfmt</td><td>The usual alternative did not support TypeScript 7 yet</td></tr>
-<tr><th scope="row">Tests</th><td>Vitest and Playwright</td><td>The same contract can run against any host</td></tr>
+<tr><th scope="row">Tests</th><td>Vitest and Playwright</td><td>The HTTP contract can run against any host, and the pages in a real browser</td></tr>
 <tr><th scope="row">Hosting</th><td>Cloudflare Workers</td><td>Requests for static files are free, and the headers are mine to set</td></tr>
 </tbody>
 </table>
@@ -38,11 +38,11 @@ I chose Astro because this site is content, and Astro starts from there: static 
 
 <h2 id="specification-first">The specification comes first</h2>
 
-What you ask an agent in a chat disappears with the chat. The next session does not know what was agreed, or why. So here nothing is agreed in a chat: every feature starts as a written proposal in the repository, and the code comes after I approve it. This is what people call Spec-Driven Development.
+What you ask an agent in a chat disappears with the chat. The next session does not know what was agreed, or why. So here a feature of any size starts as a written proposal in the repository, and the code comes after I approve it. This is what people call Spec-Driven Development.
 
 I use [OpenSpec](https://github.com/Fission-AI/OpenSpec), which keeps two things apart. The folder `openspec/specs/` is the contract: what the site does today. The folder `openspec/changes/` holds the proposals: what somebody wants it to do. When a change is finished it is archived, and its specifications become part of the contract. At the commit of this article there are 10 archived changes, and the contract has 9 capabilities, 85 requirements and 198 scenarios.
 
-Every change follows the same path. The filled boxes are mine.
+Every change with a proposal follows the same path. The filled boxes are mine.
 
 <figure>
 <img src="/blog/img/workflow-en.svg" alt="Eight steps from top to bottom: proposal, approval by the author, implementation in a new session, verification, review with a clean context, archive, merge by the author, and production, which the author approves." width="360" height="650" loading="lazy">
@@ -73,7 +73,7 @@ The third step may look like a waste: a new session implements the change. It re
 
 <h2 id="what-a-person-decides">What only a person decides</h2>
 
-There are five points where the agent has to stop and wait for me. They are in [the decision record of the workflow](https://github.com/alvarogonzalezalvarez/ai-portfolio-platform/blob/9b835c9dc974d474d4b276cd8470335b8aaaca8a/docs/adr/0002-spec-driven-workflow-with-openspec.md). They are not equally strong, and it is better to say it plainly.
+There are five points where the agent has to stop and wait for me. They are in [the decision record of the workflow](https://github.com/alvarogonzalezalvarez/ai-portfolio-platform/blob/9b835c9dc974d474d4b276cd8470335b8aaaca8a/docs/adr/0002-spec-driven-workflow-with-openspec.md). They are not equally strong, and it is better to say so plainly.
 
 <table>
 <caption>The five gates, and what holds each one</caption>
@@ -165,11 +165,11 @@ A workflow looks good in a diagram. These are five real cases, and in three of t
 
 <h3 id="trusted-after-a-test">1. A new tool, trusted after a test</h3>
 
-TypeScript 7.1 was four days old when I had to choose, and the piece that lets it read Astro files was a 0.x version. The decision was conditional: before adopting it, errors were planted on purpose in 14 files, and its result was compared with that of the established tool. Both found the same 15 errors in the same places, so it stayed. The test and its result are in [the same decision record](https://github.com/alvarogonzalezalvarez/ai-portfolio-platform/blob/9b835c9dc974d474d4b276cd8470335b8aaaca8a/docs/adr/0001-technology-stack.md), next to the tool that would have taken its place if it had missed one.
+TypeScript 7.1 was four days old when I had to choose, and the piece that lets it read Astro files was still at version 0.x. The decision was conditional: before adopting it, errors were planted on purpose in 14 files, and its result was compared with that of the established tool. Both found the same 15 errors in the same places, so it stayed. The test and its result are in [the same decision record](https://github.com/alvarogonzalezalvarez/ai-portfolio-platform/blob/9b835c9dc974d474d4b276cd8470335b8aaaca8a/docs/adr/0001-technology-stack.md), next to the tool that would have taken its place if it had missed one.
 
 <h3 id="passed-locally">2. Right on my machine, wrong on Cloudflare</h3>
 
-The site publishes a Markdown version of each page. Cloudflare served those files without saying that their text is UTF-8, so a reader could show the accents wrong. Its local simulator does add that detail, so no local run could notice. [The fix](https://github.com/alvarogonzalezalvarez/ai-portfolio-platform/commit/3b4f8c1196206dc759f975d136798eeedb80df9a) declares the type of each file, and a new test checks the declaration itself instead of trusting the simulator.
+The site publishes a Markdown version of each page. Cloudflare served those files without saying that their text is UTF-8, so a program reading them could display the accents wrongly. Its local simulator does add that detail, so no local run could notice. [The fix](https://github.com/alvarogonzalezalvarez/ai-portfolio-platform/commit/3b4f8c1196206dc759f975d136798eeedb80df9a) declares the type of each file, and a new test checks the declaration itself instead of trusting the simulator.
 
 <h3 id="a-test-that-proved-nothing">3. A test that proved nothing</h3>
 
@@ -189,7 +189,7 @@ Cases 2, 3 and 4 have something in common: a check could be green with the site 
 
 Of the 141 commits, 79 are documentation: specifications, plans and decisions. More than half of the history is not code. All 141 name Claude as co-author, the documents included.
 
-Not everything goes through the whole path. A fix that restores what the contract already says, a change of tooling or a correction in a text needs no specification. Even so, some changes have more documents than code, and for a prototype that you will throw away this is too much. I would not use it there.
+Not everything goes through the whole path. A fix that restores what the contract already says, a change of tooling or a correction in a text needs no specification. Some small adjustments to the design had no proposal either: the agent changed the contract directly, in the commit before the code. Even so, some changes have more documents than code, and for a prototype that you will throw away this is too much. I would not use it there.
 
 I give no hours and no money, because the repository does not record them and I prefer not to guess.
 
@@ -197,11 +197,11 @@ I give no hours and no money, because the repository does not record them and I 
 
 I work with Claude Code, with the Opus and Sonnet models, and with OpenSpec, but the method does not depend on them. The files are Markdown, and the checks are commands that anyone can run. To start in another repository, I would go from the cheapest to the most expensive:
 
-1. **One command that checks everything.** If a person needs a list of steps to know whether the project is well, an agent does too.
+1. **One command that checks everything.** If a person needs a list of steps to know whether the project is in good shape, an agent does too.
 2. **A file of rules for the agents.** Short, with what they cannot infer from the code: what must never break, what they must not touch and when they must stop.
 3. **A hook that runs the fast checks.** The agent finds its own errors before you do.
 4. **A specification before each feature.** Written as cases that a script can check, and approved before the code.
-5. **A reviewer with a clean context.** Another session, which gets the specification and the code, and not the explanations of the one that wrote it.
+5. **A reviewer with a clean context.** Another agent, which gets the specification and the code, and not the explanations of the one that wrote it.
 
 After building the site this way, I take three opinions with me. The specification is worth its cost because it is where I decide, and reading a proposal takes me less than reading its code. A rule that a script can check should not be left to the instructions of the agent. And a reviewer that has not seen the implementation being written finds what its author does not.
 

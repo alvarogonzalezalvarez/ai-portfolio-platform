@@ -27,7 +27,7 @@
   <text class="note" x="180" y="217">a new session, with only the change</text>
   <rect x="10" y="256" width="340" height="56" rx="8" />
   <text x="180" y="280">Verification</text>
-  <text class="note" x="180" y="299">one command runs every check</text>
+  <text class="note" x="180" y="299">every check has to pass</text>
   <rect x="10" y="338" width="340" height="56" rx="8" />
   <text x="180" y="362">Review</text>
   <text class="note" x="180" y="381">another agent, with a clean context</text>
