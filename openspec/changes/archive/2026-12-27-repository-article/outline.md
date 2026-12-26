@@ -53,7 +53,7 @@ Say who noticed each one only if a commit or a document says it.
 
 ### 6. What it costs
 - 79 of the 141 commits are documentation: specifications, plans and decisions.
-- A small change goes through less: fixes, tooling and text edits need no specification.
+- A small change goes through less: fixes, tooling and text edits need no specification. Some small design adjustments had no proposal: the contract was edited directly, and the code followed (for example `2394bc9` and `1c62666`).
 - Opinion 4 of the proposal. No figure of time or money.
 
 ### 7. What to take from it

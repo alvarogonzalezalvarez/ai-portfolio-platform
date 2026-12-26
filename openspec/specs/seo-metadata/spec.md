@@ -200,3 +200,10 @@ The title of each blog page SHALL start with the name of the author and say that
 #### Scenario: Former subjects
 - **WHEN** a blog page is built
 - **THEN** its title and its description do not name Java, JavaScript or WebSphere Commerce
+
+### Requirement: Author of an article
+Every article SHALL name its author in its metadata, for the services that do not read structured data.
+
+#### Scenario: Author declared
+- **WHEN** an article is built
+- **THEN** it has exactly one `author` meta element, whose content is the name of `#person` in its JSON-LD and appears in the header of the article
