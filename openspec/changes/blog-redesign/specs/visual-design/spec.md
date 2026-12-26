@@ -3,10 +3,10 @@
 ## ADDED Requirements
 
 ### Requirement: Portrait on the blog
-The header of the blog, tag and article pages SHALL show the portrait of the author in a circle, with the art around it as on the home page. In an article on a phone it SHALL be smaller, so that the title stays near the top.
+The header of the blog and article pages SHALL show the portrait of the author in a circle, with the art around it as on the home page. In an article on a phone it SHALL be smaller, so that the title stays near the top.
 
 #### Scenario: Same place as on the home page
-- **WHEN** a home page, a blog page, a tag page and an article are opened at 1280 pixels wide
+- **WHEN** a home page, a blog page and an article are opened at 1280 pixels wide
 - **THEN** the portrait has the same size and the same distance from the left of the window in all of them, and it is a circle
 
 #### Scenario: Blog on a phone
@@ -31,7 +31,7 @@ The entries of the blog list SHALL take little height, so that several articles 
 ## MODIFIED Requirements
 
 ### Requirement: Header art
-The header of the home, blog, tag and article pages SHALL have a decorative picture of a swell, made of faint lines that turn into source code. Every text of the header SHALL keep a contrast of at least 4.5:1 with what is behind it, and the code SHALL NOT be behind any text, at any width from 320 pixels. The size of the picture SHALL NOT grow with the window.
+The header of the home, blog and article pages SHALL have a decorative picture of a swell, made of faint lines that turn into source code. Every text of the header SHALL keep a contrast of at least 4.5:1 with what is behind it, and the code SHALL NOT be behind any text, at any width from 320 pixels. The size of the picture SHALL NOT grow with the window.
 
 #### Scenario: Readable text over the lines
 - **WHEN** a page is opened at 320, 412, 768, 1024, 1280, 1920 and 2560 pixels wide, and the texts of its header are made transparent
@@ -50,5 +50,5 @@ The header of the home, blog, tag and article pages SHALL have a decorative pict
 - **THEN** the picture has no element, text or name in it
 
 #### Scenario: Phones
-- **WHEN** a home page, a blog page, a tag page or an article is opened at 412 pixels wide
+- **WHEN** a home page, a blog page or an article is opened at 412 pixels wide
 - **THEN** its header shows the code to the right of the portrait, and the picture of the lines is not downloaded

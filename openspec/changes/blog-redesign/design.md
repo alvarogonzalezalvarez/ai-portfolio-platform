@@ -12,24 +12,25 @@ See `proposal.md` for the motivation. What shapes the solution:
 
 ## Goals / Non-Goals
 
-**Goals:** one header for the whole site; adding an article or a tag only touches content and routes; nothing for the reader to download except HTML, CSS, fonts and images.
+**Goals:** one header for the whole site; adding an article only touches content and routes, and adding a tag only content; nothing for the reader to download except HTML, CSS, fonts and images.
 
-**Non-Goals:** pagination, indexed tag pages, and drawing diagrams in the build.
+**Non-Goals:** pagination, pages for the tags, and drawing diagrams in the build.
 
 ## Decisions
 
-### A page per tag, outside `PAGES`
-`TAGS` in `routes.ts` holds the paths of each tag in each language, as `PAGES` does. `content/tags.json` holds the names. An article lists the identifiers of its tags, checked by its schema. The language switch and the header take a pair of paths instead of a `PageId`, and `Base.astro` gets a third kind of page: not indexed, but with a description, a preview and the feed.
+### A filter in the page, with radio buttons and CSS
+`content/tags.json` holds the names of each tag in each language, and an article lists the identifiers of its tags, checked by its schema. The filter is a `<fieldset>` with one radio button per tag, and `:has()` hides the entries without the chosen one. The build writes one CSS rule per tag in the page. Radio buttons already bring the keyboard, the name of the group and the chosen state, and the browser usually restores the choice when the reader comes back from an article.
+
+The options are items of a list, so that the Markdown version of the page keeps each one apart.
 
 Alternatives:
-- Hiding entries with CSS only (`:has()` and radio buttons): no new URLs, but a filtered list cannot be shared, and it stops working when the list is paginated.
-- Tag pages in `PAGES`: each tag would add 2 URLs to the sitemap and to `llms.txt`, 2 Markdown versions and 2 header rules, all with a repeated list.
-- A canonical URL from the tag page to `/blog/`: it claims that both are the same page, which stops being true with the second article.
+- A page per tag: it can be shared and works with pagination, but each tag costs two permanent URLs, with their redirects and their exceptions for search engines. It is the option to consider when there are many articles. The identifiers of the tags would serve as the end of those addresses.
+- JavaScript: it could also announce the number of results, but the filter would not work without it, and CSS is enough.
 
-`/blog/web-technologies/`, a category page of the previous site, keeps its redirect to `/blog/`. It must not go to a page that is not indexed.
+The redirect of `/blog/web-technologies/`, a category page of the previous site, still leads to `/blog/`.
 
 ### One header component
-`Masthead.astro` holds the portrait, the art and a slot for the texts. The home page, the index, the tag pages and the articles use it, so they cannot drift apart. The current CSS already places the art from `--width-portrait`, so a smaller portrait in the articles on phones only changes that variable. The portrait is the file that the home page uses.
+`Masthead.astro` holds the portrait, the art and a slot for the texts. The home page, the index and the articles use it, so they cannot drift apart. The current CSS already places the art from `--width-portrait`, so a smaller portrait in the articles on phones only changes that variable. The portrait is the file that the home page uses.
 
 The home page must not change: this is compared pixel by pixel.
 
@@ -76,16 +77,17 @@ Alternatives: Mermaid needs JavaScript in the page or a browser in the build. An
 
 ### Testing what no article has yet
 No published article has tables, highlighted code or diagrams, and only one article exists. A test page must not be published. So:
-- The order, the filter and the completed HTML are pure functions with unit tests and several invented articles.
+- The order, the CSS rules of the filter and the completed HTML are pure functions with unit tests and several invented articles.
 - The browser tests open the real article and replace its text with a sample, made with the same Markdown processor and the same functions, before the browser receives it. The list is tested with repeated entries in the same way.
 
 The author sees the same samples in the screenshots.
 
 ## Risks / Trade-offs
 
-- [Tag URLs are permanent] → Few tags, approved by the author. Removing one needs a 301.
 - [The image tests read `naturalWidth`, which with `srcset` depends on `sizes` and not on the file] → "Images are not enlarged" must measure the file that the browser chose (`currentSrc`). Otherwise the test would pass without checking anything.
-- [The test of the keyboard focus counts one Tab press per link] → Browsers also stop at areas that scroll. The test must expect those areas in their place, not ignore them.
+- [The test of the keyboard focus counts one Tab press per link] → Browsers also stop at the filter and at areas that scroll. The test must expect them in their place, not ignore them.
+- [The blog and the home page share portrait and heading] → The introduction starts with the word "Blog", and the titles differ. The author checks it in the screenshots.
+- [A filtered list cannot be shared, and the filter would only see one page of a paginated list] → Accepted for now. Pagination and pages for the tags are decided together, and are in the roadmap.
 - [Tests that read the images and links of the whole article now find the portrait and the tags] → They must look at the text of the article, with the same recorded lists as today.
 - [The portrait repeats on every page] → The author decides with the screenshots.
 - [Browsers check the WebP files again on each visit, because they have no fingerprint] → The answer is a short 304, as with today's images.
@@ -93,4 +95,4 @@ The author sees the same samples in the screenshots.
 
 ## Migration Plan
 
-It is published like any other change. Going back means reverting it, but once published the tag URLs need a 301 to `/blog/`.
+It is published like any other change. Going back means reverting it. The WebP files that were published must stay, because they are images with a URL of their own.
