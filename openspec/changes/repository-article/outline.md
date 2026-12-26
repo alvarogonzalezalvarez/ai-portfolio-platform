@@ -32,7 +32,7 @@ What the article says, in order, and where each fact comes from. About 2,000 to 
 
 ### 3. What only a person decides
 - **Table 2, the gates:** the five of ADR-0002, with what stops an agent from skipping each one. Say plainly which are enforced by a tool and which are only an instruction.
-- **Code 3 (JSON):** `deny` and `Stop` of `.claude/settings.json`: the agent cannot push, cannot skip the hooks, and cannot end its turn while the fast checks fail.
+- **Code 3 (JSON):** `deny` and `Stop` of `.claude/settings.json`: the agent cannot push, cannot skip the hooks, and cannot end its turn while the fast checks fail. Say the limits too, which the documentation of Claude Code gives: the rules compare the text of the command, so `git -C . push` is not matched, and the hook gives up after eight blocks in a row.
 - Facts about a person are a gate too: an agent asks, and never infers them.
 
 ### 4. What a script decides
