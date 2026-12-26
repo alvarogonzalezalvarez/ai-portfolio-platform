@@ -4,17 +4,11 @@ Pending work only, in order. Remove an entry when its change is archived; Git an
 
 Steps marked **Author** are done by hand by the author, never by an agent.
 
-## Phase 1: replace the current site
+## Next
 
-The order matters: content, design and texts first, domain last. The new texts reach the public with the domain, so their effect on ranking cannot be measured apart from it.
-
-1. **Blog comments:** let readers comment on articles with giscus, which stores the comments in GitHub Discussions. Needs an ADR, because it is the first third-party script. The article stays complete without JavaScript, the script loads only near the comments, and both languages of an article share one thread. The domain switch does not wait for it.
+1. **Blog comments:** let readers comment on articles with giscus, which stores the comments in GitHub Discussions. Needs an ADR, because it is the first third-party script. The article stays complete without JavaScript, the script loads only near the comments, and both languages of an article share one thread.
    - **Author:** enable Discussions in the repository that will hold the comments, and install the giscus app on it.
-2. **Domain switch.** Requires no `noindex` in production. Before it, review the Search Console data with the [list in the content migration proposal](../openspec/changes/archive/2026-12-23-content-migration/proposal.md#search-console-data-not-available-yet).
-   - **Author:** in Cloudflare, add a 301 from `www` to the apex that keeps the path (GitHub Pages sends it today), and check that the Search, Agent and Training policies are set to allow.
-   - **Author:** switch the domain to the Worker. Leave the MX and TXT records as they are, and keep the GitHub Pages repositories as the way back.
-   - **Author:** submit the sitemap in Search Console.
-3. **Cloudflare Web Analytics.** Its automatic mode adds a script to the HTML at the edge, so the published files would no longer be the tested ones, and the HTTP contract would fail. Add the script in the build instead, and leave the automatic mode off.
+2. **Cloudflare Web Analytics.** Its automatic mode adds a script to the HTML at the edge, so the published files would no longer be the tested ones, and the HTTP contract would fail. Add the script in the build instead, and leave the automatic mode off.
    - **Author:** create the site in Web Analytics with the automatic mode off, and give its token to the agent.
 
 ## Later
