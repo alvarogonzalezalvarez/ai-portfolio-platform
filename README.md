@@ -39,4 +39,4 @@ The domain is connected to the production Worker by hand in the Cloudflare dashb
 
 ## License
 
-Code is released under the [MIT License](LICENSE). Site content (everything under `content/`, including the CV, articles and images) is excluded from it: all rights reserved. The fonts in `src/assets/fonts/` have their own licence, the SIL Open Font License.
+Code is released under the [MIT License](LICENSE). Site content is excluded from it: all rights reserved. That is everything under `content/`, including the CV and the articles, and every image under `public/` and `design/`, including the portrait of the author and the pictures of the link previews. The fonts in `src/assets/fonts/` have their own licence, the SIL Open Font License.
