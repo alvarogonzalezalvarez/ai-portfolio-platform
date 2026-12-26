@@ -4,10 +4,10 @@ Tasks marked **Author** are done by hand in Cloudflare or Search Console, with t
 
 ## 1. Checks and pipeline
 
-- [ ] 1.1 Write `tests/http/domain.test.ts` for the scenarios of "One address for each page", "Publications are seen at once" and "Crawlers are not blocked", skipped on any host but the domain. Check: `pnpm test:container` and `pnpm test:worker` pass and report them as skipped, and against the domain, still with the previous site, the `Cache-Control` check fails.
-- [ ] 1.2 Run the contract on `https://alvarogonzalezalvarez.com` after the production deployment in `ci.yml`, as its own step. Check: a contract test reads the workflow and finds the step after the one for the production address.
-- [ ] 1.3 Record the MX and TXT records of the zone before the switch. Check: the list is in the message to the author, not in the repository.
-- [ ] 1.4 Run `pnpm verify`. Check: it passes, and the build has the same `build.txt` as the production address.
+- [x] 1.1 Write `tests/http/domain.test.ts` for the scenarios of "One address for each page", "Publications are seen at once" and "Crawlers are not blocked", skipped on any host but the domain. Check: `pnpm test:container` and `pnpm test:worker` pass and report them as skipped, and against the domain, still with the previous site, the `Cache-Control` check fails.
+- [x] 1.2 Run the contract on `https://alvarogonzalezalvarez.com` after the production deployment in `ci.yml`, as its own step. Check: a contract test reads the workflow and finds the step after the one for the production address.
+- [x] 1.3 Record the MX and TXT records of the zone before the switch. Check: the list is in the message to the author, not in the repository.
+- [x] 1.4 Run `pnpm verify`. Check: it passes, and the build has the same `build.txt` as the production address.
 
 ## 2. Switch
 
@@ -18,8 +18,8 @@ Tasks marked **Author** are done by hand in Cloudflare or Search Console, with t
 
 ## 3. Documentation
 
-- [ ] 3.1 Update the status and the publishing section of the README. Check: `pnpm check`, and no sentence says that the domain is served from another repository.
-- [ ] 3.2 Remove "Search baseline" from the roadmap and add Cloudflare Web Analytics as its own entry, with the reason why its automatic mode does not fit. Check: no entry depends on a removed one.
+- [x] 3.1 Update the status and the publishing section of the README. Check: `pnpm check`, and no sentence says that the domain is served from another repository.
+- [x] 3.2 Remove "Search baseline" from the roadmap and add Cloudflare Web Analytics as its own entry, with the reason why its automatic mode does not fit. Check: no entry depends on a removed one.
 
 ## Workflow follow-up
 
