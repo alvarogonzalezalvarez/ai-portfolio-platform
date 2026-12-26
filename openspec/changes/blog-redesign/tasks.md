@@ -1,6 +1,6 @@
 # Tasks
 
-The author must answer what is marked as pending in "For the author to approve" in `proposal.md` before group 1 starts.
+The tags and the texts to use are in "Approved by the author" in `proposal.md`.
 
 ## 1. Tags
 
