@@ -24,7 +24,7 @@ interface Props {
     description: string;
     siteName: string;
     preview: Preview;
-    article?: { published: Date; tag: string };
+    article?: { published: Date; tags: string[] };
     /** Offers the feed of the language to readers. */
     feed?: boolean;
   };
@@ -75,7 +75,9 @@ const canonical = seo && pageUrl(seo.page, lang);
         {seo.article && (
           <>
             <meta property="article:published_time" content={seo.article.published.toISOString()} />
-            <meta property="article:tag" content={seo.article.tag} />
+            {seo.article.tags.map((tag) => (
+              <meta property="article:tag" content={tag} />
+            ))}
           </>
         )}
         <meta name="twitter:card" content="summary_large_image" />

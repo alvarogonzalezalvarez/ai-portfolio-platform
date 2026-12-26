@@ -1,4 +1,5 @@
 import { getCollection, getEntry } from "astro:content";
+import { newestFirst } from "./domain/articles.ts";
 import { ARTICLE_IDS, type ArticleId, type Locale } from "./domain/routes.ts";
 
 export async function getHomeTexts(locale: Locale) {
@@ -35,9 +36,7 @@ export async function getArticles(locale: Locale) {
   const articles = await Promise.all(
     ARTICLE_IDS.map(async (id) => ({ id, entry: await getArticle(id, locale) })),
   );
-  return articles.toSorted(
-    (a, b) => b.entry.data.published.getTime() - a.entry.data.published.getTime(),
-  );
+  return newestFirst(articles, ({ entry }) => entry.data.published);
 }
 
 export async function getAuthor() {

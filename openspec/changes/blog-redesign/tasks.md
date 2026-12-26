@@ -4,9 +4,9 @@ The tags and the texts to use are in "Approved by the author" in `proposal.md`.
 
 ## 1. Tags
 
-- [ ] 1.1 Add `content/tags.json`, and change `tag` to `tags` in the schema and in both versions of the article. Check: the build fails with an unknown tag and with a repeated one, and passes with the approved ones.
-- [ ] 1.2 Give the feed one category per tag and the article one `article:tag` per tag. Check: the contract tests of the feed and of the previews pass, with the recorded category in first place.
-- [ ] 1.3 Write the order of the articles as a pure function. Check: unit tests with several articles and equal dates, and a contract test that fails if a tag has no article.
+- [x] 1.1 Add `content/tags.json`, and change `tag` to `tags` in the schema and in both versions of the article. Check: the build fails with an unknown tag and with a repeated one, and passes with the approved ones.
+- [x] 1.2 Give the feed one category per tag and the article one `article:tag` per tag. Check: the contract tests of the feed and of the previews pass, with the recorded category in first place.
+- [x] 1.3 Write the order of the articles as a pure function. Check: unit tests with several articles and equal dates, and a contract test that fails if a tag has no article.
 
 ## 2. Images
 

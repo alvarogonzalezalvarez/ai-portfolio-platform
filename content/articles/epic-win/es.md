@@ -2,7 +2,7 @@
 title: "Github Pages, Cloudflare y Google Domains: Epic Win"
 description: "Combina Github Pages, Cloudflare y Google Domains de forma perfecta: SSL, caché, dominios personalizados sin subdominio y reenvío de email, ¡gratis!"
 published: "2016-01-21T18:13:05Z"
-tag: "Tecnologías Web"
+tags: ["web-technologies", "cloudflare", "cdn", "github-pages"]
 image:
   src: "/blog/img/github-pages-cloudflare-google-domains.png"
   width: 720

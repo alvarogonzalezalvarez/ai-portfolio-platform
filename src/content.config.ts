@@ -1,6 +1,7 @@
 import { defineCollection } from "astro:content";
 import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { TAG_IDS } from "./domain/tags.ts";
 
 const text = z.string().trim().min(1);
 
@@ -55,7 +56,12 @@ const articles = defineCollection({
     title: text,
     description: text,
     published: z.coerce.date(),
-    tag: text,
+    // The first one is the category that the English feed had on the previous site.
+    tags: z
+      .array(z.enum(TAG_IDS))
+      .min(1)
+      .max(5)
+      .refine((tags) => new Set(tags).size === tags.length, "A tag is repeated"),
     image,
   }),
 });

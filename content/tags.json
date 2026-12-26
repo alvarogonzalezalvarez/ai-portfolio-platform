@@ -1,0 +1,18 @@
+{
+  "web-technologies": {
+    "en": "Web Technologies",
+    "es": "Tecnologías Web"
+  },
+  "cloudflare": {
+    "en": "Cloudflare",
+    "es": "Cloudflare"
+  },
+  "cdn": {
+    "en": "CDN",
+    "es": "CDN"
+  },
+  "github-pages": {
+    "en": "GitHub Pages",
+    "es": "GitHub Pages"
+  }
+}

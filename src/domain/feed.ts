@@ -6,7 +6,7 @@ export interface FeedItem {
   /** Absolute URL of the article, also its identifier. */
   url: string;
   published: Date;
-  category: string;
+  categories: string[];
   /** The article as HTML. */
   content: string;
 }
@@ -62,7 +62,7 @@ export function rssFeed({ title, description, link, self, language, items }: Fee
       `      <pubDate>${rfc822(item.published)}</pubDate>`,
       `      <link>${item.url}</link>`,
       `      <guid isPermaLink="true">${item.url}</guid>`,
-      `      <category>${escapeXml(item.category)}</category>`,
+      ...item.categories.map((name) => `      <category>${escapeXml(name)}</category>`),
       "    </item>",
     ]),
     "  </channel>",
