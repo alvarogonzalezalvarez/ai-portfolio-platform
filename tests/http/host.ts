@@ -35,6 +35,7 @@ export async function getUrl(url: string, userAgent = "ai-portfolio-platform-con
     robotsTag: response.headers.get("x-robots-tag"),
     contentType: response.headers.get("content-type"),
     link: response.headers.get("link"),
+    isFromGitHub: response.headers.has("x-github-request-id"),
     cacheControl: response.headers.get("cache-control"),
     body: bytes.toString("utf8"),
     bytes,

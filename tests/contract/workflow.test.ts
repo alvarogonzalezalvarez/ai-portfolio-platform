@@ -4,6 +4,8 @@ import { parse } from "yaml";
 import { SITE_ORIGIN } from "../../src/domain/site.ts";
 
 interface Step {
+  if?: string;
+  "continue-on-error"?: unknown;
   run?: string;
   uses?: string;
   env?: Record<string, string>;
@@ -67,12 +69,15 @@ describe("publication", () => {
   it("checks the production address after its deployment, and then the domain", () => {
     const steps = jobs["production"]?.steps ?? [];
     const deployment = steps.findIndex(({ run }) => run?.includes("wrangler deploy"));
-    const checks = steps
-      .slice(deployment + 1)
-      .filter(({ run }) => run === "pnpm test:http")
-      .map(({ env }) => env?.["BASE_URL"]);
+    const checks = steps.slice(deployment + 1).filter(({ run }) => run === "pnpm test:http");
     expect(deployment).toBeGreaterThan(-1);
-    expect(checks).toEqual(["${{ steps.published.outputs.url }}", SITE_ORIGIN]);
+    expect(checks.map(({ env }) => env?.["BASE_URL"])).toEqual([
+      "${{ steps.published.outputs.url }}",
+      SITE_ORIGIN,
+    ]);
+    // Neither may be skipped, or fail without failing the run.
+    const optional = checks.filter((step) => "if" in step || "continue-on-error" in step);
+    expect(optional).toEqual([]);
   });
 
   it("builds once", () => {
