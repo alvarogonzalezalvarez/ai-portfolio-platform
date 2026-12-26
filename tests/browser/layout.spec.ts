@@ -200,10 +200,11 @@ for (const path of ARTICLES) {
     for (const width of [768, 1280, 1920]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);
-      for (const selector of [".prose > p", ".prose > h2", ".prose > img", ".prose > pre"]) {
+      for (const selector of [".prose > p", ".prose > h2", ".prose img", ".prose > pre"]) {
         await expect(page.locator(selector).first()).toBeVisible();
       }
-      const parts = await page.locator(".prose > *").evaluateAll((elements) =>
+      // Also the diagrams, which are inside a figure and can be narrower than it.
+      const parts = await page.locator(".prose > *, .prose figure img").evaluateAll((elements) =>
         elements.map((element) => {
           const { left, right } = element.getBoundingClientRect();
           return { name: element.outerHTML.slice(0, 60), sides: left + right };
