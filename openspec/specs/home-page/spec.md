@@ -33,7 +33,7 @@ The projects section SHALL show each project of the previous site whose own site
 
 #### Scenario: Project list
 - **WHEN** a home page is built
-- **THEN** it lists the projects of the previous site, except Haburi and Uterqüe, in the same order, with the same links, and each image has the name of its project as alternative text or next to it
+- **THEN** it lists the projects of the previous site, except Haburi and Uterqüe, in the same order, with the same links but always over `https`, and each image has the name of its project as alternative text or next to it
 
 ### Requirement: Contact without a form
 Each home page SHALL show the contact email address as a link that opens an email, and links to the author's public profiles. It SHALL NOT have a form. Its footer, right below, SHALL NOT repeat the address or the profiles.
