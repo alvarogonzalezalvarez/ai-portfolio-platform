@@ -49,6 +49,46 @@ turndown.addRule("listAfterList", {
   replacement: (content) => `\n\n${content.trim().replace(/^-(?= )/gm, "*")}\n\n`,
 });
 
+// Tables. A cell is one line, and its "|" would start another one, even inside code.
+turndown.addRule("tableCell", {
+  filter: ["th", "td"],
+  replacement: (content) =>
+    ` ${content
+      .trim()
+      .replace(/\\?\n+/g, " ")
+      .replaceAll("|", "\\|")} |`,
+});
+
+turndown.addRule("tableRow", {
+  filter: "tr",
+  replacement: (content, node) => {
+    const line = `|${content}`;
+    if (node.parentNode?.nodeName !== "THEAD") return `\n${line}\n`;
+    return `\n${line}\n|${" --- |".repeat(node.childNodes.length)}\n`;
+  },
+});
+
+turndown.addRule("tableSection", {
+  filter: ["thead", "tbody", "tfoot"],
+  replacement: (content) => `\n${content.trim()}\n`,
+});
+
+// Markdown has no captions: it becomes the paragraph before the table.
+turndown.addRule("tableCaption", {
+  filter: "caption",
+  replacement: (content) => `\n\n${content.trim()}\n\n`,
+});
+
+turndown.addRule("table", {
+  filter: "table",
+  replacement: (content, node) => {
+    if (!("querySelector" in node) || !node.querySelector("thead tr")) {
+      throw new Error("A table has no header, which Markdown needs");
+    }
+    return `\n\n${content.trim()}\n\n`;
+  },
+});
+
 // A "!" right before a link would turn it into an image. Turndown escapes one text at a
 // time and cannot see the link, so the "!" is marked in the HTML and escaped at the end.
 const BANG_BEFORE_LINK = "\u{E000}";

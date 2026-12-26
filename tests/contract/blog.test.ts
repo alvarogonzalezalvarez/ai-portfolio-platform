@@ -4,7 +4,8 @@ import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
 import tags from "../../content/tags.json" with { type: "json" };
-import { coverCopies } from "../../src/domain/images.ts";
+import { filterStyles } from "../../src/domain/filter.ts";
+import { coverCopies, srcsetOf } from "../../src/domain/images.ts";
 import { DIST, document, htmlFiles, isServed, read } from "./dist.ts";
 import { article, blog, feed } from "./previous.ts";
 import exceptions from "./text-exceptions.json" with { type: "json" };
@@ -16,8 +17,15 @@ const EN = "/blog/github-pages-cloudflare-and-google-domains-epic-win/";
 const ES = "/es/blog/github-pages-cloudflare-y-google-domains-epic-win/";
 
 const LANGUAGES = [
-  { locale: "en", home: "/", blog: "/blog/", article: EN, date: "Jan 21, 2016" },
-  { locale: "es", home: "/es/", blog: "/es/blog/", article: ES, date: "21 de enero de 2016" },
+  { locale: "en", home: "/", blog: "/blog/", article: EN, date: "Jan 21, 2016", all: "All" },
+  {
+    locale: "es",
+    home: "/es/",
+    blog: "/es/blog/",
+    article: ES,
+    date: "21 de enero de 2016",
+    all: "Todos",
+  },
 ] as const;
 
 /** The tags in the YAML block of an article. */
@@ -35,6 +43,12 @@ const page = (path: string) => parsePage(read(fileOf(path)));
 const articleOf = (path: string): HTMLElement => {
   const element = page(path).querySelector("main article");
   if (!element) throw new Error(`${path} has no article`);
+  return element;
+};
+/** An article without the cover and the tags of its header, which the previous one lacked. */
+const textOf = (path: string): HTMLElement => {
+  const element = articleOf(path);
+  for (const added of element.querySelectorAll(".masthead :is(.cover, .tags)")) added.remove();
   return element;
 };
 const attributes = (root: HTMLElement, selector: string, name: string) =>
@@ -81,6 +95,53 @@ describe.each(LANGUAGES)("blog in $locale", (language) => {
       description(language.article),
     );
     expect(entry?.querySelector("img")?.getAttribute("src")).toBe(blog.images[0]?.src);
+    expect(entry?.querySelectorAll(".tags li").map((tag) => tag.text)).toEqual(
+      namesOf(language.locale),
+    );
+  });
+
+  it("offers a small copy of the picture of the article", () => {
+    const image = list.querySelector("main article img");
+    const cover = { src: image?.getAttribute("src") ?? "", width: 720 };
+    expect(image?.getAttribute("srcset")).toBe(srcsetOf(coverCopies(cover)));
+  });
+
+  it("lists the articles from the newest to the oldest", () => {
+    const dates = attributes(list, "main article time", "datetime");
+    expect(dates).toEqual(dates.toSorted((a = "", b = "") => b.localeCompare(a)));
+  });
+
+  it("has a filter with every tag of the site, and all the articles chosen", () => {
+    const options = list.querySelectorAll("main fieldset label");
+    expect(options.map((option) => option.text.trim())).toEqual([
+      language.all,
+      ...Object.values(tags).map((names) => names[language.locale]),
+    ]);
+    expect(options.map((option) => option.querySelector("input")?.getAttribute("value"))).toEqual([
+      "",
+      ...Object.keys(tags),
+    ]);
+    expect(attributes(list, "main input[checked]", "value")).toEqual([""]);
+  });
+
+  it("hides the articles without a tag with a rule for each one", () => {
+    expect(list.querySelectorAll("style").map((style) => style.text)).toContain(
+      filterStyles(Object.keys(tags)),
+    );
+  });
+
+  it("shows the cover of the article in its header, and not the portrait", () => {
+    const [cover, ...others] = page(language.article).querySelectorAll(".masthead img");
+    expect(others).toEqual([]);
+    const listed = list.querySelector("main article img");
+    for (const name of ["src", "srcset", "width", "height"]) {
+      expect(cover?.getAttribute(name), name).toBe(listed?.getAttribute(name));
+    }
+  });
+
+  it("shows the tags of the article in its header", () => {
+    const shown = page(language.article).querySelectorAll(".masthead .tags li");
+    expect(shown.map((tag) => tag.text)).toEqual(namesOf(language.locale));
   });
 
   it.each([language.blog, language.article])("leads from %s back to the home page", (path) => {
@@ -116,17 +177,14 @@ describe("texts of the previous blog", () => {
   });
 
   it("are all in the article, in the same order", () => {
-    expect(compareTexts(article.texts, articleOf(EN), [], { ordered: true })).toEqual([]);
+    expect(compareTexts(article.texts, textOf(EN), [], { ordered: true })).toEqual([]);
   });
 
-  it.each([
-    ["/blog/", blog],
-    [EN, article],
-  ])("give %s its title, description and h1", (path, recorded) => {
-    const root = page(path);
-    expect(root.querySelector("title")?.text).toBe(recorded.title);
-    expect(description(path)).toBe(recorded.meta.description);
-    expect(normalize(root.querySelector("h1")?.text ?? "")).toBe(recorded.heading);
+  it("give the article its title, description and h1", () => {
+    const root = page(EN);
+    expect(root.querySelector("title")?.text).toBe(article.title);
+    expect(description(EN)).toBe(article.meta.description);
+    expect(normalize(root.querySelector("h1")?.text ?? "")).toBe(article.heading);
   });
 });
 
@@ -150,7 +208,7 @@ describe("migrated article", () => {
   });
 
   it("has each image of the previous one, with its text and size", () => {
-    const images = articleOf(EN).querySelectorAll("img");
+    const images = textOf(EN).querySelectorAll("img");
     expect(
       images.map((image) => ({ src: image.getAttribute("src"), alt: image.getAttribute("alt") })),
     ).toEqual(article.images);
@@ -178,8 +236,8 @@ function structure(element: HTMLElement): string[] {
 }
 
 describe("translated article", () => {
-  const english = articleOf(EN);
-  const spanish = articleOf(ES);
+  const english = textOf(EN);
+  const spanish = textOf(ES);
 
   it("has the same structure, links, images and date", () => {
     expect(structure(spanish)).toEqual(structure(english));
@@ -206,6 +264,7 @@ describe("translated article", () => {
 
 describe.each(LANGUAGES)("feed in $locale", (language) => {
   const source = read(`${language.blog.slice(1)}feed.xml`);
+  const list = page(language.blog);
   const { channel, items } = readFeed(source);
   const [item] = items;
 
@@ -213,6 +272,8 @@ describe.each(LANGUAGES)("feed in $locale", (language) => {
     expect(channel).toMatchObject({
       language: language.locale,
       link: `${origin}${language.blog}`,
+      title: list.querySelector("title")?.text,
+      description: description(language.blog),
       self: `${origin}${language.blog}feed.xml`,
     });
   });
@@ -222,7 +283,7 @@ describe.each(LANGUAGES)("feed in $locale", (language) => {
     expect(item?.link).toBe(`${origin}${language.article}`);
     // Without the title and the date, which the feed gives apart.
     expect(textBlocks(parsePage(item?.content ?? ""))).toEqual(
-      textBlocks(articleOf(language.article)).slice(2),
+      textBlocks(textOf(language.article)).slice(2),
     );
   });
 
@@ -290,7 +351,7 @@ describe.each(LANGUAGES)("images of the article in $locale", (language) => {
 
 it("gives subscribers of the previous feed no duplicates", () => {
   const { channel, items } = readFeed(read("blog/feed.xml"));
-  expect({ title: channel.title, link: channel.link }).toEqual(feed.channel);
+  expect(channel.link).toBe(feed.channel.link);
   const kept = items.map(({ content: _content, categories, ...item }) => ({
     ...item,
     category: categories[0],

@@ -68,10 +68,13 @@ a {
   text-underline-offset: 0.2em;
 }
 
-/* The second one is an area of an article that scrolls. */
-:is(a, [tabindex="0"]):focus-visible {
+/* The last one is an area of an article that scrolls. */
+:is(a, input, [tabindex="0"]):focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 3px;
+}
+
+a:focus-visible {
   border-radius: 2px;
 }
 
@@ -326,25 +329,19 @@ main:has(> .deep:last-child) + .site-footer::before {
   font-size: var(--font-size-title-long);
 }
 
-.subheading {
-  display: block;
-  margin-block-start: var(--space-medium);
-  color: var(--color-muted);
-  font-size: var(--font-size-lead);
-  font-weight: 400;
-  letter-spacing: normal;
-  line-height: 1.6;
-}
-
-/* On a phone the portrait goes first, although it follows the name in the page. */
-.masthead .portrait {
+/* On a phone the picture goes first, although it follows the heading in the page. */
+.masthead > img {
   grid-row: 1;
   width: var(--width-portrait);
   margin-block: 0;
+  border-radius: 6px;
+}
+
+.masthead > .portrait {
   border-radius: 50%;
 }
 
-.masthead .portrait ~ * {
+.masthead > img ~ * {
   grid-column: 1;
 }
 
@@ -352,8 +349,14 @@ main:has(> .deep:last-child) + .site-footer::before {
   margin-block-start: var(--space-page);
 }
 
+/* The cover of an article is wider than the portrait, and about as high on a wide window. On a
+   phone it is lower, so that the title stays near the top. */
+article > .masthead {
+  --width-portrait: 11rem;
+}
+
 /* Header art: the pictures that `scripts/header-art.ts` draws, always at a fixed size. On a
-   phone there is only the code, smaller, in the space at the right of the portrait. */
+   phone there is only the code, smaller, in the space at the right of the picture. */
 
 .with-portrait::after {
   position: absolute;
@@ -369,6 +372,15 @@ main:has(> .deep:last-child) + .site-footer::before {
   content: "";
 }
 
+/* The part of the drawing that these windows show, in a file of its own that is much lighter. */
+@media (width <= 27.5rem) {
+  .with-portrait::after {
+    background-image: url("../assets/art/swell-code-phone.webp");
+    background-position: 0 20%;
+    background-size: 300px auto;
+  }
+}
+
 @media (width >= 60rem) {
   .masthead {
     --width-portrait: 14.5rem;
@@ -382,8 +394,12 @@ main:has(> .deep:last-child) + .site-footer::before {
     padding-block: var(--space-section);
   }
 
+  article > .masthead {
+    --width-portrait: 17rem;
+  }
+
   .masthead > *,
-  .masthead .portrait ~ * {
+  .masthead > img ~ * {
     grid-column: 1;
   }
 
@@ -395,7 +411,7 @@ main:has(> .deep:last-child) + .site-footer::before {
     margin-block-start: 0;
   }
 
-  .masthead .portrait {
+  .masthead > img {
     grid-area: 1 / 2 / 4 / 3;
     align-self: center;
   }
@@ -599,13 +615,96 @@ main:has(> .deep:last-child) + .site-footer::before {
 
 /* Blog */
 
+/* The options of the filter look like the tags of the articles. Each radio button is the
+   background of its option, so that the browser gives it the keyboard and its state. */
+.filter {
+  margin: 0 0 var(--space-large);
+  padding: 0;
+  border: 0;
+}
+
+.filter legend {
+  margin-block-end: var(--space-small);
+  padding: 0;
+  color: var(--color-muted);
+  font-size: var(--font-size-small);
+}
+
+.filter ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-small);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.filter label {
+  display: block;
+  position: relative;
+  padding: var(--space-tiny) var(--space-medium);
+  font-size: var(--font-size-small);
+  cursor: pointer;
+}
+
+.filter input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  background: var(--color-tint);
+  appearance: none;
+  cursor: inherit;
+}
+
+.filter span {
+  position: relative;
+}
+
+.filter input:checked {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+}
+
+.filter label:hover input {
+  border-color: var(--color-accent);
+}
+
+.filter input:checked + span {
+  color: var(--color-surface);
+}
+
+/* With forced colours, the browser drops the backgrounds: its own radio button takes their place. */
+@media (forced-colors: active) {
+  .filter input {
+    position: static;
+    margin-inline-end: var(--space-small);
+    appearance: auto;
+  }
+}
+
+.byline {
+  color: var(--color-muted);
+  font-size: var(--font-size-small);
+}
+
+/* An entry of the list. On a phone the picture is a narrow column next to the title. */
 .teaser {
-  margin-block-end: var(--space-large);
+  display: grid;
+  grid-template:
+    "picture byline" auto
+    "picture title" 1fr
+    "summary summary" auto
+    "tags tags" auto
+    / minmax(0, 1fr) minmax(0, 2fr);
+  column-gap: var(--space-medium);
+  padding-block: var(--space-page);
+  border-block-start: 1px solid var(--color-line);
 }
 
 .teaser > a {
-  display: block;
-  margin-block-end: var(--space-page);
+  grid-area: picture;
 }
 
 .teaser img {
@@ -613,13 +712,41 @@ main:has(> .deep:last-child) + .site-footer::before {
   border-radius: 6px;
 }
 
+.teaser .byline {
+  grid-area: byline;
+  margin-block-end: var(--space-tiny);
+}
+
+.teaser h3 {
+  grid-area: title;
+  margin-block-end: 0;
+}
+
 .teaser h3 a {
   text-decoration: none;
 }
 
-.byline {
-  color: var(--color-muted);
-  font-size: var(--font-size-small);
+.teaser .summary {
+  grid-area: summary;
+  max-width: var(--width-text);
+  margin-block: var(--space-small) 0;
+}
+
+.teaser .tags {
+  grid-area: tags;
+  margin-block: var(--space-medium) 0;
+}
+
+@media (width >= 40rem) {
+  .teaser {
+    grid-template:
+      "picture byline" auto
+      "picture title" auto
+      "picture summary" auto
+      "picture tags" 1fr
+      / var(--width-side) minmax(0, 1fr);
+    column-gap: var(--space-page);
+  }
 }
 
 /* Article */
@@ -680,6 +807,84 @@ pre {
 
 pre code {
   padding: 0;
+
+  /* A long line scrolls: a command that wraps is easy to misread. */
+  overflow-wrap: normal;
+}
+
+/* The parts of the code that Prism names. The rest keeps the colour of the text. */
+.token:is(.comment, .prolog) {
+  color: var(--color-muted);
+}
+
+.token:is(.keyword, .atrule, .important, .rule) {
+  color: var(--color-code-keyword);
+}
+
+.token:is(.string, .template-string, .regex, .attr-value, .url) {
+  color: var(--color-code-text);
+}
+
+.token:is(.number, .boolean, .null, .constant, .variable, .parameter) {
+  color: var(--color-code-value);
+}
+
+.token:is(.function, .property, .key, .selector, .class-name, .builtin) {
+  color: var(--color-accent);
+}
+
+/* Tables and diagrams scroll inside their own area when they do not fit. */
+.scroll {
+  overflow-x: auto;
+}
+
+.prose > .scroll,
+.prose > figure {
+  max-width: var(--width-text);
+  margin: var(--space-large) auto;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-small);
+
+  /* The table grows and scrolls instead of breaking a word. */
+  overflow-wrap: normal;
+}
+
+.prose caption {
+  padding-block-end: var(--space-small);
+  font-weight: 600;
+  text-align: start;
+}
+
+.prose :is(th, td) {
+  min-width: 6.5rem;
+  padding: var(--space-small) var(--space-medium) var(--space-small) 0;
+  border-block-end: 1px solid var(--color-line);
+  text-align: start;
+  vertical-align: top;
+}
+
+.prose thead th {
+  color: var(--color-muted);
+}
+
+.prose :is(th, td) code {
+  white-space: nowrap;
+}
+
+/* At its own size, so that its texts are as large as they were drawn. */
+.prose .scroll img {
+  max-width: none;
+  margin: 0;
+}
+
+figcaption {
+  margin-block-start: var(--space-small);
+  color: var(--color-muted);
+  font-size: var(--font-size-small);
 }
 
 /* Error page */

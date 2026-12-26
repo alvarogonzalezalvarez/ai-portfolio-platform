@@ -84,6 +84,7 @@ export function readFeed(source: string) {
   return {
     channel: {
       title: textOf(channel, "title"),
+      description: textOf(channel, "description"),
       link: textOf(channel, "link"),
       language: textOf(channel, "language"),
       self: childrenOf(channel, "atom:link")[0]?.attributes["href"],

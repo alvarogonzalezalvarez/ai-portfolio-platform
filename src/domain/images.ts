@@ -38,3 +38,11 @@ export function textCopy({ src, width }: Picture): Copy | undefined {
 export function srcsetOf(copies: Copy[]): string {
   return copies.map(({ src, width }) => `${src} ${width}w`).join(", ");
 }
+
+/** Pictures of the list that are loaded at once: those that the first screen can show. */
+const EAGER_IMAGES = 3;
+
+/** How the picture at `index` in the list of the blog is loaded. */
+export function loadingOf(index: number): "lazy" | undefined {
+  return index < EAGER_IMAGES ? undefined : "lazy";
+}

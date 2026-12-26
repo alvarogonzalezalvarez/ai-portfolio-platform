@@ -1,7 +1,10 @@
 ---
-title: "Álvaro González Álvarez | Web Development Blog"
-description: "Let's learn about Programming, Web Technologies, Java, JavaScript and WebSphere Commerce. Welcome to Álvaro González Álvarez Web Development Blog"
+title: "Álvaro González | Blog: Web Architecture & AI Engineering"
+description: "Articles by Álvaro González Álvarez on web development and architecture, and AI-assisted software engineering."
 heading: "Álvaro González"
-subheading: "Web Development and Programming Blog"
-recent: "Recent posts"
+introduction: "Blog on web development and architecture, and AI-assisted software engineering."
+list: "Articles"
+filter:
+  legend: "Filter by tag"
+  all: "All"
 ---

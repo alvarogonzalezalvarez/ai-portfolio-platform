@@ -89,3 +89,33 @@ it("keeps apart two lists that follow each other", () => {
   const lists = "<ul><li>One</li></ul><ul><li>Two</li></ul><ul><li>Three</li></ul>";
   expect(body(lists)).toBe("-   One\n\n*   Two\n\n-   Three");
 });
+
+describe("tables", () => {
+  const head = "<thead><tr><th>A</th><th>B</th></tr></thead>";
+
+  it("puts the caption before the table, and escapes what would start a cell", () => {
+    const rows =
+      '<tr><td>x | y</td><td><code>a | b</code></td></tr>\n<tr><td></td><td><a href="/c/">c</a></td></tr>';
+    expect(body(`<table>\n<caption>Costs</caption>${head}\n<tbody>${rows}</tbody></table>`)).toBe(
+      "Costs\n\n| A | B |\n| --- | --- |\n| x \\| y | `a \\| b` |\n|  | [c](https://alvarogonzalezalvarez.com/c/) |",
+    );
+  });
+
+  it("keeps apart what goes before and after", () => {
+    const table = `<table>${head}<tbody><tr><td>1</td><td>2</td></tr></tbody></table>`;
+    expect(body(`<p>Before</p>${table}<p>After</p>`)).toBe(
+      "Before\n\n| A | B |\n| --- | --- |\n| 1 | 2 |\n\nAfter",
+    );
+  });
+
+  it("rejects a table without a header", () => {
+    expect(() => body("<table><tbody><tr><td>1</td></tr></tbody></table>")).toThrow("no header");
+  });
+});
+
+it("declares the language of highlighted code, and keeps its text", () => {
+  const code = '<span class="token keyword">const</span> a = <span class="token">"&lt;"</span>;';
+  expect(body(`<pre class="language-ts"><code class="language-ts">${code}</code></pre>`)).toBe(
+    '```ts\nconst a = "<";\n```',
+  );
+});

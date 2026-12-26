@@ -1,0 +1,18 @@
+---
+import type { Locale } from "../domain/routes.ts";
+import { tagName, type TagId } from "../domain/tags.ts";
+
+/** The tags of an article. They are labels: the filter of the blog is the way to use them. */
+interface Props {
+  tags: readonly TagId[];
+  locale: Locale;
+}
+
+const { tags, locale } = Astro.props;
+---
+
+<ul class="tags">
+  {tags.map((tag) => (
+    <li>{tagName(tag, locale)}</li>
+  ))}
+</ul>

@@ -74,6 +74,45 @@ describe.each(["index.html", "es/index.html"])("home page %s", (file) => {
   });
 });
 
+/** What a home or blog page says about itself. */
+const facts = (name: string) => {
+  const root = document(name);
+  return {
+    title: root.querySelector("title")?.text ?? "",
+    description: root.querySelector('meta[name="description"]')?.getAttribute("content") ?? "",
+    heading: root.querySelector("h1")?.text,
+    introduction: root.querySelector(".masthead .lead")?.text ?? "",
+  };
+};
+
+describe.each([
+  ["blog/index.html", "index.html"],
+  ["es/blog/index.html", "es/index.html"],
+])("blog page %s", (file, homeFile) => {
+  const { title, description, heading, introduction } = facts(file);
+
+  it("is titled and described for a search result, as the blog of the author", () => {
+    expect(title.startsWith("Álvaro González")).toBe(true);
+    expect(title).toContain("Blog");
+    expect(title.length).toBeLessThanOrEqual(65);
+    expect(description).not.toBe("");
+    expect(description.length).toBeLessThanOrEqual(160);
+    expect(heading).toBe("Álvaro González");
+  });
+
+  it("differs from the home page", () => {
+    const home = facts(homeFile);
+    expect(introduction).not.toBe("");
+    expect([title, description, introduction]).not.toContain(home.title);
+    expect(description).not.toBe(home.description);
+    expect(introduction).not.toBe(home.introduction);
+  });
+
+  it("does not name the subjects of the previous blog", () => {
+    expect(`${title} ${description}`).not.toMatch(/java|websphere/i);
+  });
+});
+
 describe.each(["index.html", "es/index.html"])("author facts of %s", (file) => {
   const root = document(file);
   const person = graphOf(file).find((node) => node["@type"] === "Person");

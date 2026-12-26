@@ -8,7 +8,6 @@ const HEADER = ".site-header, .masthead";
 const WIDTHS = [320, 412, 768, 1024, 1280, 1920, 2560];
 const PATHS = Object.values(PAGES).flatMap((page) => LOCALES.map((locale) => page[locale]));
 const HOMES = LOCALES.map((locale) => PAGES.home[locale]);
-const BLOG = PATHS.filter((path) => path.includes("/blog/"));
 
 async function open(page: Page, path: string, width: number) {
   await page.setViewportSize({ width, height: 1200 });
@@ -28,8 +27,12 @@ function textLines(page: Page) {
         const range = document.createRange();
         range.selectNodeContents(node);
         const { color } = getComputedStyle(node.parentElement);
+        // A tag has a plain background of its own.
+        const tag = node.parentElement.closest(".tags li");
+        const background = tag ? getComputedStyle(tag).backgroundColor : undefined;
         for (const { left, top, right, bottom } of range.getClientRects()) {
-          if (right > left) lines.push({ text: node.textContent, color, left, top, right, bottom });
+          if (right > left)
+            lines.push({ text: node.textContent, color, background, left, top, right, bottom });
         }
       }
     }
@@ -57,7 +60,7 @@ async function behindTexts(page: Page) {
     content: `:is(${HEADER}), :is(${HEADER}) * { color: transparent !important; text-decoration: none !important; }`,
   });
   const picture = await pixels(page);
-  return lines.map(({ text, color, left, top, right, bottom }) => {
+  return lines.map(({ text, color, background, left, top, right, bottom }) => {
     const colours = new Map<string, Colour>();
     for (let y = Math.floor(top); y < Math.ceil(bottom); y++) {
       for (let x = Math.floor(left); x < Math.min(Math.ceil(right), picture.width); x++) {
@@ -65,7 +68,7 @@ async function behindTexts(page: Page) {
         colours.set(`rgb(${colour.join(", ")})`, colour);
       }
     }
-    return { text, color: parseColour(color), colours };
+    return { text, color: parseColour(color), background: background ?? DEEP, colours };
   });
 }
 
@@ -82,14 +85,14 @@ for (const path of PATHS) {
     test(`${path} has no code behind a text at ${width} pixels`, async ({ page }) => {
       await page.route(/swell-lines/, (route) => route.abort());
       await open(page, path, width);
-      for (const { text, colours } of await behindTexts(page)) {
-        expect([...colours.keys()], `behind "${text}"`).toEqual([DEEP]);
+      for (const { text, background, colours } of await behindTexts(page)) {
+        expect([...colours.keys()], `behind "${text}"`).toEqual([background]);
       }
     });
   }
 }
 
-for (const path of [...HOMES, ...BLOG]) {
+for (const path of PATHS) {
   test(`${path} shows the lines and the code on a wide window`, async ({ page }) => {
     const art = new Set<string>();
     page.on("response", (response) => {
@@ -114,11 +117,18 @@ for (const path of [...HOMES, ...BLOG]) {
   });
 }
 
-for (const path of HOMES) {
-  test(`${path} shows the code next to the portrait on a phone`, async ({ page }) => {
+for (const path of PATHS) {
+  test(`${path} shows only the code, in its small file, next to the picture on a phone`, async ({
+    page,
+  }) => {
+    const requests: string[] = [];
+    page.on("request", (request) => requests.push(request.url()));
     await open(page, path, 412);
-    const box = await page.locator(".portrait").boundingBox();
-    if (!box) throw new Error("The page has no portrait");
+    await page.waitForLoadState("networkidle");
+    const art = requests.filter((url) => url.includes("swell"));
+    expect(art.map((url) => /swell-[a-z-]+(?=\.)/.exec(url)?.[0])).toEqual(["swell-code-phone"]);
+    const box = await page.locator(".masthead img").boundingBox();
+    if (!box) throw new Error("The page has no picture");
     const picture = await pixels(page);
     const colours = new Set<string>();
     for (let y = Math.ceil(box.y); y < box.y + box.height - 1; y++) {
@@ -134,12 +144,14 @@ for (const path of HOMES) {
     for (const size of ["10px", "12px"]) {
       await open(page, path, 1280);
       await page.addStyleTag({ content: `html { font-size: ${size} }` });
-      for (const { text, colours } of await behindTexts(page)) {
-        expect([...colours.keys()], `behind "${text}" at ${size}`).toEqual([DEEP]);
+      for (const { text, background, colours } of await behindTexts(page)) {
+        expect([...colours.keys()], `behind "${text}" at ${size}`).toEqual([background]);
       }
     }
   });
+}
 
+for (const path of HOMES) {
   test(`${path} draws the art at the same scale on a very wide window`, async ({ page }) => {
     const centre = async (width: number) => {
       await open(page, path, width);
@@ -165,7 +177,7 @@ for (const path of PATHS) {
   test(`${path} keeps the art out of its markup and accessibility tree`, async ({ page }) => {
     await open(page, path, 1280);
     const pictures = page.locator(".masthead").locator("img, svg, picture, canvas, object");
-    await expect(pictures).toHaveCount(path.includes("/blog/") ? 0 : 1);
+    await expect(pictures).toHaveCount(1);
     await expect(page.locator('[src*="swell"], [href*="swell"], [style]')).toHaveCount(0);
 
     // Every name in the tree is a text of the page or the name of the portrait.
@@ -181,15 +193,5 @@ for (const path of PATHS) {
       .filter((name) => name !== undefined);
     expect(names.length).toBeGreaterThan(0);
     for (const name of names) expect(known).toContain(name.replace(/^"|"$/g, ""));
-  });
-}
-
-for (const path of BLOG) {
-  test(`${path} has no art on a phone, and does not download it`, async ({ page }) => {
-    const requests: string[] = [];
-    page.on("request", (request) => requests.push(request.url()));
-    await open(page, path, 412);
-    await page.waitForLoadState("networkidle");
-    expect(requests.filter((url) => url.includes("swell"))).toEqual([]);
   });
 }
