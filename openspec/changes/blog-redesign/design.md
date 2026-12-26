@@ -30,9 +30,11 @@ Alternatives:
 The redirect of `/blog/web-technologies/`, a category page of the previous site, still leads to `/blog/`.
 
 ### One header component
-`Masthead.astro` holds the portrait, the art and a slot for the texts. The home page, the index and the articles use it, so they cannot drift apart. The current CSS already places the art from `--width-portrait`, so a smaller portrait in the articles on phones only changes that variable. The portrait is the file that the home page uses.
+`Masthead.astro` holds the picture, the art and a slot for the texts. The home page, the index and the articles use it, so they cannot drift apart. The current CSS already places the art from `--width-portrait`, so the picture of an article, with another width, only changes that variable. The portrait is the file that the home page uses.
 
-The home page must not change: this is compared pixel by pixel.
+An article shows its cover instead of the portrait: it says what the article is about, and it is the picture that the reader has just seen in the list. It uses the WebP copies of the list. A blurred cover behind the texts was tried and rejected: nobody recognises the picture, it replaces the art, and the contrast of the texts would depend on each cover.
+
+The extraction must not change the home page: this is compared pixel by pixel. Only the lighter drawing for phones, below, changes some pixels.
 
 Tags in the header need the colours of the deep area, with a plain background so that nothing crosses their text.
 
@@ -40,6 +42,13 @@ Tags in the header need the colours of the deep area, with a plain background so
 The image goes in the side column (`--width-side`) from 40rem, and in a narrow column next to the title on a phone, with the summary and the tags below at full width. With an image as wide as the screen, each article would fill a phone screen.
 
 This also changes what is worth optimising. The suggestion of Lighthouse, asking for the image earlier, applies while the image is the largest element of the first screen. With a small image it should be a text. Measure first: add `fetchpriority="high"` to the first image only if it is still the largest element. The first three images load normally and the rest are lazy.
+
+### A drawing of the code for phones
+Measured with the new header, the largest element of the blog page on a phone is not a text but the drawing of the code, of 74 kB: it appears after 1.58 s. The introduction of the home page is longer, and hides the problem there. Asking for the drawing earlier changes nothing, because the time goes in downloading it.
+
+`scripts/header-art.ts` also writes the part that a window of up to 440 pixels shows, at 1.5 pixels for each CSS pixel. Wider windows keep the whole drawing. It costs a fifth file in `/_astro/`, with its rule in `_headers`.
+
+Alternatives: raising the limit, which would hide a real download; or a drawing at 2 pixels, sharper but over the limit (1.28 s).
 
 ### WebP copies made by hand and committed
 A script, `scripts/article-images.ts`, writes the copies next to each original in `public/blog/img/`, as `scripts/header-art.ts` does with the art. A test fails if an image of an article has no copy.
@@ -88,8 +97,7 @@ The author sees the same samples in the screenshots.
 - [The test of the keyboard focus counts one Tab press per link] → Browsers also stop at the filter and at areas that scroll. The test must expect them in their place, not ignore them.
 - [The blog and the home page share portrait and heading] → The introduction starts with the word "Blog", and the titles differ. The author checks it in the screenshots.
 - [A filtered list cannot be shared, and the filter would only see one page of a paginated list] → Accepted for now. Pagination and pages for the tags are decided together, and are in the roadmap.
-- [Tests that read the images and links of the whole article now find the portrait and the tags] → They must look at the text of the article, with the same recorded lists as today.
-- [The portrait repeats on every page] → The author decides with the screenshots.
+- [Tests that read the images and links of the whole article now find the cover and the tags] → They must look at the text of the article, with the same recorded lists as today.
 - [Browsers check the WebP files again on each visit, because they have no fingerprint] → The answer is a short 304, as with today's images.
 - [The time limit of 1.2 s could vary in CI] → It is the median of three runs with simulated throttling. If it fails without a cause in the page, stop and report instead of raising it.
 
