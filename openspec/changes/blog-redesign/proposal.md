@@ -63,6 +63,7 @@ The author chose on 2026-12-26 the filter without addresses, the heading and the
 |---|---|---|
 | Web Technologies | Tecnologías Web | The current one. It keeps the category that feed subscribers already have |
 | Cloudflare | Cloudflare | Main subject. The next article could share it |
+| CDN | CDN | Suggested by the author. The article deals with caching, page rules and the CDN of GitHub, and CDN is already one of the topics of the author on the site |
 | GitHub Pages | GitHub Pages | Main subject |
 
 The order matters: the first tag is the category that the English feed already had. Without "Web Technologies" in first place, the requirement "Blog feed" has to change.
