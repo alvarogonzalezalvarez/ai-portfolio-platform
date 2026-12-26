@@ -9,7 +9,7 @@ Every indexable page SHALL declare the Open Graph type, title, description, URL,
 - **WHEN** an indexable page is built
 - **THEN** its Open Graph title, description and URL equal its title, meta description and canonical URL, and its Twitter title and description equal the Open Graph ones
 
-#### Scenario: Article preview matches the previous site
+#### Scenario: Preview images match the previous site
 - **WHEN** an article that existed on the previous site is built
 - **THEN** its `og:image`, Twitter image and Twitter card type equal the recorded values
 
@@ -44,4 +44,4 @@ The home page and the blog index of each language SHALL have a preview picture i
 
 #### Scenario: Description of the picture
 - **WHEN** a home page or a blog index is built
-- **THEN** its `og:image:alt` and `twitter:image:alt` are equal and include the text of the title of the home page in its language, without the separator between the name and the job title
+- **THEN** its `og:image:alt` and `twitter:image:alt` are equal, and include both the text before and the text after the separator `|` in the title of the home page of its language
