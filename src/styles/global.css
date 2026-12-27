@@ -282,9 +282,14 @@ main:has(> .deep:last-child) + .site-footer::before {
 }
 
 @media (width >= 40rem) {
-  .site-footer :is(.address, .privacy) {
+  .site-footer .address {
     margin-inline-start: var(--space-page);
   }
+}
+
+/* In a line of its own, so that it does not read as part of the address. */
+.site-footer .privacy {
+  flex-basis: 100%;
 }
 
 .site-footer ul {
