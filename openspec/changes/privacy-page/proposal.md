@@ -6,7 +6,7 @@ The articles already load comments from giscus and GitHub, and the approved anal
 
 ## What Changes
 
-- **A privacy page in each language**, at `/privacy/` and `/es/privacidad/`. It says who is responsible, what the hosting, the analytics and the comments collect, who receives it, what for and on what legal basis, how long it is kept, and what rights readers have. The full texts, for the author to approve, are in `texts.md`.
+- **A privacy page in each language**, at `/privacy/` and `/es/privacidad/`. It says who is responsible, what the hosting, the analytics and the comments collect, who receives it, what for and on what legal basis, how long it is kept, and what rights readers have. The full texts, approved by the author, are in `texts.md`.
 - **A link to it in the footer of every page**, home pages included, whose footer has no link today.
 - **Links to it on the error page**, one in each language. That page has no footer, but its visits will be counted too.
 - **A check that keeps it true**: verification fails if a script of the site names a service that the page does not.
@@ -32,7 +32,9 @@ Not included: a consent banner, which the author ruled out on 2026-12-27; the an
 - **Existing tests:** the ones that expect no link in the footer of the home pages, and only two links on the error page, change to expect the new ones exactly.
 - **Dependencies:** none.
 
-## To approve by the author
+## Approved by the author
+
+The author approved the proposal and its texts on 2026-12-27.
 
 The texts state facts and make promises in the author's name. No legal assessment has been made: a lawyer has not read them, and neither the agent nor the checks can replace one.
 

@@ -1,6 +1,6 @@
 # Texts of the privacy page
 
-Draft for the author to approve. Once approved, the content files copy them word for word. The date is that of the approval.
+Approved by the author on 2026-12-27. The content files copy them word for word. The date is that of the approval.
 
 Sources, read on 2026-12-27: the [data](https://developers.cloudflare.com/speed/observatory/rum-beacon/), the [dimensions](https://developers.cloudflare.com/web-analytics/data-metrics/dimensions/) and the [FAQ](https://developers.cloudflare.com/web-analytics/faq/) of Cloudflare Web Analytics, the [privacy policy of Cloudflare](https://www.cloudflare.com/privacypolicy/), the [one of giscus](https://github.com/giscus/giscus/blob/main/PRIVACY-POLICY.md) and its script, the [one of GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement), and article 13 of the [GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj).
 
@@ -10,7 +10,7 @@ Sources, read on 2026-12-27: the [data](https://developers.cloudflare.com/speed/
 - **Description:** What data this website collects from its visitors, who receives it and what for: hosting, visit statistics and comments.
 - **Main heading:** Privacy
 - **Introduction:** This website has no accounts, forms or advertising, and sets no cookies of its own. This page explains what data is collected when you visit it, who receives it and what for.
-- **Date:** Last updated: *(date)*
+- **Date:** Last updated: 27 December 2026
 - **Link in the footer and on the error page:** Privacy
 
 ### Who is responsible
@@ -58,7 +58,7 @@ You have the right to ask for access to your data, to have it corrected or delet
 - **Description:** Qué datos recoge esta web de sus visitantes, quién los recibe y para qué: alojamiento, estadísticas de visitas y comentarios.
 - **Main heading:** Privacidad
 - **Introduction:** Esta web no tiene cuentas, formularios ni publicidad, y no usa cookies propias. Esta página explica qué datos se recogen cuando la visitas, quién los recibe y para qué.
-- **Date:** Última actualización: *(fecha)*
+- **Date:** Última actualización: 27 de diciembre de 2026
 - **Link in the footer and on the error page:** Privacidad
 
 ### Quién es el responsable
