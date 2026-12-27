@@ -60,13 +60,20 @@ for (const path of ARTICLES) {
       await page.goto(path);
       const letters = await page.locator(".prose p").evaluateAll((paragraphs) =>
         paragraphs.map((paragraph) => {
-          const { color, fontSize } = getComputedStyle(paragraph, "::first-letter");
-          const own = getComputedStyle(paragraph);
-          return { color, special: color !== own.color || fontSize !== own.fontSize };
+          const style = getComputedStyle(paragraph, "::first-letter");
+          return { color: style.color, lines: style.getPropertyValue("initial-letter") };
         }),
       );
-      expect(letters.map(({ special }) => special).indexOf(true)).toBe(0);
-      expect(letters.filter(({ special }) => special)).toHaveLength(1);
+      const [first, ...others] = letters.map(({ lines }) => lines);
+      expect(first).toBe("3");
+      expect(others.length).toBeGreaterThan(0);
+      expect(others.filter((lines) => lines !== "normal")).toEqual([]);
+      const accent = await page.evaluate(() => {
+        const probe = document.body.appendChild(document.createElement("p"));
+        probe.style.color = "var(--color-accent)";
+        return getComputedStyle(probe).color;
+      });
+      expect(letters[0]?.color).toBe(accent);
       const background = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
       const colour = parseColour(letters[0]?.color ?? "");
       expect(contrast(colour, parseColour(background))).toBeGreaterThanOrEqual(4.5);
@@ -76,10 +83,15 @@ for (const path of ARTICLES) {
   test(`${path} keeps its first word whole for a screen reader`, async ({ page }) => {
     await page.goto(path);
     const paragraph = page.locator(".prose > p").first();
-    const [word = ""] = ((await paragraph.textContent()) ?? "").trim().split(/\s/);
-    expect(word.length).toBeGreaterThan(1);
-    expect(await paragraph.ariaSnapshot()).toMatch(
-      new RegExp(`^- paragraph:(?:\\n  - text:)? "?${word} `),
-    );
+    // Several words, because the first one can also start another sentence.
+    const start = ((await paragraph.textContent()) ?? "").trim().slice(0, 20);
+    expect(start).toHaveLength(20);
+    // The tree of the browser itself, where a letter with an element of its own is a text apart.
+    const client = await page.context().newCDPSession(page);
+    const { nodes } = await client.send("Accessibility.getFullAXTree");
+    const texts = nodes
+      .filter(({ role }) => role?.value === "StaticText")
+      .map(({ name }) => String(name?.value));
+    expect(texts.filter((text) => text.trim().startsWith(start))).toHaveLength(1);
   });
 }
