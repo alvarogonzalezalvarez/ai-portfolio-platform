@@ -33,7 +33,7 @@ Headings and the capital letter of an article SHALL use a serif font, and the re
 
 #### Scenario: No third party
 - **WHEN** a page is loaded, and its reader has not got near the comments of an article
-- **THEN** every request it makes goes to the host of the page
+- **THEN** every request it makes goes to the host of the page or, only on the domain, to the analytics service
 
 #### Scenario: Fonts are used
 - **WHEN** a page has finished loading

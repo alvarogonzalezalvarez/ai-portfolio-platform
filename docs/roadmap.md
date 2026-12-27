@@ -4,10 +4,6 @@ Pending work only, in order. Remove an entry when its change is archived; Git an
 
 Steps marked **Author** are done by hand by the author, never by an agent.
 
-## Next
-
-1. **Cloudflare Web Analytics.** Approved in `openspec/changes/web-analytics/`, and is published with the privacy page or after it. Its automatic mode adds a script to the HTML at the edge, so the published files would no longer be the tested ones, and the HTTP contract would fail. Add the script in the build instead, and leave the automatic mode off.
-
 ## Later
 
 - A section on the home pages for personal projects, which the author keeps adding to.
