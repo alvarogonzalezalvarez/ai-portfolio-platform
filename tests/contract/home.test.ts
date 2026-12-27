@@ -12,6 +12,7 @@ const HOMES = [
     file: "index.html",
     recorded: homeEn,
     blog: "/blog/",
+    privacy: "/privacy/",
     headings: [
       "About Me",
       "Resume",
@@ -26,6 +27,7 @@ const HOMES = [
     file: "es/index.html",
     recorded: homeEs,
     blog: "/es/blog/",
+    privacy: "/es/privacidad/",
     headings: [
       "Sobre Mí",
       "CV",
@@ -211,7 +213,9 @@ describe.each(HOMES)("home page in $locale", (home) => {
   it("does not repeat the contact details in the footer", () => {
     const footer = root.querySelector("#footer");
     expect(footer?.text).toContain("© Copyright");
-    expect(footer?.querySelectorAll("a")).toEqual([]);
+    expect(footer?.querySelectorAll("a").map((a) => a.getAttribute("href"))).toEqual([
+      home.privacy,
+    ]);
   });
 
   it("links to every profile of its structured data, by name", () => {

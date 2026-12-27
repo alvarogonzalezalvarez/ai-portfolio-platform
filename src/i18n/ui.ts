@@ -9,6 +9,8 @@ interface UiTexts {
   mainNavLabel: string;
   homeLabel: string;
   blogLabel: string;
+  /** Name of the link to the privacy page. */
+  privacyLabel: string;
   profilesLabel: string;
   emailLabel: string;
   /** What a screen reader says of a link to another website. */
@@ -35,6 +37,7 @@ export const ui: Record<Locale, UiTexts> = {
     mainNavLabel: "Main",
     homeLabel: "Home",
     blogLabel: "Blog",
+    privacyLabel: "Privacy",
     profilesLabel: "Public profiles",
     emailLabel: "e-mail",
     newTabNotice: "Opens in a new tab",
@@ -56,6 +59,7 @@ export const ui: Record<Locale, UiTexts> = {
     mainNavLabel: "Principal",
     homeLabel: "Inicio",
     blogLabel: "Blog",
+    privacyLabel: "Privacidad",
     profilesLabel: "Perfiles públicos",
     emailLabel: "e-mail",
     newTabNotice: "Se abre en una pestaña nueva",

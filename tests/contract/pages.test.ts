@@ -239,8 +239,8 @@ describe("error page", () => {
     );
   });
 
-  it("links to both home pages", () => {
+  it("links to both home pages and both privacy pages", () => {
     const links = root.querySelectorAll("a").map((a) => a.getAttribute("href"));
-    expect(links).toEqual(["/", "/es/"]);
+    expect(links).toEqual(["/", "/privacy/", "/es/", "/es/privacidad/"]);
   });
 });

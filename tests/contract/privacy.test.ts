@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
 import { formatDate } from "../../src/domain/dates.ts";
 import type { Locale } from "../../src/domain/routes.ts";
-import { document, isNoindex, read } from "./dist.ts";
+import { document, htmlFiles, isNoindex, read } from "./dist.ts";
 import { normalize, privateData, textBlocks } from "./texts.ts";
 
 const VERSIONS = [
@@ -188,4 +188,46 @@ describe("both versions of the privacy page", () => {
     expect(en.length).toBeGreaterThan(2);
     expect(es.filter((text) => en.includes(text))).toEqual([]);
   });
+});
+
+const NAMES: Record<string, string> = { en: "Privacy", es: "Privacidad" };
+const PATHS: Record<string, string> = { en: "/privacy/", es: "/es/privacidad/" };
+
+/** The links to a privacy page inside an element, with their names. */
+function privacyLinks(element: HTMLElement) {
+  return element
+    .querySelectorAll("a[href]")
+    .filter((a) => Object.values(PATHS).includes(a.getAttribute("href") ?? ""))
+    .map((a) => ({
+      name: a.text.trim(),
+      href: a.getAttribute("href"),
+      hidden: a.closest("[hidden]") !== null,
+    }));
+}
+
+const expectedLink = (locale: string) => [
+  { name: NAMES[locale], href: PATHS[locale], hidden: false },
+];
+
+const withFooter = htmlFiles.filter((file) => document(file).querySelector("footer"));
+
+it("has a footer on every page but the error page", () => {
+  expect(withFooter).toEqual(htmlFiles.filter((file) => file !== "404.html"));
+});
+
+it.each(withFooter)("links to the privacy page from the footer of %s", (file) => {
+  const root = document(file);
+  const footer = root.querySelector("footer");
+  if (!footer) throw new Error(`${file} has no footer`);
+  const locale = root.querySelector("html")?.getAttribute("lang") ?? "";
+  expect(privacyLinks(footer)).toEqual(expectedLink(locale));
+});
+
+it("links to the privacy page of each language from the error page", () => {
+  const main = mainOf(document("404.html"));
+  const spanish = main.querySelector('section[lang="es"]');
+  if (!spanish) throw new Error("The error page has no text in Spanish");
+  expect(privacyLinks(spanish)).toEqual(expectedLink("es"));
+  spanish.remove();
+  expect(privacyLinks(main)).toEqual(expectedLink("en"));
 });

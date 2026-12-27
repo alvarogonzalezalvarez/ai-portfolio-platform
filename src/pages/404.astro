@@ -17,12 +17,18 @@ const main = ui[DEFAULT_LOCALE].notFound;
     <p>
       <a href={PAGES.home[DEFAULT_LOCALE]}>{main.homeLink}</a>
     </p>
+    <p>
+      <a href={PAGES.privacy[DEFAULT_LOCALE]}>{ui[DEFAULT_LOCALE].privacyLabel}</a>
+    </p>
     {others.map((locale) => (
       <section lang={locale}>
         <h2>{ui[locale].notFound.title}</h2>
         <p>{ui[locale].notFound.message}</p>
         <p>
           <a href={PAGES.home[locale]}>{ui[locale].notFound.homeLink}</a>
+        </p>
+        <p>
+          <a href={PAGES.privacy[locale]}>{ui[locale].privacyLabel}</a>
         </p>
       </section>
     ))}
