@@ -249,7 +249,7 @@ describe.each(articleVersions)("structured data of $file", ({ file, locale }) =>
       .map((m) => m.getAttribute("content"));
     expect(names).toEqual([personOf(file)?.["name"]]);
     expect(names[0]).toBeTruthy();
-    expect(root.querySelector("main article .masthead p")?.text).toContain(names[0]);
+    expect(root.querySelector("main article .masthead p:has(time)")?.text).toContain(names[0]);
   });
 
   it("names the author of the home page, and resolves every reference", () => {

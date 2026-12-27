@@ -4,8 +4,10 @@ import { contrast, DEEP, luminance, parseColour } from "./colours.ts";
 import { ALL_PAGES } from "./pages.ts";
 
 const SCHEMES = ["light", "dark"] as const;
-/** The text of a page: a paragraph outside its header, and without code, which has its own font. */
-const PARAGRAPH = "main p:not(.masthead *):not(:has(code))";
+/** The first paragraph of an article, whose first letter has the font of the headings. */
+const OPENING = ".prose > p:first-child";
+/** The text of a page: a paragraph outside its header, and without a part in another font. */
+const PARAGRAPH = `main p:not(.masthead *):not(:has(code)):not(${OPENING})`;
 /** What the Tab key stops at: links, the chosen option of a filter, and areas that scroll. */
 const FOCUSABLE = 'a[href], input:checked, [tabindex="0"]';
 const HOMES = LOCALES.map((locale) => PAGES.home[locale]);
@@ -79,6 +81,10 @@ for (const { path } of ALL_PAGES) {
     expect(heading).toEqual([{ familyName: "Newsreader 16pt", isCustomFont: true }]);
     const paragraphs = await fontsOf(page, PARAGRAPH);
     expect(paragraphs).toEqual([{ familyName: "Inter", isCustomFont: true }]);
+    if ((await page.locator(OPENING).count()) > 0) {
+      const opening = await fontsOf(page, OPENING);
+      for (const font of [...heading, ...paragraphs]) expect(opening).toContainEqual(font);
+    }
   });
 
   test(`${path} shows its texts without the font files`, async ({ page }) => {

@@ -398,6 +398,8 @@ article > .masthead {
 
   article > .masthead {
     --width-portrait: 17rem;
+
+    grid-template-rows: repeat(4, auto);
   }
 
   .masthead > *,
@@ -416,6 +418,11 @@ article > .masthead {
   .masthead > img {
     grid-area: 1 / 2 / 4 / 3;
     align-self: center;
+  }
+
+  /* An article has four texts in its header. */
+  article > .masthead > img {
+    grid-row: 1 / 5;
   }
 
   /* The drawing has its centre 424 pixels left of the centre of the portrait. */
@@ -770,6 +777,19 @@ article > .masthead {
 
 .reading.ruled {
   padding-inline-end: max(var(--space-page), 50% - var(--width-text) / 2);
+}
+
+/* A capital letter of three lines starts the text. A browser that cannot draw it leaves the letter
+   as it is. */
+@supports (initial-letter: 3) or (-webkit-initial-letter: 3) {
+  .prose > p:first-child::first-letter {
+    -webkit-initial-letter: 3;
+    initial-letter: 3;
+    margin-inline-end: var(--space-small);
+    color: var(--color-accent);
+    font-family: var(--font-heading);
+    font-weight: 500;
+  }
 }
 
 .prose h2 {

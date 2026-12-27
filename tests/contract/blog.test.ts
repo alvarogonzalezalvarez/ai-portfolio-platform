@@ -67,10 +67,11 @@ const articleOf = (path: string): HTMLElement => {
   if (!element) throw new Error(`${path} has no article`);
   return element;
 };
-/** An article without the cover and the tags of its header, which the previous one lacked. */
+/** An article without the cover, introduction and tags of its header, which the previous one lacked. */
 const textOf = (path: string): HTMLElement => {
   const element = articleOf(path);
-  for (const added of element.querySelectorAll(".masthead :is(.cover, .tags)")) added.remove();
+  for (const added of element.querySelectorAll(".masthead :is(.cover, .lead, .tags)"))
+    added.remove();
   return element;
 };
 const attributes = (root: HTMLElement, selector: string, name: string) =>
@@ -164,6 +165,15 @@ describe.each(LANGUAGES)("blog in $locale", (language) => {
           entry?.querySelector("img")?.getAttribute(name),
         );
       }
+    });
+
+    it("has the summary that the article shows as its introduction", () => {
+      const shown = own.querySelectorAll("main article .lead");
+      expect(shown.map((introduction) => introduction.text)).toEqual([description(path)]);
+      expect(entry?.querySelector(".summary")?.text).toBe(description(path));
+      const header = own.querySelector("main article .masthead")?.querySelectorAll("h1, p") ?? [];
+      expect(header.map((element) => element.rawTagName)).toEqual(["h1", "p", "p"]);
+      expect(header[1]?.text).toBe(description(path));
     });
 
     it("has the tags that the article shows in its header", () => {

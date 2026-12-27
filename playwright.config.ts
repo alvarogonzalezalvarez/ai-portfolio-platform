@@ -22,7 +22,13 @@ export default defineConfig({
     // These set the width and the colour scheme that each scenario needs.
     {
       name: "design",
-      testMatch: ["art.spec.ts", "blog.spec.ts", "design.spec.ts", "layout.spec.ts"],
+      testMatch: [
+        "art.spec.ts",
+        "blog.spec.ts",
+        "capital.spec.ts",
+        "design.spec.ts",
+        "layout.spec.ts",
+      ],
       use: desktop,
     },
     {
