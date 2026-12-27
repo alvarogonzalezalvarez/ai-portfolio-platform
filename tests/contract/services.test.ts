@@ -15,14 +15,21 @@ function scripts(): string[] {
       .querySelectorAll("script")
       // Structured data is not run: its addresses are not contacted.
       .filter((script) => !script.getAttribute("type")?.includes("json"))
-      .map((script) => `${script.getAttribute("src") ?? ""}\n${script.rawText}`),
+      .map((script) => {
+        const src = script.getAttribute("src");
+        // Resolved as a browser does, so that `//host/file.js` gets its scheme.
+        return `${src ? new URL(src, SITE_ORIGIN).href : ""}\n${script.rawText}`;
+      }),
   );
   return [...inPages, ...globSync("**/*.{js,mjs}", { cwd: DIST }).map(read)];
 }
 
 function hostsIn(code: string[]): string[] {
-  const addresses = code.flatMap((one) => one.match(/https:\/\/[^\s"'`\\/?#<>)]+/g) ?? []);
-  const hosts = addresses.map((address) => new URL(address).host);
+  // With a scheme, or right after a quote without one, so that a comment does not count.
+  const address = /(?:\b(?:https?|wss?):|(?<=["'`]))\/\/[^\s"'`\\/?#<>)]+/g;
+  const hosts = code
+    .flatMap((one) => one.match(address) ?? [])
+    .map((found) => new URL(found, SITE_ORIGIN).host);
   return [...new Set(hosts)].filter((host) => host !== new URL(SITE_ORIGIN).host);
 }
 
@@ -46,6 +53,14 @@ describe("services that the scripts contact", () => {
   it("include no unknown host, which is named if there is one", () => {
     const code = [...scripts(), 'fetch("https://tracker.example/collect")'];
     expect(unnamed(code, texts())).toEqual(["Unknown host in a script: tracker.example"]);
+  });
+
+  it.each([
+    's.src="//tracker.example/x.js"',
+    'fetch("http://tracker.example/")',
+    'new WebSocket("wss://tracker.example")',
+  ])("include the host of %s", (line) => {
+    expect(hostsIn([line])).toEqual(["tracker.example"]);
   });
 
   it("must be named in both languages", () => {
