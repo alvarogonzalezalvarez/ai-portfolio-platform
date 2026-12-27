@@ -7,7 +7,8 @@ The header of an article has its title, date and tags, but not what the article 
 ## What Changes
 
 - **Introduction in every article:** the description of the article appears in its header, below the title and above the date, in both languages. It looks like the introduction of the home and blog pages: larger than the text of the article, and not in italics.
-- **Markdown versions:** they get the same paragraph, because they have all the content of their page.
+- **Capital letter:** the text of every article starts with a large letter, three lines high, in the serif font of the headings and the accent colour. It marks where the reading starts, now that the header is taller.
+- **Markdown versions:** they get the paragraph of the introduction, because they have all the content of their page.
 
 Not included: new texts, a separate field for the introduction, and changes to the blog list, the feeds or the metadata.
 
@@ -19,7 +20,8 @@ None.
 
 ### Modified Capabilities
 
-- `blog`: a new requirement, "Introduction of an article". No existing requirement changes.
+- `blog`: a new requirement, "Introduction of an article". 
+- `visual-design`: a new requirement, "Capital letter of an article", and "Own fonts" allows the serif font in that letter.
 
 ## Impact
 
@@ -37,8 +39,11 @@ None.
 - **Code:** `src/views/Article.astro`, `src/styles/global.css`, and the tests of the article header.
 - **Dependencies and decision records:** none.
 
-## Needs the approval of the author
+## Approved by the author
+
+The author approved the first three points on 2026-12-27, and then asked for the capital letter if it seemed a good idea.
 
 1. **The 2016 article gets it too**, with its current description: "Combine Github Pages, Cloudflare and Google Domains in a perfect way: SSL, Caching, Naked Custom Domains and Email Forwarding for free!", and its Spanish version. This adds a paragraph that the previous site did not show, as the cover and the tags did.
 2. **One text for both uses.** The introduction is always the description of the search result, so it keeps the limit of 160 characters. A longer introduction would need a field of its own.
 3. **No italics.** The text takes four lines on a phone, where italics are harder to read, and the other two introductions of the site do not use them.
+4. **Capital letter in every article**, also in the one of 2016. Its size, font and colour are the choice of the agent, for the author to see on the preview.
