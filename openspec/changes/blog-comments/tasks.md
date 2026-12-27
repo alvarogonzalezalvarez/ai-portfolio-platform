@@ -8,7 +8,7 @@
 ## 2. Section
 
 - [x] 2.1 Add the contract tests of "Comments section", "One thread for each article" and the static part of "Without JavaScript". Check: they fail before 2.2.
-- [ ] 2.2 Add `Comments.astro` with its texts in `src/i18n/ui.ts`, its styles and the `giscus:backlink` element, and use it in `Article.astro`. Check: those tests pass, and the Markdown versions and feeds are the same as in a build of `main`.
+- [x] 2.2 Add `Comments.astro` with its texts in `src/i18n/ui.ts`, its styles and the `giscus:backlink` element, and use it in `Article.astro`. Check: those tests pass, and the Markdown versions and feeds are the same as in a build of `main`.
 
 ## 3. Loading
 
