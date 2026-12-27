@@ -6,6 +6,7 @@ import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { getAuthor, getHomeTexts, getProjects, getResume } from "../content.ts";
 import { profilePageGraph, serializeJsonLd } from "../domain/jsonld.ts";
+import { linkAttributes } from "../domain/links.ts";
 import { AUTHOR_PREVIEW } from "../domain/preview.ts";
 import { PAGES, pageUrl, type Locale } from "../domain/routes.ts";
 import { ui } from "../i18n/ui.ts";
@@ -142,7 +143,7 @@ const seo = {
       <ul class="projects area-content">
         {projects.map((project) => (
           <li class="panel">
-            <a href={project.url}>
+            <a href={project.url} {...linkAttributes(project.url)}>
               <img
                 src={project.image.src}
                 alt={project.name}

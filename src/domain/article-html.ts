@@ -1,5 +1,6 @@
 import { parse, type HTMLElement } from "node-html-parser";
 import { textCopy } from "./images.ts";
+import { linkAttributes } from "./links.ts";
 import { escapeXml } from "./feed.ts";
 
 /** Names of the areas that scroll, in the language of the article. */
@@ -31,14 +32,19 @@ function required(what: string, text: string | undefined): string {
 }
 
 /**
- * Prepares the HTML of an article for its page: its images get their lighter copy, and its
- * tables, code and diagrams can scroll on their own. The feed keeps the HTML as it was. A table
- * or a diagram without its caption, or a diagram without its alternative text, is an error.
+ * Prepares the HTML of an article for its page: its images get their lighter copy, its links to
+ * other websites open in a new tab, and its tables, code and diagrams can scroll on their own.
+ * The feed keeps the HTML as it was. A table or a diagram without its caption, or a diagram
+ * without its alternative text, is an error.
  */
 export function completeArticle(html: string, labels: AreaLabels): string {
   const root = parse(html, { comment: true });
   const images = root.querySelectorAll("img");
   for (const image of images) offerCopy(image);
+  for (const link of root.querySelectorAll("a[href]")) {
+    const added = linkAttributes(link.getAttribute("href") ?? "");
+    for (const [name, value] of Object.entries(added)) link.setAttribute(name, value);
+  }
   for (const table of root.querySelectorAll("table")) {
     const caption = required("A table has no caption", table.querySelector("caption")?.text);
     table.replaceWith(scrollArea(table.outerHTML, `${labels.table}: ${caption}`));

@@ -1,5 +1,6 @@
 ---
 import { getAuthor } from "../content.ts";
+import { linkAttributes } from "../domain/links.ts";
 import type { Locale } from "../domain/routes.ts";
 import { ui } from "../i18n/ui.ts";
 
@@ -25,7 +26,7 @@ const links = profiles.map((href) => {
 <ul class="inline profiles" aria-label={ui[locale].profilesLabel}>
   {links.map(({ href, name }) => (
     <li>
-      <a class={name.toLowerCase()} href={href}>
+      <a class={name.toLowerCase()} href={href} {...linkAttributes(href)}>
         {name}
       </a>
     </li>

@@ -29,6 +29,7 @@ export default defineConfig({
         "comments.spec.ts",
         "design.spec.ts",
         "layout.spec.ts",
+        "links.spec.ts",
       ],
       use: desktop,
     },

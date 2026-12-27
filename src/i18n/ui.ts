@@ -11,6 +11,8 @@ interface UiTexts {
   blogLabel: string;
   profilesLabel: string;
   emailLabel: string;
+  /** What a screen reader says of a link to another website. */
+  newTabNotice: string;
   /** What each area of an article that can scroll has inside. */
   areas: AreaLabels;
   comments: {
@@ -35,6 +37,7 @@ export const ui: Record<Locale, UiTexts> = {
     blogLabel: "Blog",
     profilesLabel: "Public profiles",
     emailLabel: "e-mail",
+    newTabNotice: "Opens in a new tab",
     areas: { table: "Table", code: "Code", diagram: "Diagram" },
     comments: {
       title: "Comments",
@@ -55,6 +58,7 @@ export const ui: Record<Locale, UiTexts> = {
     blogLabel: "Blog",
     profilesLabel: "Perfiles públicos",
     emailLabel: "e-mail",
+    newTabNotice: "Se abre en una pestaña nueva",
     areas: { table: "Tabla", code: "Código", diagram: "Diagrama" },
     comments: {
       title: "Comentarios",

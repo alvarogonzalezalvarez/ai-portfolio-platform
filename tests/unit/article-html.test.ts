@@ -76,6 +76,24 @@ describe("areas that scroll", () => {
   });
 });
 
+describe("links", () => {
+  const newTab = 'target="_blank" aria-describedby="new-tab-notice"';
+
+  it("opens a link to another website in a new tab, with its address as it was", () => {
+    expect(complete('<p><a href="https://example.com/?a=1&amp;b=2" title="T">x</a></p>')).toBe(
+      `<p><a href="https://example.com/?a=1&amp;b=2" title="T" ${newTab}>x</a></p>`,
+    );
+  });
+
+  it.each(["/blog/", "#a", "mailto:someone@example.com"])(
+    "leaves a link to %s as it is",
+    (href) => {
+      const link = `<a href="${href}">x</a>`;
+      expect(complete(link)).toBe(link);
+    },
+  );
+});
+
 it("leaves everything else as it was", () => {
   const html =
     '<h2 id="a">A &amp; B</h2>\n<p>It’s <code>a &lt; b</code><br>\n<a href="/x?a=1&amp;b=2">x</a></p>\n<!-- c -->\n<ul>\n<li>1</li>\n</ul>';
