@@ -18,9 +18,9 @@
 
 ## 4. Integration
 
-- [ ] 4.1 Load the real comments of one article locally in each language, without writing any. Check: screenshots at 412 and 1280 pixels, light and dark, show them with a background that matches the page, and the author has their paths.
+- [x] 4.1 Load the real comments of one article locally in each language, without writing any. Check: screenshots at 412 and 1280 pixels, light and dark, show them with a background that matches the page, and the author has their paths.
 - [x] 4.2 Set ADR 0003 to `accepted`, with the date of the approval. Check: its front matter says so.
-- [ ] 4.3 Run `pnpm verify`, `pnpm test:container`, `pnpm test:worker`, `pnpm test:browser` and `pnpm test:lighthouse`. Check: all pass with the current minimums.
+- [x] 4.3 Run `pnpm verify`, `pnpm test:container`, `pnpm test:worker`, `pnpm test:browser` and `pnpm test:lighthouse`. Check: all pass with the current minimums.
 
 ## Workflow follow-up
 
