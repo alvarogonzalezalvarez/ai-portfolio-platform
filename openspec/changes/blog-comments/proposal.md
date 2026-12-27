@@ -11,7 +11,7 @@ A reader of an article has no way to answer it on the site, ask about it or corr
 - **Loaded only near the comments:** until the reader is within one window height of the section, the page makes no request to another site. A reader who comes back from signing in is the exception, because giscus returns the session in the URL and it has to be stored and removed from there at once.
 - **Without JavaScript, or if giscus fails,** the section still says where the comments are and links to them on GitHub. The article does not change.
 - **First script of the site:** a small one of our own on the article pages, which loads the one of giscus. No other page gets a script.
-- **ADR 0003**, on using giscus and running its script. It is `proposed` until this change is approved.
+- **ADR 0003**, on using giscus and running its script. It was accepted with this change.
 
 Not included: comments in the feeds, the Markdown versions, the structured data or the blog list; a count of comments; a theme of our own for giscus; a list of allowed origins (`giscus.json`); a privacy page.
 
@@ -34,10 +34,12 @@ Not included: comments in the feeds, the Markdown versions, the structured data 
 - **Existing test:** "ships no client-side JavaScript" in `tests/contract/html.test.ts` has to allow the one script of the articles. It stays as strict for every other page.
 - **Dependencies:** none in `package.json`. The site starts to depend on a free external service.
 
-## For the author to approve
+## Approved by the author
 
-1. **Repository:** the comments go to this one, `alvarogonzalezalvarez/ai-portfolio-platform`. It is public, which giscus needs. The alternative is a separate repository only for comments.
-2. **Loading on its own near the end**, as the roadmap says, and not after pressing a button. The button would send nothing to giscus without an action of the reader, at the cost of fewer comments. No legal assessment of either has been made: if you want the more cautious one for visitors from the EU, choose the button now, because it changes the specs.
+The author approved the proposal on 2026-12-27, and chose the automatic loading of point 2.
+
+1. **Repository:** the comments go to this one, `alvarogonzalezalvarez/ai-portfolio-platform`. It is public, which giscus needs. The alternative was a separate repository only for comments.
+2. **Loading on its own near the end**, as the roadmap says, and not after pressing a button. The button would have sent nothing to giscus without an action of the reader, at the cost of fewer comments. No legal assessment of either has been made.
 3. **Texts of the section:**
    - "Comments" / "Comentarios"
    - "Comments are stored in GitHub Discussions, so you need a GitHub account to write one." / "Los comentarios se guardan en GitHub Discussions, así que para escribir uno necesitas una cuenta de GitHub."
