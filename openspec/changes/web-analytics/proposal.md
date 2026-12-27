@@ -11,7 +11,7 @@ The author does not know how many people visit the site, which pages they read o
 - **Only on `alvarogonzalezalvarez.com`.** The same files on the preview, in the local container or on `localhost` contact nobody, so tests and reviews do not count as visits.
 - **After the page has loaded**, so that it does not delay any content.
 - **One visit for each page opened.** By default the script of Cloudflare also counts each jump to a section, such as "About" on the home page. That is turned off.
-- **Not when a reader returns from signing in to the comments.** The address then holds the session of the reader for giscus, and the script of Cloudflare sends the whole address.
+- **Not when a reader returns from signing in to the comments.** The address then holds the session of the reader for giscus, which the script of Cloudflare can read. The version of 2026-12-28 leaves the query out of what it sends, but no version can be fixed.
 - **First script on the pages that are not articles**: a small one of our own, which loads the one of Cloudflare. Every page is still complete without JavaScript.
 - **ADR 0004**, on using this service and running its script. ADR 0003 asks for a separate decision for each third-party script. It is accepted with this change.
 

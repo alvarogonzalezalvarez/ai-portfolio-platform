@@ -8,7 +8,7 @@ Read on 2026-12-27 in the documentation of Cloudflare and in the published `beac
 
 - It is installed by hand as a `type="module"` script with its settings, in JSON, in `data-cf-beacon`. If `document.currentScript` is empty, it looks for the element with that attribute, so it can be added by another script.
 - Without a version set by Cloudflare's automatic mode, it reports to `https://cloudflareinsights.com/cdn-cgi/rum`.
-- It reports `document.location.href` whole, with its query. Cloudflare says that it does not log the query, but it does receive it.
+- It reads `document.location.href`, and removes the query and the fragment from the addresses that it reports (read on 2026-12-28; the first reading was wrong). Its version cannot be fixed, so this may change.
 - Unless the setting `spa` is `false`, it listens to the Navigation API and reports each change of address inside the page as a new view, links to `#sections` included. The documentation describes this behaviour for single-page applications but not the setting, which was read in the code.
 - Cloudflare does not support pinning its integrity, because the address has no version.
 - The endpoint accepted a preflight request from `http://127.0.0.1` too, so the token alone is no proof that local visits are left out.
