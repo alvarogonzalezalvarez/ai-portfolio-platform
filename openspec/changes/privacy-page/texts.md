@@ -48,9 +48,9 @@ Cloudflare and GitHub are companies from the United States and may process data 
 
 ### Your rights
 
-You can ask me for access to your data, to correct it, to delete it, to limit its use or to receive a copy of it, and you can object to its use. Write to the address above. I cannot link the statistics to you, so I may not be able to find your data in them. You can edit or delete your comments yourself on GitHub.
+I keep no IP address and nothing else about your visits that tells me who you are, so I cannot find anything of yours in the statistics. You can edit or delete your comments on GitHub, or ask me to delete them. For the data of your GitHub account, ask GitHub.
 
-If you think that your data has not been handled properly, you can complain to the [Spanish Data Protection Agency](https://www.aepd.es/).
+You have the right to ask for access to your data, to have it corrected or deleted, to limit its use and to object to it. If you write to the address above, I will do what is in my hands. You also have the right to lodge a complaint with the data protection authority.
 
 ## Spanish
 
@@ -96,6 +96,6 @@ Cloudflare y GitHub son empresas de Estados Unidos y pueden tratar datos allí. 
 
 ### Tus derechos
 
-Puedes pedirme acceso a tus datos, su rectificación, su supresión, la limitación de su uso o una copia de ellos, y puedes oponerte a que se usen. Escribe a la dirección de arriba. No puedo relacionar las estadísticas contigo, así que es posible que no pueda encontrar en ellas tus datos. Tus comentarios puedes editarlos o borrarlos tú mismo en GitHub.
+No guardo tu dirección IP ni nada más sobre tus visitas que me permita saber quién eres, así que no puedo encontrar nada tuyo en las estadísticas. Tus comentarios puedes editarlos o borrarlos en GitHub, o pedirme que los borre. Para los datos de tu cuenta de GitHub, dirígete a GitHub.
 
-Si crees que tus datos no se han tratado bien, puedes reclamar ante la [Agencia Española de Protección de Datos](https://www.aepd.es/).
+Tienes derecho a pedir el acceso a tus datos, su rectificación, su supresión y la limitación de su uso, y a oponerte a él. Si escribes a la dirección de arriba, haré lo que esté en mi mano. También tienes derecho a presentar una reclamación ante la autoridad de protección de datos.
