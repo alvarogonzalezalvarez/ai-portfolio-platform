@@ -20,7 +20,8 @@ La web está alojada en Cloudflare. Para enviarte una página, Cloudflare recibe
 Uso Cloudflare Web Analytics para saber cuántas visitas tiene la web, qué páginas se leen y cuánto tardan en cargar. Cuando abres una página, un script de Cloudflare le envía:
 
 - la dirección de la página y la de la página de la que vienes;
-- cuánto ha tardado la página en cargar y en responder.
+- cuánto ha tardado la página en cargar y en responder;
+- otras medidas técnicas, como cuándo se dibuja el contenido, cuánto se desplaza, cuánto tarda en reaccionar y cuánta memoria usa, y un identificador de esa carga de la página.
 
 Cloudflare añade el país, el navegador, el sistema operativo y el tipo de dispositivo, que deduce de la petición. Según Cloudflare, el script no guarda nada en tu dispositivo ni lee cookies, y tu dirección IP, que llega con la petición, se descarta sin guardarse.
 

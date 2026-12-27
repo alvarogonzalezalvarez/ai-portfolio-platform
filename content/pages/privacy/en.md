@@ -20,7 +20,8 @@ The website is hosted by Cloudflare. To send you a page, Cloudflare receives you
 I use Cloudflare Web Analytics to know how many visits the website has, which pages are read and how fast they load. When you open a page, a script from Cloudflare sends it:
 
 - the address of the page, and of the page you came from;
-- how long the page took to load and to respond.
+- how long the page took to load and to respond;
+- other technical measurements, such as when the content is painted, how much it shifts, how long it takes to react and how much memory it uses, and an identifier of that page load.
 
 Cloudflare adds the country, the browser, the operating system and the type of device, which it works out from the request. According to Cloudflare, the script stores nothing on your device and reads no cookies, and your IP address, which arrives with the request, is discarded without being stored.
 
