@@ -12,7 +12,7 @@ The articles already load comments from giscus and GitHub, and the approved anal
 - **A check that keeps it true**: verification fails if a script of the site names a service that the page does not.
 - Like every other page, it is in the sitemap and in `llms.txt`, has a Markdown version, and can be indexed.
 
-Not included: a consent banner, which the author ruled out on 2026-12-27; the analytics, which are the change `web-analytics`; a notice next to the comments; a legal notice (*aviso legal*); and any change to how the comments load.
+Not included: a consent banner, which the author ruled out on 2026-12-27; the analytics, which are the change `web-analytics`; a notice next to the comments; a section on the emails that people send to the author, who already know what they send; a legal notice (*aviso legal*); and any change to how the comments load.
 
 ## Capabilities
 
@@ -44,10 +44,6 @@ The texts state facts and make promises in the author's name. No legal assessmen
 6. **Hosting is included**, although the roadmap names only the analytics and the comments. Cloudflare receives the IP address of every visitor to serve the page, and leaving it out would make the page incomplete.
 7. **Addresses:** `/privacy/` and `/es/privacidad/`. Changing them later needs a 301.
 8. **The error page links to it too**, which the roadmap does not ask for.
-
-### Questions
-
-- **Emails.** The page does not say what happens to the messages that people send to the contact address, because it depends on facts that only the author knows: which provider keeps them and for how long. Should it have a section on that? If so, the author gives those facts. If there is no answer, it is left out.
 
 ## Publishing
 
