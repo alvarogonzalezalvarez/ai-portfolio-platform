@@ -40,7 +40,7 @@ Not included: custom events, clicks or downloads; a consent banner; a privacy pa
 ## To approve
 
 1. **ADR 0004**, and therefore a third-party script on every page of the domain.
-2. **Visitors from the European Union are counted too.** Cloudflare offers to leave them out, but its documentation describes that only for the automatic mode. Most readers of a site in Spanish may be there.
+2. **Visitors from the European Union are counted too.** Approved by the author on 2026-12-27: they are the ones of most interest. Until then the automatic mode was on and left them out.
 3. **No consent banner and no privacy page.** No legal assessment has been made. The proposal relies only on what Cloudflare says about cookies, storage and IP addresses. If you want a notice, tell me before approving, because it needs texts of yours.
 4. **The error page is counted**, which shows the broken addresses that people reach.
 5. **Assumption:** the site in Web Analytics is created for the hostname `alvarogonzalezalvarez.com`.
@@ -49,4 +49,4 @@ Not included: custom events, clicks or downloads; a consent banner; a privacy pa
 
 1. In the Cloudflare dashboard, open Web Analytics and add `alvarogonzalezalvarez.com`, or open it if it is already there: Cloudflare says that it enables the automatic mode by default on free domains.
 2. In "Manage site", choose **Enable with JS Snippet installation**, not "Enable" or "Enable, excluding visitor data in the EU", which are automatic modes.
-3. Give the agent the token of the snippet. It is not a secret: every visitor receives it in the page.
+3. Give the agent the token of the snippet. It is not a secret: every visitor receives it in the page. Given on 2026-12-27: `f6166ada5fb94d1481fc3812a7d763af`.
