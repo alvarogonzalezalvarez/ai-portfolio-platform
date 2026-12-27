@@ -3,7 +3,8 @@
 ## 1. Settings
 
 - [ ] 1.1 Confirm that the author has given the token and has set "Enable with JS Snippet installation". Check: the token is in the conversation or the change; if not, stop and ask for it.
-- [ ] 1.2 Add `src/domain/analytics.ts` with the address of the beacon and its settings. Check: a unit test proves that the settings are JSON with the token and `spa` set to `false`.
+- [ ] 1.2 Confirm that the privacy page is in `main`, or in this branch, and that it covers the analytics. Check: the built page names Cloudflare Web Analytics in both languages; if not, stop and tell the author.
+- [ ] 1.3 Add `src/domain/analytics.ts` with the address of the beacon and its settings. Check: a unit test proves that the settings are JSON with the token and `spa` set to `false`.
 
 ## 2. Script
 
