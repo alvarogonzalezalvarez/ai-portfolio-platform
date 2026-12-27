@@ -2,7 +2,7 @@
 
 ## 1. Texts
 
-- [ ] 1.1 Confirm that the author has approved `texts.md` and has answered the question on emails in `proposal.md`, or left it out. Check: the approval and its date are in `proposal.md`; if not, stop and ask.
+- [ ] 1.1 Confirm that the author has approved `texts.md`. Check: the approval and its date are in `proposal.md`; if not, stop and ask.
 - [ ] 1.2 Read again the sources of `texts.md`. Check: every sentence on Cloudflare, giscus and GitHub still agrees with them; if one does not, stop and tell the author.
 
 ## 2. Page
