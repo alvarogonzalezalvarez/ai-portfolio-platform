@@ -11,8 +11,8 @@ export const PAGES = {
   home: { en: "/", es: "/es/" },
   blog: { en: "/blog/", es: "/es/blog/" },
   repository: {
-    en: "/blog/building-a-website-with-ai-agents-and-spec-driven-development/",
-    es: "/es/blog/crear-una-web-con-agentes-de-ia-y-spec-driven-development/",
+    en: "/blog/governing-ai-agents-with-spec-driven-development/",
+    es: "/es/blog/gobernar-agentes-de-ia-con-spec-driven-development/",
   },
   "epic-win": {
     en: "/blog/github-pages-cloudflare-and-google-domains-epic-win/",

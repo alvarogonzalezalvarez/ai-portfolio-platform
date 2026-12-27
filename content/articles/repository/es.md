@@ -1,6 +1,6 @@
 ---
-title: "Crear una web con agentes de IA y Spec-Driven Development"
-description: "Cómo construí esta web con agentes de IA: specs aprobadas antes del código, comprobaciones automáticas y un revisor con el contexto limpio."
+title: "Gobernar agentes de IA con SDD: así construí esta web"
+description: "Spec-Driven Development en un proyecto real: specs aprobadas antes del código, comprobaciones automáticas y un revisor con el contexto limpio."
 published: "2026-12-27T00:00:00Z"
 tags: ["ai-agents", "spec-driven-development", "web-technologies", "cloudflare"]
 image:
@@ -38,7 +38,7 @@ Elegí Astro porque esta web es contenido, y Astro parte de ahí: una respuesta 
 
 <h2 id="primero-la-especificacion">Primero, la especificación</h2>
 
-Lo que le pides a un agente en un chat desaparece con el chat. La sesión siguiente no sabe qué decisión se tomó ni por qué, y es por este motivo que una funcionalidad de cierto tamaño empieza como una propuesta escrita en el repositorio, y el código llega después de que yo la apruebe y solicite su implementación. Es lo que se conoce como Spec-Driven Development.
+Lo que le pides a un agente en un chat desaparece con el chat. La sesión siguiente no sabe qué decisión se tomó ni por qué, y es por este motivo que una funcionalidad de cierto tamaño empieza como una propuesta escrita en el repositorio, y el código llega después de que yo la apruebe y solicite su implementación. Es lo que se conoce como Spec-Driven Development (SDD).
 
 Para este caso concreto uso [OpenSpec](https://github.com/Fission-AI/OpenSpec), que consta de dos partes bien diferenciadas: la carpeta `openspec/specs/` es el contrato (lo que la web hace hoy), y la carpeta `openspec/changes/` guarda las propuestas (lo que alguien quiere que haga). Cuando un cambio se termina, se archiva, y sus especificaciones pasan a formar parte del contrato.
 
@@ -71,9 +71,9 @@ Este test se encuentra en [los tests HTTP](https://github.com/alvarogonzalezalva
 
 El tercer paso puede parecer contraproducente: el cambio lo implementa una sesión nueva; lee la propuesta y los ficheros que necesita, y no sabe nada de la conversación que llevó hasta ahí. Eso precisamente la convierte también en una comprobación: si la propuesta depende de algo que solo se dijo en el chat, la sesión nueva no lo tiene. Lo que no está escrito, se pierde.
 
-<h2 id="lo-que-decide-una-persona">Lo que solo decide una persona</h2>
+<h2 id="lo-que-decide-una-persona">Lo que decide una persona</h2>
 
-Hay cinco puntos en los que el agente tiene que pedir mi intervención. Están en [el registro de decisión del flujo de trabajo](https://github.com/alvarogonzalezalvarez/ai-portfolio-platform/blob/9b835c9dc974d474d4b276cd8470335b8aaaca8a/docs/adr/0002-spec-driven-workflow-with-openspec.md), y no todos son igual de sólidos:
+Hay cinco puntos en los que el agente tiene que pedir mi intervención (*human gates*). Están en [el registro de decisión del flujo de trabajo](https://github.com/alvarogonzalezalvarez/ai-portfolio-platform/blob/9b835c9dc974d474d4b276cd8470335b8aaaca8a/docs/adr/0002-spec-driven-workflow-with-openspec.md), y no todos son igual de sólidos:
 
 <table>
 <caption>Los cinco puntos de control y qué sostiene cada uno</caption>
@@ -161,7 +161,7 @@ Es el final del job `production` de [`ci.yml`](https://github.com/alvarogonzalez
 
 <h2 id="lo-que-detecto">Lo que detectó y lo que no</h2>
 
-Listo a continuación como ejemplo cinco casos que me encontré durante el desarrollo; fíjate en que, en tres de ellos, el problema eran las propias comprobaciones.
+A continuación repaso cinco casos que me encontré durante el desarrollo; fíjate en que, en tres de ellos, el problema eran las propias comprobaciones.
 
 <h3 id="confianza-tras-una-prueba">1. Una herramienta nueva, de fiar tras una prueba</h3>
 
@@ -187,13 +187,13 @@ Los casos 2, 3 y 4 tienen algo en común: una comprobación podía estar en verd
 
 <h2 id="lo-que-cuesta">Lo que cuesta</h2>
 
-De los 141 commits que había al escribir este artículo, 79 son documentación: especificaciones, planes y decisiones. Más de la mitad del historial no es código.
+De los [141 commits que había al escribir este artículo](https://github.com/alvarogonzalezalvarez/ai-portfolio-platform/commits/9b835c9dc974d474d4b276cd8470335b8aaaca8a), 79 son documentación (los que empiezan por `docs`): especificaciones, planes y decisiones. Más de la mitad del historial no es código.
 
 Y esto no es poca cosa, sobre todo teniendo en cuenta que no todos los cambios recorren el camino entero: un fix que restablece lo que el contrato ya dice, un cambio de herramientas o una corrección en un texto no necesitan especificación, y algunos ajustes pequeños del diseño tampoco tuvieron propuesta (el agente cambió directamente el contrato en el commit anterior al de la implementación). Aun así, algunos cambios tienen más documentación que código. Esto, para un prototipo de usar y tirar o para una prueba de concepto, no compensa; ahí no lo usaría.
 
 <h2 id="que-puedes-aprovechar">Qué se puede aprovechar</h2>
 
-Aunque durante toda la implementación he ido trabajando con Claude Code, con los modelos Opus y Sonnet concretamente, el esqueleto de la aplicación y la arquitectura que he diseñado no dependen de ellos, y en cualquier momento durante el mantenimiento y evolución de este sitio podría cambiar a cualquier otra herramienta o familia de agentes si así lo decidiese, sin necesidad de hacer ningún cambio. Dicho de otra forma, la aplicación es totalmente agnóstica a la herramienta (tool-agnostic).
+Aunque durante toda la implementación he ido trabajando con Claude Code, con los modelos Opus 5.6 y Sonnet 5.6 concretamente, el esqueleto de la aplicación y la arquitectura que he diseñado no dependen de ellos, y en cualquier momento durante el mantenimiento y evolución de este sitio podría cambiar a cualquier otra herramienta o familia de agentes si así lo decidiese, sin tocar specs ni comprobaciones. Dicho de otra forma, la aplicación es totalmente agnóstica a la herramienta (tool-agnostic).
 
 Los ficheros son Markdown, y las comprobaciones son comandos que puede lanzar cualquiera. Para empezar en otro repositorio, yo iría de lo esencial a lo más complejo:
 

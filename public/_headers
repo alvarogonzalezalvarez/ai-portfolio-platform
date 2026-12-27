@@ -20,12 +20,12 @@ https://:worker.:subdomain.workers.dev/*
 /es/blog/index.md
   Content-Type: text/markdown; charset=utf-8
   Link: <https://alvarogonzalezalvarez.com/es/blog/>; rel="canonical"
-/blog/building-a-website-with-ai-agents-and-spec-driven-development/index.md
+/blog/governing-ai-agents-with-spec-driven-development/index.md
   Content-Type: text/markdown; charset=utf-8
-  Link: <https://alvarogonzalezalvarez.com/blog/building-a-website-with-ai-agents-and-spec-driven-development/>; rel="canonical"
-/es/blog/crear-una-web-con-agentes-de-ia-y-spec-driven-development/index.md
+  Link: <https://alvarogonzalezalvarez.com/blog/governing-ai-agents-with-spec-driven-development/>; rel="canonical"
+/es/blog/gobernar-agentes-de-ia-con-spec-driven-development/index.md
   Content-Type: text/markdown; charset=utf-8
-  Link: <https://alvarogonzalezalvarez.com/es/blog/crear-una-web-con-agentes-de-ia-y-spec-driven-development/>; rel="canonical"
+  Link: <https://alvarogonzalezalvarez.com/es/blog/gobernar-agentes-de-ia-con-spec-driven-development/>; rel="canonical"
 /blog/github-pages-cloudflare-and-google-domains-epic-win/index.md
   Content-Type: text/markdown; charset=utf-8
   Link: <https://alvarogonzalezalvarez.com/blog/github-pages-cloudflare-and-google-domains-epic-win/>; rel="canonical"

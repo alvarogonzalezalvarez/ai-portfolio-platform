@@ -13,20 +13,20 @@ export const REDIRECTS = [
   ["/es/blog", "/es/blog/"],
   ["/es/blog/index.html", "/es/blog/"],
   [
-    "/blog/building-a-website-with-ai-agents-and-spec-driven-development",
-    "/blog/building-a-website-with-ai-agents-and-spec-driven-development/",
+    "/blog/governing-ai-agents-with-spec-driven-development",
+    "/blog/governing-ai-agents-with-spec-driven-development/",
   ],
   [
-    "/blog/building-a-website-with-ai-agents-and-spec-driven-development/index.html",
-    "/blog/building-a-website-with-ai-agents-and-spec-driven-development/",
+    "/blog/governing-ai-agents-with-spec-driven-development/index.html",
+    "/blog/governing-ai-agents-with-spec-driven-development/",
   ],
   [
-    "/es/blog/crear-una-web-con-agentes-de-ia-y-spec-driven-development",
-    "/es/blog/crear-una-web-con-agentes-de-ia-y-spec-driven-development/",
+    "/es/blog/gobernar-agentes-de-ia-con-spec-driven-development",
+    "/es/blog/gobernar-agentes-de-ia-con-spec-driven-development/",
   ],
   [
-    "/es/blog/crear-una-web-con-agentes-de-ia-y-spec-driven-development/index.html",
-    "/es/blog/crear-una-web-con-agentes-de-ia-y-spec-driven-development/",
+    "/es/blog/gobernar-agentes-de-ia-con-spec-driven-development/index.html",
+    "/es/blog/gobernar-agentes-de-ia-con-spec-driven-development/",
   ],
   [
     "/blog/github-pages-cloudflare-and-google-domains-epic-win",
