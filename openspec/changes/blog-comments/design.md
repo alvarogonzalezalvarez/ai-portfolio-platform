@@ -23,7 +23,7 @@ Read on 2026-12-27 in the published `client.js` of giscus and its documentation:
 The section goes between `</main>` and the footer, as a `<section>` named by its heading, which makes it a landmark. The Markdown versions, defined as the main content of the page, stay the same without code to exclude it. Inside `<article>` it would need that code. The section uses `area ruled reading`, as the link to the home page does, so it gets the width and the line of the other blocks.
 
 ### A script of our own decides when
-`src/client/comments.ts`, imported by the `<script>` of `src/components/Comments.astro`, watches the section with an `IntersectionObserver` whose `rootMargin` is `100%` at the bottom. When it is reached, it stops watching and adds the script of giscus. Astro processes the file, so it is typed and linted like the rest.
+`src/client/comments.ts`, imported by the `<script>` of `src/components/Comments.astro`, watches the section with an `IntersectionObserver` whose `rootMargin` at the bottom is the height of the window in pixels, set again when the window is resized. Not `100%`: the standard makes it a part of the width, and Chromium of the height. When it is reached, it stops watching and adds the script of giscus. Astro processes the file, so it is typed and linted like the rest.
 
 With the `giscus` parameter in the URL it loads at once. Otherwise a session that lasts a year would stay in the address bar, where it can be copied or shared, until the reader scrolled.
 
