@@ -40,7 +40,7 @@ The texts state facts and make promises in the author's name. No legal assessmen
 2. **Who is responsible:** "Álvaro González Álvarez", with `contact@alvarogonzalezalvarez.com` as the only contact. No postal address or tax number is published.
 3. **Legal basis:** legitimate interest, article 6(1)(f) of the GDPR, for the hosting, the analytics and the comments. It is a legal position of the author. It goes with the decision of having no banner.
 4. **Promises:** the data is not used for advertising, to make profiles or to find out who a visitor is, and is not sold.
-5. **Supervisory authority:** the Spanish one (AEPD), assumed because the site says that the author lives in Spain.
+5. **Rights:** the page says that the author keeps nothing that identifies a visitor, and offers to delete comments on request. It mentions the right to complain to the data protection authority, without naming or linking one.
 6. **Hosting is included**, although the roadmap names only the analytics and the comments. Cloudflare receives the IP address of every visitor to serve the page, and leaving it out would make the page incomplete.
 7. **Addresses:** `/privacy/` and `/es/privacidad/`. Changing them later needs a 301.
 8. **The error page links to it too**, which the roadmap does not ask for.

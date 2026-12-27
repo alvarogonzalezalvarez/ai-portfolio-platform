@@ -26,7 +26,7 @@ The site SHALL serve an indexable page on privacy at `/privacy/` in English and 
 - **THEN** its title has 65 characters or fewer, and its description has 160 or fewer
 
 ### Requirement: Content of the privacy page
-The privacy page SHALL say who is responsible for the data and how to write to them, what is collected, who receives it, what for, on what legal basis and for how long, the rights of the visitor and where to complain.
+The privacy page SHALL say who is responsible for the data and how to write to them, what is collected, who receives it, what for, on what legal basis and for how long, and the rights of the visitor, including the one to complain to an authority.
 
 #### Scenario: Person responsible
 - **WHEN** either version is built
@@ -38,7 +38,7 @@ The privacy page SHALL say who is responsible for the data and how to write to t
 
 #### Scenario: Policies of the services
 - **WHEN** the links of either version are collected
-- **THEN** they include the privacy policies of Cloudflare, giscus and GitHub, and the website of the Spanish Data Protection Agency
+- **THEN** they include the privacy policies of Cloudflare, giscus and GitHub
 
 #### Scenario: Date
 - **WHEN** either version is built
