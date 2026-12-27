@@ -53,6 +53,10 @@ One build goes through the pipeline in `.github/workflows/ci.yml`: checks, previ
 
 The domain is connected to the production Worker by hand in the Cloudflare dashboard, not in `wrangler.jsonc`, so no deployment changes it. A rule of the zone redirects `www` to it.
 
+## Visits
+
+Cloudflare Web Analytics counts the visits to the domain, and no other copy of the site (ADR 0004). They are seen in the Cloudflare dashboard, under Web Analytics, in the site `alvarogonzalezalvarez.com`. The pages load the script themselves, so in "Manage site" the choice must stay **Enable with JS Snippet installation**: "Enable" and "Enable, excluding visitor data in the EU" are automatic modes, which change the HTML at the edge and could count each visit twice.
+
 ## License
 
 Code is released under the [MIT License](LICENSE). Site content is excluded from it: all rights reserved. That is everything under `content/`, including the CV and the articles, and every image under `public/` and `design/`, including the portrait of the author and the pictures of the link previews. The fonts in `src/assets/fonts/` have their own licence, the SIL Open Font License.

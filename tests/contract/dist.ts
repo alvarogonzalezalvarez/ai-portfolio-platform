@@ -16,6 +16,19 @@ export function document(file: string): HTMLElement {
   return parse(read(file));
 }
 
+/** The elements that run code: structured data does not. */
+export function scriptsOf(root: HTMLElement): HTMLElement[] {
+  return root
+    .querySelectorAll("script")
+    .filter((script) => script.getAttribute("type") !== "application/ld+json");
+}
+
+/** The code of a script, inline or in a file of the build. */
+export function codeOf(script: HTMLElement | undefined): string {
+  const src = script?.getAttribute("src");
+  return src ? read(src) : (script?.rawText ?? "");
+}
+
 /** Public URL of a built HTML file. */
 export function urlOf(file: string): URL {
   return new URL(file.replace(/(^|\/)index\.html$/, "$1"), `${SITE_ORIGIN}/`);
