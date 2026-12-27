@@ -78,6 +78,23 @@ test("the distance follows the height of the window", async ({ page }) => {
   expect(requests()).toBe(1);
 });
 
+// Chromium takes a percentage here as a part of the height, as the standard does not, so no
+// behaviour in this browser tells the two apart.
+test("the distance is given in pixels, which every browser reads alike", async ({ page }) => {
+  await page.addInitScript(() => {
+    const Observer = window.IntersectionObserver;
+    window.IntersectionObserver = class extends Observer {
+      constructor(callback: IntersectionObserverCallback, options?: IntersectionObserverInit) {
+        super(callback, options);
+        document.documentElement.dataset["margin"] = options?.rootMargin ?? "";
+      }
+    };
+  });
+  await page.setViewportSize({ width: 412, height: 915 });
+  await page.goto(ARTICLE);
+  await expect(page.locator("html")).toHaveAttribute("data-margin", "0px 0px 915px");
+});
+
 test("a reader who comes back from signing in gets the comments at once", async ({ page }) => {
   const requests = requestsOf(page);
   await page.goto(`${ARTICLE}?giscus=session`);

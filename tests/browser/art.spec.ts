@@ -2,7 +2,7 @@ import { chromium, expect, type Page } from "@playwright/test";
 import sharp from "sharp";
 import { LOCALES, PAGES } from "../../src/domain/routes.ts";
 import { contrast, DEEP, parseColour, type Colour } from "./colours.ts";
-import { test } from "./giscus.ts";
+import { GISCUS, test } from "./giscus.ts";
 
 // axe cannot measure a text over a picture, so these tests read the pixels behind the texts.
 const HEADER = ".site-header, .masthead";
@@ -203,6 +203,8 @@ for (const font of [10, 16, 24, 32]) {
     const browser = await chromium.launch({ args: [`--blink-settings=defaultFontSize=${font}`] });
     try {
       const page = await browser.newPage({ baseURL: baseURL ?? "" });
+      // A browser of its own, so the stand-in of `test` is not in it.
+      await page.route(`${GISCUS}/**`, (route) => route.abort());
       for (const path of [PAGES.home.en, PAGES.blog.en, PAGES["epic-win"].en]) {
         await page.goto(path);
         expect(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize)).toBe(
