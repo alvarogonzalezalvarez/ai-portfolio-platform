@@ -1,0 +1,47 @@
+---
+import Masthead from "../components/Masthead.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { getAuthor, getPrivacy } from "../content.ts";
+import { completeArticle } from "../domain/article-html.ts";
+import { formatDate } from "../domain/dates.ts";
+import { AUTHOR_PREVIEW } from "../domain/preview.ts";
+import type { Locale } from "../domain/routes.ts";
+import { ui } from "../i18n/ui.ts";
+import Base from "../layouts/Base.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { title, description, heading, introduction, updatedLabel, updated, html } =
+  await getPrivacy(locale);
+const content = completeArticle(html, ui[locale].areas);
+const author = await getAuthor();
+const seo = {
+  page: "privacy",
+  description,
+  siteName: author.name,
+  preview: AUTHOR_PREVIEW[locale],
+} as const;
+---
+
+<Base lang={locale} title={title} seo={seo}>
+  <SiteHeader page="privacy" locale={locale} />
+  <main>
+    <Masthead heading={heading}>
+      <p class="lead">{introduction}</p>
+      <p>
+        {updatedLabel} <time datetime={updated.toISOString()}>{formatDate(updated, locale)}</time>
+      </p>
+    </Masthead>
+    <div class="area">
+      {/* As wide as an article, but it starts where the header does. */}
+      <div class="text prose">
+        <Fragment set:html={content} />
+      </div>
+    </div>
+  </main>
+  <SiteFooter locale={locale} />
+</Base>

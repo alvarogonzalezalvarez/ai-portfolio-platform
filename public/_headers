@@ -32,5 +32,11 @@ https://:worker.:subdomain.workers.dev/*
 /es/blog/github-pages-cloudflare-y-google-domains-epic-win/index.md
   Content-Type: text/markdown; charset=utf-8
   Link: <https://alvarogonzalezalvarez.com/es/blog/github-pages-cloudflare-y-google-domains-epic-win/>; rel="canonical"
+/privacy/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://alvarogonzalezalvarez.com/privacy/>; rel="canonical"
+/es/privacidad/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://alvarogonzalezalvarez.com/es/privacidad/>; rel="canonical"
 /llms.txt
   Content-Type: text/plain; charset=utf-8

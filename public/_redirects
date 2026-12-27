@@ -19,6 +19,11 @@
 /blog/github-pages-cloudflare-and-google-domains-epic-win/index.html   /blog/github-pages-cloudflare-and-google-domains-epic-win/   301
 /es/blog/github-pages-cloudflare-y-google-domains-epic-win             /es/blog/github-pages-cloudflare-y-google-domains-epic-win/  301
 /es/blog/github-pages-cloudflare-y-google-domains-epic-win/index.html  /es/blog/github-pages-cloudflare-y-google-domains-epic-win/  301
+# The URL variants of the privacy pages.
+/privacy                                                               /privacy/                                                    301
+/privacy/index.html                                                    /privacy/                                                    301
+/es/privacidad                                                         /es/privacidad/                                              301
+/es/privacidad/index.html                                              /es/privacidad/                                              301
 # Blog pages of the previous site that have no content of their own.
 /blog/java/                                                            /blog/  301
 /blog/java                                                             /blog/  301

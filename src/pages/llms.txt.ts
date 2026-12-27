@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { getArticle, getAuthor, getBlogTexts, getHomeTexts } from "../content.ts";
+import { getArticle, getAuthor, getBlogTexts, getHomeTexts, getPrivacy } from "../content.ts";
 import { llmsTxt } from "../domain/llms.ts";
 import {
   absoluteUrl,
@@ -25,6 +25,7 @@ async function linksIn(locale: Locale) {
   const texts: Record<PageId, { title: string; description: string }> = {
     home: await getHomeTexts(locale),
     blog: await getBlogTexts(locale),
+    privacy: await getPrivacy(locale),
     repository: (await getArticle("repository", locale)).data,
     "epic-win": (await getArticle("epic-win", locale)).data,
   };
