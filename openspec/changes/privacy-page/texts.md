@@ -10,7 +10,7 @@ Sources, read on 2026-12-27: the [data](https://developers.cloudflare.com/speed/
 - **Description:** What data this website collects from its visitors, who receives it and what for: hosting, visit statistics and comments.
 - **Main heading:** Privacy
 - **Introduction:** This website has no accounts, forms or advertising, and sets no cookies of its own. This page explains what data is collected when you visit it, who receives it and what for.
-- **Date:** Last updated: 27 December 2026
+- **Date:** Last updated: Dec 27, 2026
 - **Link in the footer and on the error page:** Privacy
 
 ### Who is responsible
