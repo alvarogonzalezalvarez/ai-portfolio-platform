@@ -15,7 +15,7 @@ Every article SHALL have, after its content and before the footer, one section w
 
 #### Scenario: Other pages
 - **WHEN** a home page, a blog page or the error page is built
-- **THEN** it has no comments section and no script other than structured data
+- **THEN** it has no comments section, and no script other than structured data and the one that loads the analytics
 
 #### Scenario: Not part of the content
 - **WHEN** the Markdown version of an article and the feeds are built
@@ -37,11 +37,11 @@ Both versions of an article SHALL show the same thread, and two articles SHALL N
 - **THEN** it declares the canonical URL of the English version as the address that a new thread links to
 
 ### Requirement: Comments load near the reader
-A page SHALL NOT make any request to another host until its reader is within one window height of the comments section. After that, the comments SHALL load without any action of the reader.
+A page SHALL NOT make any request to another host, except those of the analytics, until its reader is within one window height of the comments section. After that, the comments SHALL load without any action of the reader.
 
 #### Scenario: Article opened
 - **WHEN** an article is opened at 412 by 915 or at 1280 by 720 pixels and is not scrolled
-- **THEN** every request goes to the host of the page
+- **THEN** every request goes to the host of the page or, only on the domain, to the analytics service
 
 #### Scenario: Reader gets close
 - **WHEN** a reader scrolls until the section is less than one window height below the window
