@@ -1,5 +1,6 @@
 ---
 import headingFont from "../assets/fonts/newsreader-latin-opsz-normal.woff2?url";
+import { NEW_TAB_NOTICE_ID } from "../domain/links.ts";
 import type { Preview } from "../domain/preview.ts";
 import {
   absoluteUrl,
@@ -13,6 +14,7 @@ import {
   type PageId,
 } from "../domain/routes.ts";
 import { TWITTER_HANDLE } from "../domain/site.ts";
+import { ui } from "../i18n/ui.ts";
 import "../styles/global.css";
 
 /** A page without `seo` asks not to be indexed and declares no URL of its own. */
@@ -96,5 +98,10 @@ const canonical = seo && pageUrl(seo.page, lang);
   </head>
   <body>
     <slot />
+    <!-- Describes the links to other websites. It is here, and hidden, so as not to be part of
+      their text. -->
+    <p id={NEW_TAB_NOTICE_ID} hidden>
+      {ui[lang].newTabNotice}
+    </p>
   </body>
 </html>
