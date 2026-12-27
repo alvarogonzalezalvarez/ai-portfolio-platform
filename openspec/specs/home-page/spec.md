@@ -44,7 +44,7 @@ Each home page SHALL show the contact email address as a link that opens an emai
 
 #### Scenario: Footer of a home page
 - **WHEN** a home page is built
-- **THEN** its footer has the copyright and the name of the author, and no link
+- **THEN** its footer has the copyright and the name of the author, and no link other than the one to the privacy page
 
 #### Scenario: Public profiles
 - **WHEN** a home page is built
