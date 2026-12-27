@@ -13,9 +13,9 @@ The author does not know how many people visit the site, which pages they read o
 - **One visit for each page opened.** By default the script of Cloudflare also counts each jump to a section, such as "About" on the home page. That is turned off.
 - **Not when a reader returns from signing in to the comments.** The address then holds the session of the reader for giscus, and the script of Cloudflare sends the whole address.
 - **First script on the pages that are not articles**: a small one of our own, which loads the one of Cloudflare. Every page is still complete without JavaScript.
-- **ADR 0004**, on using this service and running its script. ADR 0003 asks for a separate decision for each third-party script. It is `proposed` until this change is approved.
+- **ADR 0004**, on using this service and running its script. ADR 0003 asks for a separate decision for each third-party script. It is accepted with this change.
 
-Not included: custom events, clicks or downloads; a consent banner; a privacy page; a content security policy; counting crawlers or the readers of the Markdown versions and the feeds, which run no script.
+Not included: custom events, clicks or downloads; a consent banner; a privacy page, which is an earlier change of the roadmap; a content security policy; counting crawlers or the readers of the Markdown versions and the feeds, which run no script.
 
 ## Capabilities
 
@@ -37,12 +37,14 @@ Not included: custom events, clicks or downloads; a consent banner; a privacy pa
 - **Existing test:** "ships no client-side JavaScript" and "ships only the script of the comments" in `tests/contract/html.test.ts` have to allow this one script. They stay as strict for any other.
 - **Dependencies:** none in `package.json`.
 
-## To approve
+## Approved by the author
 
-1. **ADR 0004**, and therefore a third-party script on every page of the domain. Approved by the author on 2026-12-27.
-2. **Visitors from the European Union are counted too.** Approved by the author on 2026-12-27: they are the ones of most interest. Until then the automatic mode was on and left them out.
-3. **No consent banner and no privacy page.** No legal assessment has been made. The proposal relies only on what Cloudflare says about cookies, storage and IP addresses. If you want a notice, tell me before approving, because it needs texts of yours.
-4. **The error page is counted**, which shows the broken addresses that people reach. Approved by the author on 2026-12-27.
+The author approved the proposal on 2026-12-27.
+
+1. **ADR 0004**, and therefore a third-party script on every page of the domain.
+2. **Visitors from the European Union are counted too.** They are the ones of most interest. Until then the automatic mode was on and left them out.
+3. **No consent banner.** The script stores and reads nothing on the device, according to Cloudflare. No legal assessment has been made. A privacy page, which tells readers about the analytics and the comments, is a change of its own, and has to be published before this one or together with it.
+4. **The error page is counted**, which shows the broken addresses that people reach.
 5. **Hostname:** the site in Web Analytics is `alvarogonzalezalvarez.com`, and the author confirmed on 2026-12-27 that it is set to "Enable with JS Snippet installation".
 
 ## Before the implementation (Author)

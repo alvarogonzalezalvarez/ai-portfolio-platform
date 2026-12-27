@@ -54,4 +54,4 @@ The two contract tests on scripts become one rule: the pages have exactly the sc
 
 ## Migration Plan
 
-The steps of the author in `proposal.md` come first: without the token there is nothing to publish. Then one pull request. Nothing is counted until production is approved. To go back, revert it. The author can also disable the site in the dashboard.
+The steps of the author in `proposal.md` come first: without the token there is nothing to publish. The privacy page has to be published before, or in the same production deployment. Then one pull request. Nothing is counted until production is approved. To go back, revert it. The author can also disable the site in the dashboard.

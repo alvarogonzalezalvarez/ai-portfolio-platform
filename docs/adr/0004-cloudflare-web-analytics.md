@@ -43,7 +43,7 @@ Rules for using it:
 * Bad, because every page on the domain now runs a script of a third party with full access to it. It is published without a version, so its integrity cannot be pinned. The company is the one that already serves the pages, which limits the new risk.
 * Bad, because opening any page now contacts two more hosts, which receive the IP address of the visitor. Cloudflare says that it discards it at the nearest data centre.
 * Bad, because ad blockers block it, so the figures are lower than the real ones.
-* Neutral, because no legal assessment has been made of whether readers must be told.
+* Neutral, because no legal assessment has been made. There is no consent banner, and a privacy page tells readers about it.
 
 ## Pros and Cons of the Options
 
