@@ -48,7 +48,7 @@ Cloudflare and GitHub are companies from the United States and may process data 
 
 ### Your rights
 
-I keep no IP address and nothing else about your visits that tells me who you are, so I cannot find anything of yours in the statistics. You can edit or delete your comments on GitHub, or ask me to delete them. For the data of your GitHub account, ask GitHub.
+I do not keep your IP address or anything about your visits that tells me who you are, so I cannot find anything of yours in the statistics. You can edit or delete your comments on GitHub, or ask me to delete them. For the data of your GitHub account, ask GitHub.
 
 You have the right to ask for access to your data, to have it corrected or deleted, to limit its use and to object to it. If you write to the address above, I will do what is in my hands. You also have the right to lodge a complaint with the data protection authority.
 
@@ -96,6 +96,6 @@ Cloudflare y GitHub son empresas de Estados Unidos y pueden tratar datos allí. 
 
 ### Tus derechos
 
-No guardo tu dirección IP ni nada más sobre tus visitas que me permita saber quién eres, así que no puedo encontrar nada tuyo en las estadísticas. Tus comentarios puedes editarlos o borrarlos en GitHub, o pedirme que los borre. Para los datos de tu cuenta de GitHub, dirígete a GitHub.
+No guardo tu dirección IP ni nada sobre tus visitas que me permita saber quién eres, así que no puedo encontrar nada tuyo en las estadísticas. Tus comentarios puedes editarlos o borrarlos en GitHub, o pedirme que los borre. Para los datos de tu cuenta de GitHub, dirígete a GitHub.
 
 Tienes derecho a pedir el acceso a tus datos, su rectificación, su supresión y la limitación de su uso, y a oponerte a él. Si escribes a la dirección de arriba, haré lo que esté en mi mano. También tienes derecho a presentar una reclamación ante la autoridad de protección de datos.
