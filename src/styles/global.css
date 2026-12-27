@@ -779,6 +779,11 @@ article > .masthead {
   padding-inline-end: max(var(--space-page), 50% - var(--width-text) / 2);
 }
 
+/* The frame of giscus, below the link to the comments on GitHub. */
+.comments .giscus {
+  margin-block-start: var(--space-page);
+}
+
 /* A capital letter of three lines starts the text. A browser that cannot draw it leaves the letter
    as it is. */
 @supports (initial-letter: 3) or (-webkit-initial-letter: 3) {

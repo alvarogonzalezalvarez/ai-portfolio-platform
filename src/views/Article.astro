@@ -1,4 +1,5 @@
 ---
+import Comments from "../components/Comments.astro";
 import Masthead from "../components/Masthead.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
@@ -7,7 +8,14 @@ import { getArticle, getArticleHtml, getAuthor, getResume } from "../content.ts"
 import { completeArticle } from "../domain/article-html.ts";
 import { formatDate } from "../domain/dates.ts";
 import { articleGraph, serializeJsonLd } from "../domain/jsonld.ts";
-import { absoluteUrl, PAGES, pageUrl, type ArticleId, type Locale } from "../domain/routes.ts";
+import {
+  absoluteUrl,
+  DEFAULT_LOCALE,
+  PAGES,
+  pageUrl,
+  type ArticleId,
+  type Locale,
+} from "../domain/routes.ts";
 import { tagName } from "../domain/tags.ts";
 import { ui } from "../i18n/ui.ts";
 import Base from "../layouts/Base.astro";
@@ -45,6 +53,7 @@ const seo = {
 
 <Base lang={locale} title={title} seo={seo}>
   <script is:inline slot="head" type="application/ld+json" set:html={serializeJsonLd(jsonLd)} />
+  <meta slot="head" name="giscus:backlink" content={pageUrl(id, DEFAULT_LOCALE)} />
   <SiteHeader page={id} locale={locale} />
   <main>
     <article>
@@ -64,5 +73,6 @@ const seo = {
       <a href={PAGES.home[locale]}>{author.shortName}</a>
     </p>
   </main>
+  <Comments id={id} locale={locale} />
   <SiteFooter locale={locale} />
 </Base>

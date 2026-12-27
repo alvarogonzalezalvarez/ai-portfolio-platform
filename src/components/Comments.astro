@@ -1,0 +1,23 @@
+---
+import { commentSettings, COMMENTS_URL } from "../domain/comments.ts";
+import type { ArticleId, Locale } from "../domain/routes.ts";
+import { ui } from "../i18n/ui.ts";
+
+interface Props {
+  id: ArticleId;
+  locale: Locale;
+}
+
+const { id, locale } = Astro.props;
+const { title, note, link } = ui[locale].comments;
+---
+
+<section class="comments area ruled reading" aria-labelledby="comments-title">
+  <h2 id="comments-title">{title}</h2>
+  <p>{note}</p>
+  <p>
+    <a href={COMMENTS_URL}>{link}</a>
+  </p>
+  <!-- giscus puts its frame here, and brings a reader back to this `id` after signing in. -->
+  <div id="comments" class="giscus" {...commentSettings(id, locale)}></div>
+</section>
