@@ -6,8 +6,9 @@ Steps marked **Author** are done by hand by the author, never by an agent.
 
 ## Next
 
-1. **Cloudflare Web Analytics.** Its automatic mode adds a script to the HTML at the edge, so the published files would no longer be the tested ones, and the HTTP contract would fail. Add the script in the build instead, and leave the automatic mode off.
-   - **Author:** create the site in Web Analytics with the automatic mode off, and give its token to the agent.
+1. **Privacy page.** In English and Spanish, linked from the footer of every page. It says what the analytics and the comments (giscus) collect, who receives it and what for. It has to be published before the analytics, or together with them. There is no consent banner: the author decided it on 2026-12-27.
+   - **Author:** decide which contact it shows, and approve its texts.
+2. **Cloudflare Web Analytics.** Approved in `openspec/changes/web-analytics/`, and waits for the privacy page. Its automatic mode adds a script to the HTML at the edge, so the published files would no longer be the tested ones, and the HTTP contract would fail. Add the script in the build instead, and leave the automatic mode off.
 
 ## Later
 
