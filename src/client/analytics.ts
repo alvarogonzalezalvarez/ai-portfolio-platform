@@ -13,8 +13,9 @@ function load() {
 export function loadAnalytics() {
   // The same files are served by the preview and the local container, which are not counted.
   if (location.hostname !== new URL(SITE_ORIGIN).hostname) return;
-  // Back from signing in to the comments, the address holds the session of the reader, and the
-  // script sends the whole address. Read now: giscus takes it out as soon as it runs.
+  // Back from signing in to the comments, the address holds the session of the reader. The script
+  // can read it: today it leaves the query out of what it sends, but its version is not fixed.
+  // Read now: giscus takes the session out of the address as soon as it runs.
   if (new URLSearchParams(location.search).has("giscus")) return;
   if (document.readyState === "complete") load();
   else addEventListener("load", load, { once: true });

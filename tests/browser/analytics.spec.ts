@@ -30,11 +30,14 @@ for (const { path, status } of ALL_PAGES) {
   test.describe(path, () => {
     test("loads the script of the service once on the domain", async ({ page }) => {
       const requests = requestsToService(page);
+      const hosts = new Set<string>();
+      page.on("request", (request) => hosts.add(new URL(request.url()).host));
       const response = await open(page, onDomain(path));
       expect(response?.status()).toBe(status);
       expect(requests).toEqual([BEACON.src]);
       const script = page.locator(`script[src="${BEACON.src}"]`);
       await expect(script).toHaveAttribute("data-cf-beacon", BEACON.settings);
+      expect([...hosts]).toEqual([new URL(SITE_ORIGIN).host, new URL(BEACON.src).host]);
     });
 
     test("contacts no analytics in the local container", async ({ page }) => {
