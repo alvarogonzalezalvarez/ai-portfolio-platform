@@ -1,5 +1,5 @@
 import { AxeBuilder } from "@axe-core/playwright";
-import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 import sharp from "sharp";
 import { ARTICLE_IDS, LOCALES, PAGES } from "../../src/domain/routes.ts";
 import { TAG_IDS, tagName } from "../../src/domain/tags.ts";
@@ -7,6 +7,7 @@ import { DIAGRAM, ENTRIES, SAMPLE_SOURCE } from "../samples/samples.ts";
 import { contrast, parseColour } from "./colours.ts";
 import { fileWidths } from "./images.ts";
 import { openSampleArticle, openSampleList } from "./samples.ts";
+import { test } from "./giscus.ts";
 
 const SCHEMES = ["light", "dark"] as const;
 const ARTICLES = ARTICLE_IDS.flatMap((id) => LOCALES.map((locale) => PAGES[id][locale]));

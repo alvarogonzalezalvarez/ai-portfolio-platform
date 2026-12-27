@@ -1,6 +1,7 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
 import { ARTICLE_IDS, LOCALES, PAGES } from "../../src/domain/routes.ts";
 import { contrast, parseColour } from "./colours.ts";
+import { test } from "./giscus.ts";
 
 /** The blank side of a large letter, or the padding of a code, before the edge of the text. */
 const BLANK = 5;

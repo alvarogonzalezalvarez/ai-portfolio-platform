@@ -1,7 +1,8 @@
-import { chromium, expect, test, type Page } from "@playwright/test";
+import { chromium, expect, type Page } from "@playwright/test";
 import sharp from "sharp";
 import { LOCALES, PAGES } from "../../src/domain/routes.ts";
 import { contrast, DEEP, parseColour, type Colour } from "./colours.ts";
+import { test } from "./giscus.ts";
 
 // axe cannot measure a text over a picture, so these tests read the pixels behind the texts.
 const HEADER = ".site-header, .masthead";
