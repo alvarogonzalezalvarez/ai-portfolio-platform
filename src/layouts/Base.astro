@@ -98,8 +98,8 @@ const canonical = seo && pageUrl(seo.page, lang);
   </head>
   <body>
     <slot />
-    <!-- Describes the links to other websites. It is here, and hidden, so as not to be part of
-      their text. -->
+    {/* Describes the links to other websites. It is here, and hidden, so as not to be part of
+      their text. */}
     <p id={NEW_TAB_NOTICE_ID} hidden>
       {ui[lang].newTabNotice}
     </p>
