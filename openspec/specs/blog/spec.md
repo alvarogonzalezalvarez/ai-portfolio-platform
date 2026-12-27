@@ -192,7 +192,7 @@ A diagram SHALL be an SVG picture with an alternative text and a visible caption
 - **THEN** the diagram has a non-empty alternative text and a caption
 
 ### Requirement: Article on how the site was built
-The site SHALL serve an article on how this site was built with AI agents, at `/blog/building-a-website-with-ai-agents-and-spec-driven-development/` in English and at `/es/blog/crear-una-web-con-agentes-de-ia-y-spec-driven-development/` in Spanish.
+The site SHALL serve an article on how this site was built with AI agents, at `/blog/governing-ai-agents-with-spec-driven-development/` in English and at `/es/blog/gobernar-agentes-de-ia-con-spec-driven-development/` in Spanish.
 
 #### Scenario: Newest article
 - **WHEN** a client requests `/blog/` or `/es/blog/`
