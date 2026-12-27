@@ -31,13 +31,10 @@ None.
 - **Code:** `src/components/ProfileLinks.astro`, `src/components/Comments.astro`, `src/views/Home.astro`, `src/layouts/Base.astro`, `src/domain/article-html.ts`, `src/i18n/ui.ts` and one new module.
 - **Dependencies:** none.
 
-## Decided with the author
+## Approved by the author
 
-On 2026-12-27 the author chose to keep the notice out of the text of the links, so that crawlers do not read it there, and accepted that some screen readers may leave it out.
-
-## For the author to approve
-
-No fact about the author is needed. These are the assumptions:
+The author approved the proposal on 2026-12-27, with these points:
 
 1. **Text of the notice:** "Opens in a new tab" / "Se abre en una pestaña nueva".
 2. **What another website is:** any `http` or `https` address whose host is not `alvarogonzalezalvarez.com`. This includes the repository of this site on GitHub, and would include future demos on a subdomain.
+3. **The notice stays out of the text of the links**, so that crawlers do not read it there, although some screen readers may leave it out.
