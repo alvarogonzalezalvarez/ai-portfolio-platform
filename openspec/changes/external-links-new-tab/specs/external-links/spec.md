@@ -29,19 +29,19 @@ Links to a page or file of the site, links to a section and `mailto:` links SHAL
 - **THEN** none declares a new tab, and none has the notice
 
 ### Requirement: Notice of the new tab
-Every link to another website SHALL end its accessible name with "(opens in a new tab)" on the pages in English and "(se abre en una pestaña nueva)" on those in Spanish. The notice SHALL NOT be visible or change the layout of the page.
+Every link to another website SHALL have the accessible description "Opens in a new tab" on the pages in English and "Se abre en una pestaña nueva" on those in Spanish. The notice SHALL NOT be visible, and SHALL NOT be part of the text or the accessible name of the link.
 
-#### Scenario: Accessible name
-- **WHEN** the accessible name of a link to another website is computed in a browser
-- **THEN** it is the name that the link shows, or the one of its project, then a space and the notice in the language of the page, once
+#### Scenario: Accessible description
+- **WHEN** the accessible name and description of a link to another website are computed in a browser
+- **THEN** the description is the notice in the language of the page, and the name does not have it
+
+#### Scenario: Written once
+- **WHEN** a page with links to other websites is built
+- **THEN** its HTML has the text of the notice once, outside its main content
 
 #### Scenario: Nothing on the screen
-- **WHEN** a home page and an article are opened at 320, 412 and 1280 pixels wide, with their notices and after removing them
-- **THEN** both screenshots are the same
-
-#### Scenario: Link in a table that scrolls
-- **WHEN** an article has a table wider than a window of 320 pixels, with a link to another website in its last column
-- **THEN** the page does not scroll sideways
+- **WHEN** a home page and an article are opened in either language
+- **THEN** the notice is not visible
 
 ### Requirement: Notice only on the pages
 The Markdown versions and the feeds SHALL NOT have the notice, or any mark of the new tab.
