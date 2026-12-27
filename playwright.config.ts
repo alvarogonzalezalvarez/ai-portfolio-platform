@@ -23,6 +23,7 @@ export default defineConfig({
     {
       name: "design",
       testMatch: [
+        "analytics.spec.ts",
         "art.spec.ts",
         "blog.spec.ts",
         "capital.spec.ts",

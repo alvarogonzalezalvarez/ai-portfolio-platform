@@ -95,6 +95,13 @@ const canonical = seo && pageUrl(seo.page, lang);
       <meta name="robots" content="noindex" />
     )}
     <slot name="head" />
+    {/* Before any script of the body: giscus takes the session of a reader out of the address,
+      and this one has to see it. */}
+    <script>
+      import { loadAnalytics } from "../client/analytics.ts";
+
+      loadAnalytics();
+    </script>
   </head>
   <body>
     <slot />

@@ -1,5 +1,4 @@
-// Loads the comments of an article when its reader gets near them (ADR 0003). The only script of
-// the site.
+// Loads the comments of an article when its reader gets near them (ADR 0003).
 function load(into: HTMLElement, settings: DOMStringMap) {
   const script = document.createElement("script");
   script.src = "https://giscus.app/client.js";

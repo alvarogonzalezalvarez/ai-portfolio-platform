@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
+import { BEACON } from "../../src/domain/analytics.ts";
 import { ARTICLE_IDS, LOCALES, PAGES } from "../../src/domain/routes.ts";
 import { SITE_ORIGIN } from "../../src/domain/site.ts";
-import { document, htmlFiles, isServed, read, urlOf } from "./dist.ts";
+import { codeOf, document, htmlFiles, isServed, read, scriptsOf, urlOf } from "./dist.ts";
 import { parseRedirects, redirectFor } from "./redirects.ts";
 
 const rules = parseRedirects(read("_redirects"));
@@ -28,20 +29,18 @@ describe.each(htmlFiles)("%s", (file) => {
     expect(root.querySelectorAll("h1")).toHaveLength(1);
   });
 
-  const scripts = root
-    .querySelectorAll("script")
-    .filter((script) => script.getAttribute("type") !== "application/ld+json");
+  const scripts = scriptsOf(root);
 
   if (ARTICLE_FILES.has(file)) {
-    it("ships only the script of the comments", () => {
-      expect(scripts).toHaveLength(1);
-      const src = scripts[0]?.getAttribute("src");
-      const code = src ? read(src) : scripts[0]?.text;
-      expect(code).toContain("https://giscus.app/client.js");
+    it("ships only the scripts of the analytics and of the comments", () => {
+      expect(scripts).toHaveLength(2);
+      expect(codeOf(scripts[0])).toContain(BEACON.src);
+      expect(codeOf(scripts[1])).toContain("https://giscus.app/client.js");
     });
   } else {
-    it("ships no client-side JavaScript", () => {
-      expect(scripts.map((script) => script.outerHTML)).toEqual([]);
+    it("ships only the script of the analytics", () => {
+      expect(scripts).toHaveLength(1);
+      expect(codeOf(scripts[0])).toContain(BEACON.src);
     });
   }
 

@@ -4,7 +4,10 @@ import { SITE_ORIGIN } from "../../src/domain/site.ts";
 import { DIST, document, htmlFiles, read } from "./dist.ts";
 
 /** The service of each host that a script of the site contacts. */
-const SERVICES: Record<string, string> = { "giscus.app": "giscus" };
+const SERVICES: Record<string, string> = {
+  "giscus.app": "giscus",
+  "static.cloudflareinsights.com": "Cloudflare Web Analytics",
+};
 
 const PAGES = ["privacy/index.html", "es/privacidad/index.html"];
 
@@ -46,7 +49,7 @@ const texts = () => PAGES.map((file) => document(file).querySelector("main")?.te
 
 describe("services that the scripts contact", () => {
   it("are all named on both privacy pages", () => {
-    expect(hostsIn(scripts())).toContain("giscus.app");
+    expect(hostsIn(scripts())).toEqual(expect.arrayContaining(Object.keys(SERVICES)));
     expect(unnamed(scripts(), texts())).toEqual([]);
   });
 
