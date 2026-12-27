@@ -18,6 +18,7 @@ export const PAGES = {
     en: "/blog/github-pages-cloudflare-and-google-domains-epic-win/",
     es: "/es/blog/github-pages-cloudflare-y-google-domains-epic-win/",
   },
+  privacy: { en: "/privacy/", es: "/es/privacidad/" },
 } as const satisfies Record<string, Record<Locale, `/${string}`>>;
 
 export type PageId = keyof typeof PAGES;

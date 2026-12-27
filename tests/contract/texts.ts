@@ -108,3 +108,16 @@ export function compareTexts(
   }
   return problems;
 }
+
+/** Email addresses other than the contact one, and telephone links. */
+export function privateData(html: string): string[] {
+  const root = parsePage(html);
+  // Both as written and decoded, so that an address written with entities is found too.
+  const decoded = textBlocks(root).join("\n");
+  const emails = `${html}\n${decoded}`.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g) ?? [];
+  const telephones = root.querySelectorAll("a[href]").map((a) => a.getAttribute("href") ?? "");
+  return [
+    ...emails.filter((email) => email !== "contact@alvarogonzalezalvarez.com"),
+    ...telephones.filter((href) => /^\s*tel:/i.test(href)),
+  ];
+}

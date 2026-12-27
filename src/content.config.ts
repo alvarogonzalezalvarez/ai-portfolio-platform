@@ -46,6 +46,19 @@ const blog = defineCollection({
   }),
 });
 
+const privacy = defineCollection({
+  loader: glob({ base: "./content/pages/privacy", pattern: "*.md" }),
+  schema: z.strictObject({
+    title: text,
+    description: text,
+    heading: text,
+    introduction: text,
+    /** What goes before the date of the last update. */
+    updatedLabel: text,
+    updated: z.coerce.date(),
+  }),
+});
+
 const image = z.strictObject({
   src: z.string().startsWith("/"),
   width: z.int().positive(),
@@ -126,4 +139,4 @@ const person = defineCollection({
   }),
 });
 
-export const collections = { home, blog, articles, resume, projects, person };
+export const collections = { home, blog, privacy, articles, resume, projects, person };

@@ -14,6 +14,14 @@ export async function getBlogTexts(locale: Locale) {
   return entry.data;
 }
 
+/** The privacy page: its YAML block, and its sections as HTML. */
+export async function getPrivacy(locale: Locale) {
+  const entry = await getEntry("privacy", locale);
+  const html = entry?.rendered?.html;
+  if (!entry || !html) throw new Error(`Missing content/pages/privacy/${locale}.md`);
+  return { ...entry.data, html };
+}
+
 export async function getResume(locale: Locale) {
   const entry = await getEntry("resume", locale);
   if (!entry) throw new Error(`Missing content/resume/${locale}.json`);

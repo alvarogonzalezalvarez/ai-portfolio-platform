@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
 import { document, read } from "./dist.ts";
 import { homeEn, homeEs } from "./previous.ts";
-import { normalize, parsePage, textBlocks } from "./texts.ts";
+import { normalize, privateData } from "./texts.ts";
 
 const HOMES = [
   {
@@ -62,19 +62,6 @@ function strings(value: unknown): string[] {
   if (typeof value === "string") return [value];
   if (typeof value !== "object" || value === null) return [];
   return Object.values(value).flatMap(strings);
-}
-
-/** Email addresses other than the contact one, and telephone links. */
-function privateData(html: string): string[] {
-  const root = parsePage(html);
-  // Both as written and decoded, so that an address written with entities is found too.
-  const decoded = textBlocks(root).join("\n");
-  const emails = `${html}\n${decoded}`.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g) ?? [];
-  const telephones = root.querySelectorAll("a[href]").map((a) => a.getAttribute("href") ?? "");
-  return [
-    ...emails.filter((email) => email !== "contact@alvarogonzalezalvarez.com"),
-    ...telephones.filter((href) => /^\s*tel:/i.test(href)),
-  ];
 }
 
 function textsOf(element: HTMLElement, selector: string): string[] {
