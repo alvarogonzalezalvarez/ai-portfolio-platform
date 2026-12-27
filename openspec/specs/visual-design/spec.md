@@ -32,7 +32,7 @@ Every page SHALL have a header with the deep turquoise background, which holds i
 Headings and the capital letter of an article SHALL use a serif font, and the rest of the text a sans-serif one. The site SHALL serve both itself, and the text SHALL be visible while they load.
 
 #### Scenario: No third party
-- **WHEN** a page is loaded
+- **WHEN** a page is loaded, and its reader has not got near the comments of an article
 - **THEN** every request it makes goes to the host of the page
 
 #### Scenario: Fonts are used
