@@ -14,6 +14,13 @@ async function boxOf(locator: Locator) {
   return { ...box, right: box.x + box.width, bottom: box.y + box.height };
 }
 
+function styleOf(locator: Locator) {
+  return locator.evaluate((element) => {
+    const { color, fontFamily, fontSize, fontStyle, fontWeight } = getComputedStyle(element);
+    return { color, fontFamily, fontSize, fontStyle, fontWeight };
+  });
+}
+
 /** Pairs of boxes: the title of each section or the date of each job, and its content. */
 async function pairs(page: Page) {
   const found = [];
@@ -189,11 +196,38 @@ for (const path of ARTICLES) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);
       const text = await boxOf(page.locator(".prose > p").first());
-      for (const part of ["h1", "p"]) {
+      for (const part of ["h1", ".lead", "p:has(time)"]) {
         const box = await boxOf(page.locator(`.masthead ${part}`));
         expect(Math.abs(box.x - text.x), `${part} at ${width}`).toBeLessThanOrEqual(1);
       }
     }
+  });
+
+  for (const width of [412, 1280]) {
+    test(`${path} has its introduction below the title at ${width} pixels`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(path.startsWith("/es/") ? PAGES.home.es : PAGES.home.en);
+      const home = await styleOf(page.locator(".masthead .lead"));
+      await page.goto(path);
+      const introduction = page.locator(".masthead .lead");
+      const box = await boxOf(introduction);
+      expect(box.y).toBeGreaterThanOrEqual((await boxOf(page.locator("h1"))).bottom);
+      expect(box.bottom).toBeLessThanOrEqual((await boxOf(page.locator(".masthead time"))).y);
+      const own = await styleOf(introduction);
+      expect(own).toEqual(home);
+      const text = await styleOf(page.locator(".prose > p").first());
+      expect(parseFloat(own.fontSize)).toBeGreaterThan(parseFloat(text.fontSize));
+    });
+  }
+
+  test(`${path} has its cover at the middle of the texts of its header`, async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    const cover = await boxOf(page.locator(".masthead img"));
+    const first = await boxOf(page.locator("h1"));
+    const last = await boxOf(page.locator(".masthead .tags"));
+    expect(Math.abs(cover.y + cover.bottom - first.y - last.bottom) / 2).toBeLessThanOrEqual(1);
   });
 
   test(`${path} centres its content`, async ({ page }) => {

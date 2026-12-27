@@ -49,6 +49,7 @@ const seo = {
   <main>
     <article>
       <Masthead heading={title} long cover={image}>
+        <p class="lead">{description}</p>
         <p>
           <time datetime={published.toISOString()}>{formatDate(published, locale)}</time>
           {` • ${author.name}`}
