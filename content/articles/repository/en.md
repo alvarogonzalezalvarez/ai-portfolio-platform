@@ -1,6 +1,6 @@
 ---
-title: "Building a Website with AI Agents and Spec-Driven Development"
-description: "How I built this site with AI agents: specs approved before the code, automated checks, and a reviewer with a clean context."
+title: "Governing AI Agents with SDD: How I Built This Site"
+description: "Spec-Driven Development in a real project: specs approved before the code, automated checks, and a reviewer with a clean context."
 published: "2026-12-27T00:00:00Z"
 tags: ["ai-agents", "spec-driven-development", "web-technologies", "cloudflare"]
 image:
@@ -38,7 +38,7 @@ I chose Astro because this site is content, and Astro starts from there: a stati
 
 <h2 id="specification-first">The specification comes first</h2>
 
-What you ask an agent in a chat disappears with the chat. The next session does not know what decision was made, or why. That is the reason why a feature of any size starts as a written proposal in the repository, and the code comes after I approve it and ask for its implementation. This is what is known as Spec-Driven Development.
+What you ask an agent in a chat disappears with the chat. The next session does not know what decision was made, or why. That is the reason why a feature of any size starts as a written proposal in the repository, and the code comes after I approve it and ask for its implementation. This is what is known as Spec-Driven Development (SDD).
 
 In this particular case I use [OpenSpec](https://github.com/Fission-AI/OpenSpec), which has two clearly separate parts: the folder `openspec/specs/` is the contract (what the site does today), and the folder `openspec/changes/` holds the proposals (what somebody wants it to do). When a change is finished it is archived, and its specifications become part of the contract.
 
@@ -71,9 +71,9 @@ This test is in [the HTTP tests](https://github.com/alvarogonzalezalvarez/ai-por
 
 The third step may look counterproductive: the change is implemented by a new session, which reads the proposal and the files it needs, and knows nothing about the conversation that led there. That is precisely what makes it a check too: if the proposal depends on something that was only said in the chat, the new session does not have it. What is not written down is lost.
 
-<h2 id="what-a-person-decides">What only a person decides</h2>
+<h2 id="what-a-person-decides">What a person decides</h2>
 
-There are five points where the agent has to ask me to step in. They are in [the decision record of the workflow](https://github.com/alvarogonzalezalvarez/ai-portfolio-platform/blob/9b835c9dc974d474d4b276cd8470335b8aaaca8a/docs/adr/0002-spec-driven-workflow-with-openspec.md), and not all of them are equally strong:
+There are five points where the agent has to ask me to step in (*human gates*). They are in [the decision record of the workflow](https://github.com/alvarogonzalezalvarez/ai-portfolio-platform/blob/9b835c9dc974d474d4b276cd8470335b8aaaca8a/docs/adr/0002-spec-driven-workflow-with-openspec.md), and not all of them are equally strong:
 
 <table>
 <caption>The five gates, and what holds each one</caption>
@@ -161,7 +161,7 @@ It is the end of the `production` job in [`ci.yml`](https://github.com/alvarogon
 
 <h2 id="what-it-caught">What it caught, and what it did not</h2>
 
-Here are, as an example, five cases that I came across during development. Notice that in three of them the problem was the checks themselves.
+Let me go through five cases that I came across during development. Notice that in three of them the problem was the checks themselves.
 
 <h3 id="trusted-after-a-test">1. A new tool, trusted after a test</h3>
 
@@ -187,13 +187,13 @@ Cases 2, 3 and 4 have something in common: a check could be green with the site 
 
 <h2 id="what-it-costs">What it costs</h2>
 
-Of the 141 commits there were when I wrote this article, 79 are documentation: specifications, plans and decisions. More than half of the history is not code.
+Of the [141 commits there were when I wrote this article](https://github.com/alvarogonzalezalvarez/ai-portfolio-platform/commits/9b835c9dc974d474d4b276cd8470335b8aaaca8a), 79 are documentation (the ones that start with `docs`): specifications, plans and decisions. More than half of the history is not code.
 
 And that is no small thing, especially since not every change goes through the whole path: a fix that restores what the contract already says, a change of tooling or a correction in a text needs no specification, and some small adjustments to the design had no proposal either (the agent changed the contract directly, in the commit before the implementation). Even so, some changes have more documentation than code. For a throwaway prototype or a proof of concept, this does not pay off; I would not use it there.
 
 <h2 id="what-to-take">What you can take from it</h2>
 
-Although I worked with Claude Code throughout the implementation, specifically with the Opus and Sonnet models, the skeleton of the application and the architecture I designed do not depend on them. At any point during the maintenance and evolution of this site I could switch to any other tool or family of agents if I decided to, without having to change anything. In other words, the application is completely tool-agnostic.
+Although I worked with Claude Code throughout the implementation, specifically with the Opus 5.6 and Sonnet 5.6 models, the skeleton of the application and the architecture I designed do not depend on them. At any point during the maintenance and evolution of this site I could switch to any other tool or family of agents if I decided to, without touching the specs or the checks. In other words, the application is completely tool-agnostic.
 
 The files are Markdown, and the checks are commands that anyone can run. To start in another repository, I would go from the essential to the most complex:
 

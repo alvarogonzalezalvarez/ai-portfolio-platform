@@ -384,8 +384,8 @@ describe.each(ARTICLE_IDS)("both versions of the article %s", (id) => {
 const REPOSITORY = "https://github.com/alvarogonzalezalvarez/ai-portfolio-platform";
 
 describe.each([
-  ["/blog/", "/blog/building-a-website-with-ai-agents-and-spec-driven-development/"],
-  ["/es/blog/", "/es/blog/crear-una-web-con-agentes-de-ia-y-spec-driven-development/"],
+  ["/blog/", "/blog/governing-ai-agents-with-spec-driven-development/"],
+  ["/es/blog/", "/es/blog/gobernar-agentes-de-ia-con-spec-driven-development/"],
 ])("article on how the site was built, listed in %s", (list, path) => {
   const text = articleOf(path);
 
@@ -415,9 +415,13 @@ describe.each([
 
   it("links to the files of the repository at a commit, and not at a branch", () => {
     const links = attributes(text, "a", "href").map((href = "") => href);
-    // Everything below the repository, except its own page and those of its commits.
+    // Everything below the repository, except its own page, those of its commits and a history
+    // that ends at a full commit.
     const files = links.filter(
-      (href) => href.startsWith(`${REPOSITORY}/`) && !href.startsWith(`${REPOSITORY}/commit/`),
+      (href) =>
+        href.startsWith(`${REPOSITORY}/`) &&
+        !href.startsWith(`${REPOSITORY}/commit/`) &&
+        !/^\/commits\/[0-9a-f]{40}$/.test(href.slice(REPOSITORY.length)),
     );
     expect(files.length).toBeGreaterThan(0);
     for (const file of files) {
