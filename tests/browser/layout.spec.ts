@@ -287,7 +287,7 @@ for (const { path } of ALL_PAGES.filter(({ status }) => status === 200)) {
     await page.goto(path);
     const dot = page.locator("#footer .author");
     expect(await dot.evaluate((name) => getComputedStyle(name, "::before").content)).toContain("·");
-    for (const width of [320, 412, 1280]) {
+    for (const width of [320, 412, 768, 1280]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);
       await expect(page.locator("#footer .plain")).toHaveCSS("text-align", "center");
