@@ -13,6 +13,12 @@ interface UiTexts {
   emailLabel: string;
   /** What each area of an article that can scroll has inside. */
   areas: AreaLabels;
+  comments: {
+    title: string;
+    /** Where the comments are and what writing one needs. */
+    note: string;
+    link: string;
+  };
   notFound: {
     title: string;
     message: string;
@@ -30,6 +36,11 @@ export const ui: Record<Locale, UiTexts> = {
     profilesLabel: "Public profiles",
     emailLabel: "e-mail",
     areas: { table: "Table", code: "Code", diagram: "Diagram" },
+    comments: {
+      title: "Comments",
+      note: "Comments are stored in GitHub Discussions, so you need a GitHub account to write one.",
+      link: "See them on GitHub",
+    },
     notFound: {
       title: "Page not found",
       message: "There is no page at this address.",
@@ -45,6 +56,11 @@ export const ui: Record<Locale, UiTexts> = {
     profilesLabel: "Perfiles públicos",
     emailLabel: "e-mail",
     areas: { table: "Tabla", code: "Código", diagram: "Diagrama" },
+    comments: {
+      title: "Comentarios",
+      note: "Los comentarios se guardan en GitHub Discussions, así que para escribir uno necesitas una cuenta de GitHub.",
+      link: "Verlos en GitHub",
+    },
     notFound: {
       title: "Página no encontrada",
       message: "No hay ninguna página en esta dirección.",
