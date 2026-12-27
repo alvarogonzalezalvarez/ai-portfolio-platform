@@ -39,11 +39,11 @@ Not included: custom events, clicks or downloads; a consent banner; a privacy pa
 
 ## To approve
 
-1. **ADR 0004**, and therefore a third-party script on every page of the domain.
+1. **ADR 0004**, and therefore a third-party script on every page of the domain. Approved by the author on 2026-12-27.
 2. **Visitors from the European Union are counted too.** Approved by the author on 2026-12-27: they are the ones of most interest. Until then the automatic mode was on and left them out.
 3. **No consent banner and no privacy page.** No legal assessment has been made. The proposal relies only on what Cloudflare says about cookies, storage and IP addresses. If you want a notice, tell me before approving, because it needs texts of yours.
-4. **The error page is counted**, which shows the broken addresses that people reach.
-5. **Assumption:** the site in Web Analytics is created for the hostname `alvarogonzalezalvarez.com`.
+4. **The error page is counted**, which shows the broken addresses that people reach. Approved by the author on 2026-12-27.
+5. **Hostname:** the site in Web Analytics is `alvarogonzalezalvarez.com`, and the author confirmed on 2026-12-27 that it is set to "Enable with JS Snippet installation".
 
 ## Before the implementation (Author)
 
