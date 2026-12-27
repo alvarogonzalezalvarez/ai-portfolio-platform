@@ -21,3 +21,9 @@ const { title, note, link } = ui[locale].comments;
   <!-- giscus puts its frame here, and brings a reader back to this `id` after signing in. -->
   <div id="comments" class="giscus" {...commentSettings(id, locale)}></div>
 </section>
+
+<script>
+  import { loadCommentsWhenNear } from "../client/comments.ts";
+
+  loadCommentsWhenNear();
+</script>

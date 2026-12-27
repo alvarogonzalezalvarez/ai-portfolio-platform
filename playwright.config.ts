@@ -26,6 +26,7 @@ export default defineConfig({
         "art.spec.ts",
         "blog.spec.ts",
         "capital.spec.ts",
+        "comments.spec.ts",
         "design.spec.ts",
         "layout.spec.ts",
       ],

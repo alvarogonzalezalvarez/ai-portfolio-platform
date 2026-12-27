@@ -1,7 +1,8 @@
-import { devices, expect, test, type Page } from "@playwright/test";
+import { devices, expect, type Page } from "@playwright/test";
 import { LOCALES, PAGES } from "../../src/domain/routes.ts";
 import { contrast, DEEP, luminance, parseColour } from "./colours.ts";
 import { ALL_PAGES } from "./pages.ts";
+import { test } from "./giscus.ts";
 
 const SCHEMES = ["light", "dark"] as const;
 /** The first paragraph of an article, whose first letter has the font of the headings. */

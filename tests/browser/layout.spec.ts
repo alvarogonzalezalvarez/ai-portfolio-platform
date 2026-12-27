@@ -1,8 +1,9 @@
 import { readFileSync } from "node:fs";
-import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 import { ARTICLE_IDS, LOCALES, PAGES } from "../../src/domain/routes.ts";
 import { fileWidths } from "./images.ts";
 import { ALL_PAGES } from "./pages.ts";
+import { test } from "./giscus.ts";
 
 const HOMES = LOCALES.map((locale) => PAGES.home[locale]);
 const ARTICLES = ARTICLE_IDS.flatMap((id) => LOCALES.map((locale) => PAGES[id][locale]));

@@ -1,5 +1,6 @@
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
 import { ALL_PAGES } from "./pages.ts";
+import { test } from "./giscus.ts";
 
 for (const { path, status } of ALL_PAGES) {
   test(`${path} fits a window 320 pixels wide`, async ({ page }) => {
