@@ -2,7 +2,7 @@
 title: "Governing AI Agents with SDD: How I Built This Site"
 description: "Spec-Driven Development in a real project: specs approved before the code, automated checks, and a reviewer with a clean context."
 published: "2026-12-27T00:00:00Z"
-tags: ["ai-agents", "spec-driven-development", "web-technologies", "cloudflare"]
+tags: ["ai-agents", "spec-driven-development", "web-architecture", "web-technologies", "cloudflare"]
 image:
   src: "/blog/img/repository-cover.png"
   width: 1200
