@@ -33,7 +33,7 @@ Rules for using it:
 
 - The automatic mode stays off, because it changes the HTML at the edge.
 - The script is loaded only on the domain of the site, and after the page has loaded.
-- It is not loaded when the address holds the session of a reader of the comments, because it sends the whole address.
+- It is not loaded when the address holds the session of a reader of the comments, because the script can read the whole address. The version read on 2026-12-28 leaves the query out of what it sends, but it is published without a version.
 - This is not a general permission: another third-party script needs its own decision.
 
 ### Consequences
