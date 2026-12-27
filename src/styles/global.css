@@ -282,7 +282,7 @@ main:has(> .deep:last-child) + .site-footer::before {
 }
 
 @media (width >= 40rem) {
-  .site-footer .address {
+  .site-footer :is(.address, .privacy) {
     margin-inline-start: var(--space-page);
   }
 }
