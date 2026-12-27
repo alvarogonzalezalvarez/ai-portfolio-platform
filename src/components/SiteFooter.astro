@@ -1,6 +1,6 @@
 ---
 import { getAuthor } from "../content.ts";
-import type { Locale } from "../domain/routes.ts";
+import { PAGES, type Locale } from "../domain/routes.ts";
 import { ui } from "../i18n/ui.ts";
 import ProfileLinks from "./ProfileLinks.astro";
 
@@ -26,5 +26,8 @@ const year = new Date().getUTCFullYear();
         {ui[locale].emailLabel}: <a href={`mailto:${email}`}>{email}</a>
       </li>
     )}
+    <li>
+      <a href={PAGES.privacy[locale]}>{ui[locale].privacyLabel}</a>
+    </li>
   </ul>
 </footer>
