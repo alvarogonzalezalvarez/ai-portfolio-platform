@@ -34,7 +34,9 @@ None.
 - **Code:** `src/views/Home.astro`, `src/content.config.ts`, the two files of `content/pages/home/`, the tests of the home pages, and a line of `README.md`.
 - **Dependencies and decision records:** none.
 
-## To approve
+## Approved by the author
+
+The author approved these four points on 2026-12-28.
 
 1. **Place:** between the about section and the resume. The resume is long, and few visitors would reach the section below it.
 2. **One article**, without cover or tags.
