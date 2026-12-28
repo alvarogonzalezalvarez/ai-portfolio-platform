@@ -22,6 +22,16 @@ async function boxOf(locator: Locator) {
   return { ...box, right: box.x + box.width, bottom: box.y + box.height };
 }
 
+/** `decode()` can reject a lazy image that has not started to load, so wait for it first. */
+async function scrollToImage(image: Locator) {
+  await image.scrollIntoViewIfNeeded();
+  await expect(image).toHaveJSProperty("complete", true);
+  await image.evaluate(async (element) => {
+    if (!(element instanceof HTMLImageElement)) throw new Error("Not an image");
+    await element.decode();
+  });
+}
+
 /** The outline of the element with the focus, against what is around it. */
 async function focusContrast(page: Page): Promise<number> {
   const { outline, style, around } = await page.evaluate(() => {
@@ -45,10 +55,9 @@ for (const path of ARTICLES) {
     const images = await page.locator(".prose img").all();
     expect(images.length).toBeGreaterThan(0);
     for (const image of images) {
-      await image.scrollIntoViewIfNeeded();
-      const { original, shown } = await image.evaluate(async (element) => {
+      await scrollToImage(image);
+      const { original, shown } = await image.evaluate((element) => {
         if (!(element instanceof HTMLImageElement)) throw new Error("Not an image");
-        await element.decode();
         return { original: element.src, shown: element.currentSrc };
       });
       if (!/\.(png|jpe?g)$/.test(original)) continue;
@@ -403,10 +412,7 @@ test("a diagram follows the colour scheme inside its page", async ({ page }) => 
     await page.emulateMedia({ colorScheme });
     await openSampleArticle(page);
     const diagram = page.locator("figure img");
-    await diagram.scrollIntoViewIfNeeded();
-    await diagram.evaluate(async (image) => {
-      if (image instanceof HTMLImageElement) await image.decode();
-    });
+    await scrollToImage(diagram);
     const { data } = await sharp(await diagram.screenshot())
       .extract({ left: 40, top: 40, width: 20, height: 10 })
       .removeAlpha()
