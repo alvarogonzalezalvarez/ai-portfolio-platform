@@ -7,7 +7,10 @@ import { test } from "./giscus.ts";
 
 const HOMES = LOCALES.map((locale) => PAGES.home[locale]);
 const ARTICLES = ARTICLE_IDS.flatMap((id) => LOCALES.map((locale) => PAGES[id][locale]));
-const SECTIONS = ["#about", "#resume", "#portfolio", "#contact"];
+/** The sections that the menu leads to. */
+const MENU_SECTIONS = ["#about", "#resume", "#portfolio", "#contact"];
+/** Every section with its title at the side on a wide window. */
+const SECTIONS = ["#about", "#latest-article", "#resume", "#portfolio", "#contact"];
 
 async function boxOf(locator: Locator) {
   const box = await locator.boundingBox();
@@ -107,7 +110,7 @@ for (const path of HOMES) {
     test(`${path} keeps the menu at hand at ${width} pixels`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);
-      for (const section of SECTIONS) {
+      for (const section of MENU_SECTIONS) {
         // Without scrolling back: the link is where the visitor is.
         const link = page.locator(`.site-header a[href="${section}"]`);
         await expect(link).toBeInViewport();
