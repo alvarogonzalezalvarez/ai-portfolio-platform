@@ -4,7 +4,8 @@ import Masthead from "../components/Masthead.astro";
 import ProfileLinks from "../components/ProfileLinks.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
-import { getAuthor, getHomeTexts, getProjects, getResume } from "../content.ts";
+import { getArticles, getAuthor, getHomeTexts, getProjects, getResume } from "../content.ts";
+import { formatDate } from "../domain/dates.ts";
 import { profilePageGraph, serializeJsonLd } from "../domain/jsonld.ts";
 import { linkAttributes } from "../domain/links.ts";
 import { AUTHOR_PREVIEW } from "../domain/preview.ts";
@@ -21,6 +22,10 @@ const texts = await getHomeTexts(locale);
 const resume = await getResume(locale);
 const projects = await getProjects();
 const author = await getAuthor();
+// The first one of the list that the blog page shows.
+const [latest] = await getArticles(locale);
+if (!latest) throw new Error("There is no article for the home page");
+const { data: article } = latest.entry;
 const { title, description, nav } = texts;
 const jsonLd = profilePageGraph({
   author,
@@ -60,6 +65,26 @@ const seo = {
         {texts.about.paragraphs.map((paragraph) => (
           <p>{paragraph}</p>
         ))}
+      </div>
+    </section>
+
+    <section id="latest-article" class="area split ruled">
+      <h2>{texts.latest.heading}</h2>
+      <div class="area-content text">
+        <article>
+          <p class="byline">
+            <time datetime={article.published.toISOString()}>
+              {formatDate(article.published, locale)}
+            </time>
+          </p>
+          <h3>
+            <a href={PAGES[latest.id][locale]}>{article.title}</a>
+          </h3>
+          <p>{article.description}</p>
+        </article>
+        <p>
+          <a href={PAGES.blog[locale]}>{texts.latest.all}</a>
+        </p>
       </div>
     </section>
 

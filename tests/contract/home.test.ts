@@ -12,9 +12,12 @@ const HOMES = [
     file: "index.html",
     recorded: homeEn,
     blog: "/blog/",
+    blogFile: "blog/index.html",
+    allArticles: "See all articles",
     privacy: "/privacy/",
     headings: [
       "About Me",
+      "Latest Article",
       "Resume",
       "Check out some of the projects I've worked on",
       "Get In Touch",
@@ -27,9 +30,12 @@ const HOMES = [
     file: "es/index.html",
     recorded: homeEs,
     blog: "/es/blog/",
+    blogFile: "es/blog/index.html",
+    allArticles: "Ver todos los artículos",
     privacy: "/es/privacidad/",
     headings: [
       "Sobre Mí",
+      "Último Artículo",
       "CV",
       "Echa un vistazo a algunos de los proyectos en los que he trabajado",
       "Cómo Contactar",
@@ -39,7 +45,7 @@ const HOMES = [
   },
 ] as const;
 
-const SECTIONS = ["about", "resume", "portfolio", "contact"];
+const SECTIONS = ["about", "latest-article", "resume", "portfolio", "contact"];
 
 /** The texts and the resume that a home page is built from. */
 function contentOf(locale: string): unknown[] {
@@ -90,6 +96,19 @@ function facts(root: HTMLElement) {
     }
   }
   return blocks;
+}
+
+/** The date, title, link and description of an article, however it is laid out. */
+function summaryOf(article: HTMLElement | null | undefined, description: string) {
+  const time = article?.querySelector("time");
+  const link = article?.querySelector("h3 a");
+  return {
+    datetime: time?.getAttribute("datetime"),
+    date: normalize(time?.text ?? ""),
+    title: normalize(link?.text ?? ""),
+    href: link?.getAttribute("href"),
+    description: normalize(article?.querySelector(description)?.text ?? ""),
+  };
 }
 
 it("states the same facts in both languages", () => {
@@ -149,12 +168,37 @@ describe.each(HOMES)("home page in $locale", (home) => {
     expect(privateData(read(home.file))).toEqual([]);
   });
 
-  it("has the four sections in order, each with its heading", () => {
+  it("has the five sections in order, each with its heading", () => {
     const sections = root
       .querySelectorAll("main section")
       .filter((section) => SECTIONS.includes(section.id));
     expect(sections.map((section) => section.id)).toEqual(SECTIONS);
     expect(sections.map((section) => section.querySelector("h2")?.text)).toEqual(home.headings);
+  });
+
+  describe("latest article", () => {
+    const section = root.querySelector("#latest-article");
+    const first = document(home.blogFile).querySelector("article");
+
+    it("is the first one of the blog page, and only that one", () => {
+      expect(section?.querySelectorAll("article")).toHaveLength(1);
+      const expected = summaryOf(first, ".summary");
+      expect(Object.values(expected)).not.toContain("");
+      expect(expected.href).toBeDefined();
+      expect(summaryOf(section?.querySelector("article"), "h3 + p")).toEqual(expected);
+    });
+
+    it("is followed by a link to the blog page", () => {
+      const after = section?.querySelectorAll("article ~ p a") ?? [];
+      expect(after.map((a) => [a.text.trim(), a.getAttribute("href")])).toEqual([
+        [home.allArticles, home.blog],
+      ]);
+    });
+
+    it("has no image and no tags", () => {
+      expect(section).not.toBeNull();
+      expect(section?.querySelectorAll("img, picture, svg, .tags")).toEqual([]);
+    });
   });
 
   it("covers work, certifications, courses, education and skills in the resume", () => {
@@ -177,7 +221,7 @@ describe.each(HOMES)("home page in $locale", (home) => {
 
   it("shows the projects of the previous site that still work, with name, type, image and link", () => {
     const { texts, links: recorded, images } = home.recorded;
-    const start = texts.indexOf(home.headings[2]) + 1;
+    const start = texts.indexOf(home.headings[3]) + 1;
     const first = recorded.indexOf("https://feinaactiva.gencat.cat/web/guest/home");
     const pictures = images.filter(({ src }) => src.startsWith("/images/portfolio/"));
     const previous = pictures.map(({ src }, index) => ({
