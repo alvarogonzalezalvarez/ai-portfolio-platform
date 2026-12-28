@@ -20,6 +20,7 @@ const home = defineCollection({
       contact: text,
     }),
     about: z.strictObject({ heading: text, paragraphs: z.array(text).min(1) }),
+    latest: z.strictObject({ heading: text, all: text }),
     resume: z.strictObject({
       heading: text,
       work: text,
