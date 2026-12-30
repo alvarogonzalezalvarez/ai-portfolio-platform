@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- The letter is an outline of Newsreader, fitted to the pixels of a 16×16 icon.
+    public/favicon.png is a picture of this file: make it again after a change. -->
+  <rect width="32" height="32" rx="6" fill="#0a4a52"/>
+  <path fill="#fff" d="M10.22 22L10.22 20L19.63 20L19.63 22ZM24.87 25.37L27.26 26L27.26 28L17.74 28L17.74 26L19.99 25.48L14.52 11.78L15.07 11.78L10 25.44L12.23 26L12.23 28L4.74 28L4.74 26L6.89 25.48L13.07 9.92L18.5 9.92ZM14.53 8L16.75 4L20.96 4L20.96 4.7L16.61 8Z"/>
+</svg>
