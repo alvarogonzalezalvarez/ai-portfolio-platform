@@ -188,6 +188,10 @@ const linksOf = (file: string, rel: string) =>
     .querySelectorAll(`link[rel~="${rel}"]`)
     .map(({ attributes: { href, type, sizes } }) => ({ href, type, sizes }));
 
+/** The deep colour of the site, as `tokens.css` declares it. */
+const deepColour = () =>
+  /--color-deep: (#[0-9a-f]{6});/.exec(readFileSync("src/styles/tokens.css", "utf8"))?.[1];
+
 describe("icons", () => {
   it.each(htmlFiles)("are a PNG and an SVG for the tab of %s", (file) => {
     // A browser that does not read SVG icons keeps the PNG.
@@ -210,6 +214,24 @@ describe("icons", () => {
     expect({ format, width, height }).toEqual({ format: "png", width: 96, height: 96 });
   });
 
+  it("show the same drawing in both files of the tab", async () => {
+    const [png, svg] = await Promise.all(
+      ["favicon.png", "favicon.svg"].map((file) =>
+        sharp(`${DIST}/${file}`).resize(96, 96).ensureAlpha().raw().toBuffer(),
+      ),
+    );
+    const differences = [...(png ?? [])].map((value, i) => Math.abs(value - (svg?.[i] ?? 0)));
+    // Two programs draw the edges of the shapes a little differently.
+    const average = differences.reduce((sum, value) => sum + value, 0) / differences.length;
+    expect(average, "Make favicon.png again from favicon.svg").toBeLessThan(1);
+  });
+
+  it("have the deep colour of the site behind the letters of the home screen", async () => {
+    const icon = sharp(`${DIST}/apple-touch-icon.png`);
+    const corner = await icon.extract({ left: 0, top: 0, width: 1, height: 1 }).raw().toBuffer();
+    expect(`#${corner.toString("hex")}`).toBe(deepColour());
+  });
+
   it("fill the square of the home screen, without transparency", async () => {
     const icon = sharp(`${DIST}/apple-touch-icon.png`);
     const { format, width, height } = await icon.metadata();
@@ -225,13 +247,15 @@ describe("icons", () => {
       const [, , width, height] = (elements[0]?.getAttribute("viewBox") ?? "").split(" ");
       expect(Number(width)).toBeGreaterThan(0);
       expect(height).toBe(width);
+      // A size of its own could give it another shape.
+      expect(elements[0]?.attributes).not.toHaveProperty("width");
+      expect(elements[0]?.attributes).not.toHaveProperty("height");
       expect(elements.map((element) => element.rawTagName)).toEqual(["svg", "rect", "path"]);
       expect(svg).not.toMatch(/href|url\(|@import|<\?xml-stylesheet/i);
     });
 
     it("has only white and the deep colour of the site", () => {
-      const tokens = readFileSync("src/styles/tokens.css", "utf8");
-      const deep = /--color-deep: (#[0-9a-f]{6});/.exec(tokens)?.[1];
+      const deep = deepColour();
       expect(deep).toBeDefined();
       // Every shape names its colour: without one, it would be black.
       const [, ...shapes] = elements;
