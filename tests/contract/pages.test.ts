@@ -1,4 +1,5 @@
 import { readFileSync, statSync } from "node:fs";
+import { parse } from "node-html-parser";
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import { ARTICLE_IDS, LOCALES, PAGES, pageUrl, type PageId } from "../../src/domain/routes.ts";
@@ -10,6 +11,7 @@ import {
   indexableFiles,
   isNoindex,
   isServed,
+  read,
   urlOf,
 } from "./dist.ts";
 import { article as previousArticle, PREVIOUS_PAGES } from "./previous.ts";
@@ -181,10 +183,62 @@ it("declares the publication date of an article, and its previous tag first", ()
   expect(content("article:tag")).toBe(previousArticle.meta["article:tag"]);
 });
 
-it.each(htmlFiles)("declares /favicon.png as the only icon of %s", (file) => {
-  const icons = document(file).querySelectorAll('link[rel~="icon"]');
-  expect(icons.map((icon) => icon.getAttribute("href"))).toEqual(["/favicon.png"]);
-  expect(isServed("/favicon.png")).toBe(true);
+const linksOf = (file: string, rel: string) =>
+  document(file)
+    .querySelectorAll(`link[rel~="${rel}"]`)
+    .map(({ attributes: { href, type, sizes } }) => ({ href, type, sizes }));
+
+describe("icons", () => {
+  it.each(htmlFiles)("are a PNG and an SVG for the tab of %s", (file) => {
+    // A browser that does not read SVG icons keeps the PNG.
+    expect(linksOf(file, "icon")).toEqual([
+      { href: "/favicon.png", type: "image/png", sizes: "96x96" },
+      { href: "/favicon.svg", type: "image/svg+xml", sizes: "any" },
+    ]);
+    expect(isServed("/favicon.png")).toBe(true);
+    expect(isServed("/favicon.svg")).toBe(true);
+  });
+
+  it.each(htmlFiles)("are a single one for the home screen on %s", (file) => {
+    const links = linksOf(file, "apple-touch-icon");
+    expect(links.map(({ href }) => href)).toEqual(["/apple-touch-icon.png"]);
+    expect(isServed("/apple-touch-icon.png")).toBe(true);
+  });
+
+  it("have 96 pixels in the PNG of the tab", async () => {
+    const { format, width, height } = await sharp(`${DIST}/favicon.png`).metadata();
+    expect({ format, width, height }).toEqual({ format: "png", width: 96, height: 96 });
+  });
+
+  it("fill the square of the home screen, without transparency", async () => {
+    const icon = sharp(`${DIST}/apple-touch-icon.png`);
+    const { format, width, height } = await icon.metadata();
+    expect({ format, width, height }).toEqual({ format: "png", width: 180, height: 180 });
+    expect((await icon.stats()).isOpaque).toBe(true);
+  });
+
+  describe("SVG of the tab", () => {
+    const svg = read("favicon.svg");
+    const elements = parse(svg).querySelectorAll("*");
+
+    it("is square and has only shapes, so it needs no font and no other file", () => {
+      const [, , width, height] = (elements[0]?.getAttribute("viewBox") ?? "").split(" ");
+      expect(Number(width)).toBeGreaterThan(0);
+      expect(height).toBe(width);
+      expect(elements.map((element) => element.rawTagName)).toEqual(["svg", "rect", "path"]);
+      expect(svg).not.toMatch(/href|url\(|@import|<\?xml-stylesheet/i);
+    });
+
+    it("has only white and the deep colour of the site", () => {
+      const tokens = readFileSync("src/styles/tokens.css", "utf8");
+      const deep = /--color-deep: (#[0-9a-f]{6});/.exec(tokens)?.[1];
+      expect(deep).toBeDefined();
+      // Every shape names its colour: without one, it would be black.
+      const [, ...shapes] = elements;
+      expect(shapes.map((shape) => shape.getAttribute("fill"))).toEqual([deep, "#fff"]);
+      expect(svg).not.toMatch(/\b(stroke|style|opacity|color)\b/i);
+    });
+  });
 });
 
 it("has every page below /es/ in Spanish, and every other one in English", () => {
