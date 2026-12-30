@@ -34,8 +34,10 @@ None.
 - **Code:** `src/layouts/Base.astro`, three files in `public/`, a source drawing in `src/assets/icons/`, and `tests/contract/pages.test.ts`.
 - **Dependencies and decision records:** none.
 
-## For the author to approve
+## Approved by the author
 
-1. **"Á" in the tab and "ÁGÁ" on the home screen.** Agreed in the conversation of 2026-12-30.
+The author approved these three points on 2026-12-30.
+
+1. **"Á" in the tab and "ÁGÁ" on the home screen.**
 2. **Colours:** white on `#0a4a52`, the same with a light or a dark system. On a dark tab bar the square stands out little, but the white letter does.
 3. **Initials:** "ÁGÁ" stands for Álvaro González Álvarez, the name that the site already shows. The change states no other fact about the author.
