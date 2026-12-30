@@ -102,11 +102,23 @@ Until a later change updates it, the 2016 article in English SHALL keep the titl
 - **THEN** its title, meta description and `h1` equal the recorded texts of the previous site
 
 ### Requirement: Favicon
-Every page, including the error page, SHALL declare `/favicon.png` as its icon.
+Every page, including the error page, SHALL declare two versions of its icon: `/favicon.png` and, for the browsers that read it, `/favicon.svg`. Both SHALL show the same drawing, in white on the deep colour of the site, and stay sharp on dense screens.
 
 #### Scenario: Icon link
 - **WHEN** a page is built
-- **THEN** it has one icon link, which leads to `/favicon.png`, and the site serves that file
+- **THEN** it has two icon links, which lead to `/favicon.png` and `/favicon.svg` with their content types, and the site serves both files
+
+#### Scenario: Size of the PNG icon
+- **WHEN** `/favicon.png` is read
+- **THEN** it is a square PNG of 96 pixels, and its icon link declares that size
+
+#### Scenario: SVG icon stands alone
+- **WHEN** `/favicon.svg` is read
+- **THEN** it is square, its letter is a shape and not text that needs a font, and it loads no other file
+
+#### Scenario: Colours of the icon
+- **WHEN** the colours of `/favicon.svg` are read
+- **THEN** they are only white and the deep colour of the site
 
 ### Requirement: Article structured data
 Every article SHALL include JSON-LD that describes it as an `Article` with its headline, description, image, publication and modification dates, language and URL. Its author SHALL be `https://alvarogonzalezalvarez.com/#person`.
@@ -207,3 +219,14 @@ Every article SHALL name its author in its metadata, for the services that do no
 #### Scenario: Author declared
 - **WHEN** an article is built
 - **THEN** it has exactly one `author` meta element, whose content is the name of `#person` in its JSON-LD and appears in the header of the article
+
+### Requirement: Home screen icon
+Every page, including the error page, SHALL declare `/apple-touch-icon.png` as the icon for the home screen of a phone.
+
+#### Scenario: Home screen icon link
+- **WHEN** a page is built
+- **THEN** it has one `apple-touch-icon` link, which leads to `/apple-touch-icon.png`, and the site serves that file
+
+#### Scenario: Home screen icon fills its square
+- **WHEN** `/apple-touch-icon.png` is read
+- **THEN** it is a PNG of 180×180 pixels without transparency, because the phone rounds the corners by itself
