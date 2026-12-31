@@ -7,7 +7,7 @@ nav:
   home: "Inicio"
   about: "Sobre mí"
   resume: "CV"
-  projects: "Proyectos"
+  works: "Trabajos"
   contact: "Contacto"
 about:
   heading: "Sobre Mí"
@@ -27,8 +27,8 @@ resume:
   courses: "Cursos"
   education: "Estudios"
   skills: "Habilidades"
-projects:
-  heading: "Echa un vistazo a algunos de los proyectos en los que he trabajado"
+works:
+  heading: "Echa un vistazo a algunas de las webs en las que he trabajado"
 contact:
   heading: "Cómo Contactar"
   lead: "Puedes contactar conmigo en cualquier momento por correo electrónico. También puedes visitar cualquiera de mis redes sociales."

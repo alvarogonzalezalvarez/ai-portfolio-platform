@@ -4,7 +4,7 @@ import Masthead from "../components/Masthead.astro";
 import ProfileLinks from "../components/ProfileLinks.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
-import { getArticles, getAuthor, getHomeTexts, getProjects, getResume } from "../content.ts";
+import { getArticles, getAuthor, getHomeTexts, getResume, getWorks } from "../content.ts";
 import { formatDate } from "../domain/dates.ts";
 import { profilePageGraph, serializeJsonLd } from "../domain/jsonld.ts";
 import { linkAttributes } from "../domain/links.ts";
@@ -20,7 +20,7 @@ interface Props {
 const { locale } = Astro.props;
 const texts = await getHomeTexts(locale);
 const resume = await getResume(locale);
-const projects = await getProjects();
+const works = await getWorks();
 const author = await getAuthor();
 // The first one of the list that the blog page shows.
 const [latest] = await getArticles(locale);
@@ -38,7 +38,7 @@ const links = [
   { href: "#home", label: nav.home },
   { href: "#about", label: nav.about },
   { href: "#resume", label: nav.resume },
-  { href: "#portfolio", label: nav.projects },
+  { href: "#portfolio", label: nav.works },
   { href: "#contact", label: nav.contact },
   { href: PAGES.blog[locale], label: ui[locale].blogLabel },
 ];
@@ -164,21 +164,21 @@ const seo = {
     </section>
 
     <section id="portfolio" class="area split tint">
-      <h2>{texts.projects.heading}</h2>
-      <ul class="projects area-content">
-        {projects.map((project) => (
+      <h2>{texts.works.heading}</h2>
+      <ul class="works area-content">
+        {works.map((work) => (
           <li class="panel">
-            <a href={project.url} {...linkAttributes(project.url)}>
+            <a href={work.url} {...linkAttributes(work.url)}>
               <img
-                src={project.image.src}
-                alt={project.name}
-                width={project.image.width}
-                height={project.image.height}
+                src={work.image.src}
+                alt={work.name}
+                width={work.image.width}
+                height={work.image.height}
                 loading="lazy"
               />
-              <h3>{project.name}</h3>
+              <h3>{work.name}</h3>
             </a>
-            <p>{project.type[locale]}</p>
+            <p>{work.type[locale]}</p>
           </li>
         ))}
       </ul>

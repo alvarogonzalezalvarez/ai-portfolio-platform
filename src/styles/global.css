@@ -120,7 +120,7 @@ img {
 .inline,
 .plain,
 .tags,
-.projects {
+.works {
   padding: 0;
   list-style: none;
 }
@@ -572,7 +572,7 @@ article > .masthead {
 
 /* Panels: a picture and a name in a link that covers the panel, and a note outside it. */
 
-.projects {
+.works {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr));
   gap: var(--space-medium);
