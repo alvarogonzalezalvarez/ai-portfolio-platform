@@ -14,8 +14,8 @@
     "id": "this-website",
     "name": { "en": "alvarogonzalezalvarez.com", "es": "alvarogonzalezalvarez.com" },
     "text": {
-      "en": "My portfolio, online CV and lab. Built with AI agents without losing governance of the architecture: specs, ADRs, human gates and CI. Designed for SEO and AI friendliness.",
-      "es": "Mi portfolio, CV online y laboratorio de pruebas. Desarrollado con agentes de IA sin perder el gobierno de la arquitectura: specs, ADRs, human gates y CI. Pensado para SEO y AI friendliness."
+      "en": "My portfolio, online CV and lab. Built with AI agents without losing governance of the architecture: specs, ADRs, human gates, CI and a technical foundation designed for SEO and AI friendliness.",
+      "es": "Mi portfolio, CV online y laboratorio de pruebas. Desarrollado con agentes de IA sin perder el gobierno de la arquitectura: specs, ADRs, human gates, CI y una base técnica diseñada para SEO y AI friendliness."
     },
     "keywords": ["OpenSpec", "Astro", "Playwright", "Cloudflare Workers"],
     "repository": "https://github.com/alvarogonzalezalvarez/ai-portfolio-platform",
