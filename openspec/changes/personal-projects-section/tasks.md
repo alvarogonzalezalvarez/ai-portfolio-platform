@@ -15,12 +15,12 @@
 ## 3. Menu and layout
 
 - [ ] 3.1 Change the gap of the menu, the width where the languages go side by side and the limits of `--space-menu`, as `design.md` says, with a test of "Compact menu" and the new widths in "keeps the menu at hand". Check: they pass in both languages, and the one of "Compact menu" fails with the old gap.
-- [ ] 3.2 Adapt `tests/browser/layout.spec.ts` and `tests/browser/design.spec.ts` to the new section, and add the test of its accessible names. Check: the tests of the columns, the menu, the backgrounds and the names pass.
+- [ ] 3.2 Adapt `tests/browser/layout.spec.ts` and `tests/browser/design.spec.ts` to the new section, and add the test of its accessible names. Check: the tests of the columns, the menu, the backgrounds and the names pass, with "Demo (en inglés): Governed cache invalidation" among the names in Spanish.
 - [ ] 3.3 Look at both home pages at 320, 412, 704 and 1280 pixels, in light and dark. Check: the screenshots exist, nothing is cut, and the author has their paths.
 
 ## 4. Integration
 
-- [ ] 4.1 If the author approved it, replace the entry of `docs/roadmap.md` about AI and MCP demos with the text of `proposal.md`. Check: the entry is the approved text, word for word.
+- [ ] 4.1 Replace the entry of `docs/roadmap.md` about AI and MCP demos with the approved text of `proposal.md`. Check: the entry is the approved text, word for word.
 - [ ] 4.2 Run `pnpm verify`, `pnpm test:container`, `pnpm test:worker`, `pnpm test:browser` and `pnpm test:lighthouse`. Check: all pass.
 
 ## Workflow follow-up

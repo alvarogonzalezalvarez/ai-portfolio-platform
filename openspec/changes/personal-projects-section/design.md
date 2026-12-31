@@ -29,24 +29,24 @@ An array, one object for each project:
 ```json
 {
   "id": "governed-cache-invalidation",
-  "name": { "en": "…", "es": "…" },
+  "name": { "en": "…" },
   "text": { "en": "…", "es": "…" },
-  "technologies": ["TypeScript", "MCP"],
+  "keywords": ["MCP", "Evals"],
   "repository": "https://…",
-  "demo": "https://…",
+  "demo": { "url": "https://…", "inSpanish": false },
   "article": "repository"
 }
 ```
 
-`demo` and `article` are optional. `article` is one of `ARTICLE_IDS`, so an unknown one fails the build and the address comes from `PAGES`, in the language of the page. One file for each language, as in the resume, would repeat the links and technologies and could disagree.
+`demo` and `article` are optional. `keywords` holds technologies and practices, which is why it is not called `technologies`. `name.es` is optional too: without it, the page in Spanish shows the English name with `lang="en"` on its heading, so that a screen reader pronounces it well. `inSpanish` is required in a demo, so that nobody forgets it: when it is false, the link in Spanish says "Demo (en inglés)". A fixed text would be wrong with the first demo in Spanish. `article` is one of `ARTICLE_IDS`, so an unknown one fails the build and the address comes from `PAGES`, in the language of the page. One file for each language, as in the resume, would repeat the links and keywords and could disagree.
 
 ### The order comes from the file
 The author asked for the order of the file, so an `order` field would be a second truth to keep up to date. The `file` loader of Astro accepts a `parser`: it reads the array and adds the position of each entry as `order`, and `getPersonalProjects()` in `src/content.ts` sorts by it. Astro only warns about a repeated `id` and drops an entry, but the contract test that compares the page with the file notices.
 
 ### Markup in `Home.astro`
-A `section` with the identifier `personal-projects` and the classes `area split ruled`, between about and latest article, whose `area-content text` holds an `article` for each project: the name (`h3`), the text (`p`), the technologies (`ul.tags`, as in the resume) and the links (`ul.inline`). The converter to Markdown already keeps two lists in a row apart. It was tried with this markup.
+A `section` with the identifier `personal-projects` and the classes `area split ruled`, between about and latest article, whose `area-content text` holds an `article` for each project: the name (`h3`), the text (`p`), the keywords (`ul.tags`, as in the resume) and the links (`ul.inline`). The converter to Markdown already keeps two lists in a row apart. It was tried with this markup.
 
-The name is not a link: with up to three destinations, none is the obvious one. Each link has an `aria-label` with its visible text first and then the project ("Repository: This website"). `linkAttributes` opens the repository and the demo in a new tab, also the demo, because its subdomain is another host, and the article in the same one.
+The name is not a link: with up to three destinations, none is the obvious one. Each link has an `aria-label` with its visible text first and then the project ("Repository: This website"). An attribute cannot mark a part of its text as English, so the name of the demo inside the label in Spanish is not marked; its heading is. `linkAttributes` opens the repository and the demo in a new tab, also the demo, because its subdomain is another host, and the article in the same one.
 
 The panels of the work for clients are not reused: they are made for a picture and one link, and looking alike is what this change avoids. The only new style expected is a separation between projects, with the existing tokens.
 
@@ -76,7 +76,7 @@ Nothing here has to be undone for it: it can read the same collection, the home 
 
 - [The resume starts lower with each project] → Accepted for now: the projects are short, the menu leads to the resume, and the roadmap has the page that will limit them.
 - [A saved link in Spanish called "Proyectos"] → It led to `#portfolio`, which still shows the same work.
-- [The text of the demo depends on its live model staying on] → In the proposal, for the author to decide.
+- [The text of the demo depends on its live model staying on] → The author knows it, and changes the text if that model is turned off for good.
 
 ## Migration Plan
 
