@@ -26,7 +26,7 @@ Every page SHALL have a header with the deep turquoise background, which holds i
 
 #### Scenario: Reading areas
 - **WHEN** a home page is opened
-- **THEN** the about, latest article and resume sections have the plain background of the page, and the projects section a different one
+- **THEN** the about, personal projects, latest article and resume sections have the plain background of the page, and the works section a different one
 
 ### Requirement: Own fonts
 Headings and the capital letter of an article SHALL use a serif font, and the rest of the text a sans-serif one. The site SHALL serve both itself, and the text SHALL be visible while they load.
@@ -71,15 +71,15 @@ The header of the home, blog and article pages SHALL have a decorative picture o
 - **THEN** its header shows the code to the right of the portrait or the cover, and the picture of the lines is not downloaded
 
 ### Requirement: Layout adapts to the width
-On a wide window, the home page SHALL show the title of each section after the first beside its content, the dates of each resume entry beside its description, and the projects in two columns. On a phone, all of them SHALL be in a single column.
+On a wide window, the home page SHALL show the title of each section after the first beside its content, the dates of each resume entry beside its description, the works in two columns and the personal projects in one. On a phone, all of them SHALL be in a single column.
 
 #### Scenario: Wide window
 - **WHEN** a home page is opened at 1280 pixels wide
-- **THEN** the title of each section is to the left of its content, the date of each job is to the left of its description, and the eight projects form four rows of two
+- **THEN** the title of each section is to the left of its content, the date of each job is to the left of its description, the eight works form four rows of two, and each personal project has its own row
 
 #### Scenario: Phone
 - **WHEN** a home page is opened at 412 pixels wide
-- **THEN** the title of each section is above its content, the date of each job is above its description, and each project has its own row
+- **THEN** the title of each section is above its content, the date of each job is above its description, and each work and each personal project has its own row
 
 #### Scenario: Reading order
 - **WHEN** a home page is read by its markup
@@ -184,3 +184,10 @@ The text of every article SHALL start with a capital letter three lines high, in
 #### Scenario: Same word
 - **WHEN** the first paragraph of an article is read by its accessibility tree
 - **THEN** its first word is whole, without a space or a break after the capital letter
+
+### Requirement: Compact menu
+The links of the menu of a home page SHALL take at most three lines in a window 320 pixels wide, two from 412 pixels and one from 704 pixels, with all of them visible.
+
+#### Scenario: Lines of the menu
+- **WHEN** a home page is opened in either language at 320, 412, 704 and 1280 pixels wide
+- **THEN** its menu shows all its links, in at most three, two, one and one lines, respectively
