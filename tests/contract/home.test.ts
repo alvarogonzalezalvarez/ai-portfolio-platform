@@ -19,9 +19,11 @@ const HOMES = [
       "About Me",
       "Latest Article",
       "Resume",
-      "Check out some of the projects I've worked on",
+      "Check out some of the websites I've worked on",
       "Get In Touch",
     ],
+    /** The heading of the works on the previous site. */
+    recordedWorks: "Check out some of the projects I've worked on",
     resume: ["Work", "Certifications", "Courses", "Education", "Skills"],
     navigation: ["Home", "About", "Resume", "Works", "Contact"],
   },
@@ -37,11 +39,12 @@ const HOMES = [
       "Sobre Mí",
       "Último Artículo",
       "CV",
-      "Echa un vistazo a algunos de los proyectos en los que he trabajado",
+      "Echa un vistazo a algunas de las webs en las que he trabajado",
       "Cómo Contactar",
     ],
+    recordedWorks: "Echa un vistazo a algunos de los proyectos en los que he trabajado",
     resume: ["Experiencia", "Certificaciones", "Cursos", "Estudios", "Habilidades"],
-    navigation: ["Inicio", "Sobre mí", "CV", "Proyectos", "Contacto"],
+    navigation: ["Inicio", "Sobre mí", "CV", "Trabajos", "Contacto"],
   },
 ] as const;
 
@@ -219,9 +222,9 @@ describe.each(HOMES)("home page in $locale", (home) => {
     ]);
   });
 
-  it("shows the projects of the previous site that still work, with name, type, image and link", () => {
+  it("shows the works of the previous site that are still online, with name, type, image and link", () => {
     const { texts, links: recorded, images } = home.recorded;
-    const start = texts.indexOf(home.headings[3]) + 1;
+    const start = texts.indexOf(home.recordedWorks) + 1;
     const first = recorded.indexOf("https://feinaactiva.gencat.cat/web/guest/home");
     const pictures = images.filter(({ src }) => src.startsWith("/images/portfolio/"));
     const previous = pictures.map(({ src }, index) => ({

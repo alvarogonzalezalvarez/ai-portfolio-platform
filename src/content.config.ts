@@ -16,7 +16,7 @@ const home = defineCollection({
       home: text,
       about: text,
       resume: text,
-      projects: text,
+      works: text,
       contact: text,
     }),
     about: z.strictObject({ heading: text, paragraphs: z.array(text).min(1) }),
@@ -29,7 +29,7 @@ const home = defineCollection({
       education: text,
       skills: text,
     }),
-    projects: z.strictObject({ heading: text }),
+    works: z.strictObject({ heading: text }),
     contact: z.strictObject({ heading: text, lead: text }),
   }),
 });
@@ -109,8 +109,8 @@ const resume = defineCollection({
   }),
 });
 
-const projects = defineCollection({
-  loader: file("./content/projects.json"),
+const works = defineCollection({
+  loader: file("./content/works.json"),
   schema: z.strictObject({
     id: text,
     // Collections have no order of their own.
@@ -140,4 +140,4 @@ const person = defineCollection({
   }),
 });
 
-export const collections = { home, blog, privacy, articles, resume, projects, person };
+export const collections = { home, blog, privacy, articles, resume, works, person };

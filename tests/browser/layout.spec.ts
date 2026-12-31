@@ -46,10 +46,10 @@ async function pairs(page: Page) {
   return found;
 }
 
-async function projectRows(page: Page): Promise<number[]> {
+async function workRows(page: Page): Promise<number[]> {
   const rows = new Map<number, number>();
-  for (const project of await page.locator("#portfolio li").all()) {
-    const { y } = await boxOf(project);
+  for (const work of await page.locator("#portfolio li").all()) {
+    const { y } = await boxOf(work);
     rows.set(Math.round(y), (rows.get(Math.round(y)) ?? 0) + 1);
   }
   return [...rows.values()];
@@ -63,7 +63,7 @@ for (const path of HOMES) {
       expect(label.right).toBeLessThanOrEqual(content.x);
       expect(label.y).toBeLessThan(content.bottom);
     }
-    expect(await projectRows(page)).toEqual([2, 2, 2, 2]);
+    expect(await workRows(page)).toEqual([2, 2, 2, 2]);
   });
 
   test(`${path} uses one column on a phone`, async ({ page }) => {
@@ -72,14 +72,14 @@ for (const path of HOMES) {
     for (const [label, content] of await pairs(page)) {
       expect(label.bottom).toBeLessThanOrEqual(content.y);
     }
-    expect(await projectRows(page)).toEqual(Array.from({ length: 8 }, () => 1));
+    expect(await workRows(page)).toEqual(Array.from({ length: 8 }, () => 1));
   });
 
-  test(`${path} lets each project be opened from its whole panel`, async ({ page }) => {
+  test(`${path} lets each work be opened from its whole panel`, async ({ page }) => {
     await page.goto(path);
-    for (const project of await page.locator("#portfolio li").all()) {
-      const link = await project.locator("a").getAttribute("href");
-      const note = project.locator("p");
+    for (const work of await page.locator("#portfolio li").all()) {
+      const link = await work.locator("a").getAttribute("href");
+      const note = work.locator("p");
       await note.scrollIntoViewIfNeeded();
       const target = await note.evaluate((element) => {
         const { x, y, width, height } = element.getBoundingClientRect();

@@ -28,8 +28,8 @@ export async function getResume(locale: Locale) {
   return entry.data;
 }
 
-export async function getProjects() {
-  const entries = await getCollection("projects");
+export async function getWorks() {
+  const entries = await getCollection("works");
   return entries.map(({ data }) => data).toSorted((a, b) => a.order - b.order);
 }
 
