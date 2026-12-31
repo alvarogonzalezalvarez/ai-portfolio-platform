@@ -130,7 +130,8 @@ const personalProjects = defineCollection({
     // The page follows the order of the file, which the collection would lose.
     parser: (content) =>
       z
-        .array(z.looseObject({}))
+        // Astro only leaves out an entry without `id`, and here it must fail the build.
+        .array(z.looseObject({ id: text }))
         .parse(JSON.parse(content))
         .map((project, order) => ({ ...project, order })),
   }),
