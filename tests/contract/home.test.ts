@@ -1,7 +1,9 @@
 import { readFileSync } from "node:fs";
+import { z } from "astro/zod";
 import type { HTMLElement } from "node-html-parser";
 import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
+import { ARTICLE_IDS, PAGES } from "../../src/domain/routes.ts";
 import { document, read } from "./dist.ts";
 import { homeEn, homeEs } from "./previous.ts";
 import { normalize, privateData } from "./texts.ts";
@@ -11,12 +13,19 @@ const HOMES = [
     locale: "en",
     file: "index.html",
     recorded: homeEn,
+    projectLinks: {
+      repository: "Repository",
+      demo: "Demo",
+      foreignDemo: "Demo",
+      article: "Article",
+    },
     blog: "/blog/",
     blogFile: "blog/index.html",
     allArticles: "See all articles",
     privacy: "/privacy/",
     headings: [
       "About Me",
+      "Personal Projects",
       "Latest Article",
       "Resume",
       "Check out some of the websites I've worked on",
@@ -25,18 +34,25 @@ const HOMES = [
     /** The heading of the works on the previous site. */
     recordedWorks: "Check out some of the projects I've worked on",
     resume: ["Work", "Certifications", "Courses", "Education", "Skills"],
-    navigation: ["Home", "About", "Resume", "Works", "Contact"],
+    navigation: ["Home", "About", "Projects", "Resume", "Works", "Contact"],
   },
   {
     locale: "es",
     file: "es/index.html",
     recorded: homeEs,
+    projectLinks: {
+      repository: "Repositorio",
+      demo: "Demo",
+      foreignDemo: "Demo (en inglés)",
+      article: "Artículo",
+    },
     blog: "/es/blog/",
     blogFile: "es/blog/index.html",
     allArticles: "Ver todos los artículos",
     privacy: "/es/privacidad/",
     headings: [
       "Sobre Mí",
+      "Proyectos personales",
       "Último Artículo",
       "CV",
       "Echa un vistazo a algunas de las webs en las que he trabajado",
@@ -44,11 +60,42 @@ const HOMES = [
     ],
     recordedWorks: "Echa un vistazo a algunos de los proyectos en los que he trabajado",
     resume: ["Experiencia", "Certificaciones", "Cursos", "Estudios", "Habilidades"],
-    navigation: ["Inicio", "Sobre mí", "CV", "Trabajos", "Contacto"],
+    navigation: ["Inicio", "Sobre mí", "Proyectos", "CV", "Trabajos", "Contacto"],
   },
 ] as const;
 
-const SECTIONS = ["about", "latest-article", "resume", "portfolio", "contact"];
+const SECTIONS = ["about", "personal-projects", "latest-article", "resume", "portfolio", "contact"];
+
+const PERSONAL_PROJECTS = z
+  .array(
+    z.object({
+      name: z.object({ en: z.string(), es: z.string().optional() }),
+      text: z.object({ en: z.string(), es: z.string() }),
+      keywords: z.array(z.string()),
+      repository: z.string(),
+      demo: z.object({ url: z.string(), inSpanish: z.boolean() }).optional(),
+      article: z.enum(ARTICLE_IDS).optional(),
+    }),
+  )
+  .parse(JSON.parse(readFileSync("content/personal-projects.json", "utf8")));
+
+/** What a home page shows of each personal project. */
+function personalProjects(root: HTMLElement) {
+  return root.querySelectorAll("#personal-projects article").map((project) => {
+    const heading = project.querySelector("h3");
+    return {
+      name: heading?.text,
+      nameLanguage: heading?.getAttribute("lang"),
+      text: textsOf(project, "p"),
+      keywords: textsOf(project, ".tags li"),
+      links: project.querySelectorAll("a").map((link) => ({
+        text: link.text.trim(),
+        href: link.getAttribute("href"),
+        label: link.getAttribute("aria-label"),
+      })),
+    };
+  });
+}
 
 /** The texts and the resume that a home page is built from. */
 function contentOf(locale: string): unknown[] {
@@ -122,6 +169,18 @@ it("states the same facts in both languages", () => {
   expect(courseSubjects("es")).toEqual(courseSubjects("en"));
 });
 
+it("shows the same personal projects in both languages", () => {
+  const [english, spanish] = HOMES.map((home) =>
+    personalProjects(document(home.file)).map(({ keywords, links }) => ({
+      keywords,
+      // An article has an address in each language.
+      links: links.map(({ href }) => href).filter((href) => href?.startsWith("https://")),
+    })),
+  );
+  expect(english).not.toHaveLength(0);
+  expect(spanish).toEqual(english);
+});
+
 it("finds another address or a telephone link in a copy of a home page", () => {
   const copy = read("index.html").replace(
     "</main>",
@@ -171,12 +230,77 @@ describe.each(HOMES)("home page in $locale", (home) => {
     expect(privateData(read(home.file))).toEqual([]);
   });
 
-  it("has the five sections in order, each with its heading", () => {
+  it("has the six sections in order, each with its heading", () => {
     const sections = root
       .querySelectorAll("main section")
       .filter((section) => SECTIONS.includes(section.id));
     expect(sections.map((section) => section.id)).toEqual(SECTIONS);
     expect(sections.map((section) => section.querySelector("h2")?.text)).toEqual(home.headings);
+  });
+
+  describe("personal projects", () => {
+    const shown = personalProjects(root);
+
+    it("are those of the content file, in its order", () => {
+      const labels = home.projectLinks;
+      const expected = PERSONAL_PROJECTS.map((project) => {
+        const name = project.name[home.locale] ?? project.name.en;
+        const expectedLinks: { text: string; href: string }[] = [
+          { text: labels.repository, href: project.repository },
+        ];
+        if (project.demo) {
+          const text = project.demo.inSpanish ? labels.demo : labels.foreignDemo;
+          expectedLinks.push({ text, href: project.demo.url });
+        }
+        if (project.article) {
+          expectedLinks.push({ text: labels.article, href: PAGES[project.article][home.locale] });
+        }
+        return {
+          name,
+          nameLanguage: project.name[home.locale] === undefined ? "en" : undefined,
+          text: [project.text[home.locale]],
+          keywords: project.keywords,
+          links: expectedLinks.map((link) => ({ ...link, label: `${link.text}: ${name}` })),
+        };
+      });
+      expect(shown).toEqual(expected);
+    });
+
+    it("include governed cache invalidation, with a demo and no article", () => {
+      const project = shown.find(({ name }) => name === "Governed cache invalidation");
+      expect(project?.nameLanguage).toBe(home.locale === "es" ? "en" : undefined);
+      expect(project?.links.map(({ text, href }) => [text, href])).toEqual([
+        [
+          home.projectLinks.repository,
+          "https://github.com/alvarogonzalezalvarez/governed-cache-invalidation",
+        ],
+        [home.projectLinks.foreignDemo, "https://cache-lab.alvarogonzalezalvarez.com/"],
+      ]);
+    });
+
+    it("include this website, with an article and no demo", () => {
+      const name = home.locale === "es" ? "Esta web" : "This website";
+      const project = shown.find((candidate) => candidate.name === name);
+      expect(project?.links.map(({ text, href }) => [text, href])).toEqual([
+        [
+          home.projectLinks.repository,
+          "https://github.com/alvarogonzalezalvarez/ai-portfolio-platform",
+        ],
+        [home.projectLinks.article, PAGES.repository[home.locale]],
+      ]);
+    });
+
+    it("have links that are told apart by their name", () => {
+      const names = shown.flatMap(({ links: found }) => found.map(({ label }) => label));
+      expect(names).not.toHaveLength(0);
+      expect(new Set(names).size).toBe(names.length);
+    });
+
+    it("have no image", () => {
+      const section = root.querySelector("#personal-projects");
+      expect(section).not.toBeNull();
+      expect(section?.querySelectorAll("img, picture, svg")).toEqual([]);
+    });
   });
 
   describe("latest article", () => {
@@ -208,16 +332,18 @@ describe.each(HOMES)("home page in $locale", (home) => {
     expect(root.querySelectorAll("#resume h3").map((heading) => heading.text)).toEqual(home.resume);
   });
 
-  it.each(["home", "about", "resume", "portfolio", "contact", "footer"])("has #%s", (id) => {
-    expect(root.querySelectorAll(`[id="${id}"]`)).toHaveLength(1);
-  });
+  it.each(["home", "about", "personal-projects", "resume", "portfolio", "contact", "footer"])(
+    "has #%s",
+    (id) => {
+      expect(root.querySelectorAll(`[id="${id}"]`)).toHaveLength(1);
+    },
+  );
 
-  it("has the section links of the previous site, then the blog", () => {
+  it("has the links to its sections, then the blog", () => {
     expect(links.map((a) => [a.text.trim(), a.getAttribute("href")])).toEqual([
-      ...["#home", "#about", "#resume", "#portfolio", "#contact"].map((href, index) => [
-        home.navigation[index],
-        href,
-      ]),
+      ...["#home", "#about", "#personal-projects", "#resume", "#portfolio", "#contact"].map(
+        (href, index) => [home.navigation[index], href],
+      ),
       ["Blog", home.blog],
     ]);
   });

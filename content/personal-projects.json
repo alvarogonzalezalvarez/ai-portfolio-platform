@@ -1,0 +1,24 @@
+[
+  {
+    "id": "governed-cache-invalidation",
+    "name": { "en": "Governed cache invalidation" },
+    "text": {
+      "en": "An AI agent proposes what to purge from the caches of a simulated shop, a policy limits its reach and a person approves it. With a live model, evals and spending limits.",
+      "es": "Un agente de IA propone qué purgar en las cachés de una tienda simulada, una política limita el alcance y una persona lo aprueba. Con un modelo real, evaluaciones y límites de gasto."
+    },
+    "keywords": ["MCP", "Claude API", "Evals", "TypeScript"],
+    "repository": "https://github.com/alvarogonzalezalvarez/governed-cache-invalidation",
+    "demo": { "url": "https://cache-lab.alvarogonzalezalvarez.com/", "inSpanish": false }
+  },
+  {
+    "id": "this-website",
+    "name": { "en": "This website", "es": "Esta web" },
+    "text": {
+      "en": "My portfolio, online CV and lab. AI agents write the code, automated tests check it, and I approve the specifications and every release to production.",
+      "es": "Mi portfolio, CV online y laboratorio de pruebas. Los agentes de IA escriben el código, las pruebas automáticas lo comprueban y yo apruebo las especificaciones y cada paso a producción."
+    },
+    "keywords": ["OpenSpec", "Astro", "Playwright", "Cloudflare Workers"],
+    "repository": "https://github.com/alvarogonzalezalvarez/ai-portfolio-platform",
+    "article": "repository"
+  }
+]

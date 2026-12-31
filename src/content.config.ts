@@ -1,6 +1,7 @@
 import { defineCollection } from "astro:content";
 import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { ARTICLE_IDS } from "./domain/routes.ts";
 import { TAG_IDS } from "./domain/tags.ts";
 
 const text = z.string().trim().min(1);
@@ -15,11 +16,13 @@ const home = defineCollection({
     nav: z.strictObject({
       home: text,
       about: text,
+      personalProjects: text,
       resume: text,
       works: text,
       contact: text,
     }),
     about: z.strictObject({ heading: text, paragraphs: z.array(text).min(1) }),
+    personalProjects: z.strictObject({ heading: text }),
     latest: z.strictObject({ heading: text, all: text }),
     resume: z.strictObject({
       heading: text,
@@ -122,6 +125,29 @@ const works = defineCollection({
   }),
 });
 
+const personalProjects = defineCollection({
+  loader: file("./content/personal-projects.json", {
+    // The page follows the order of the file, which the collection would lose.
+    parser: (content) =>
+      z
+        .array(z.looseObject({}))
+        .parse(JSON.parse(content))
+        .map((project, order) => ({ ...project, order })),
+  }),
+  schema: z.strictObject({
+    id: text,
+    order: z.int().nonnegative(),
+    // Without a name in Spanish, the page in Spanish shows the English one and declares it so.
+    name: z.strictObject({ en: text, es: text.optional() }),
+    text: z.strictObject({ en: text, es: text }),
+    /** Technologies and practices. */
+    keywords: z.array(text).min(1),
+    repository: z.url(),
+    demo: z.strictObject({ url: z.url(), inSpanish: z.boolean() }).optional(),
+    article: z.enum(ARTICLE_IDS).optional(),
+  }),
+});
+
 const organization = z.strictObject({ name: text, url: z.url() });
 
 const person = defineCollection({
@@ -140,4 +166,13 @@ const person = defineCollection({
   }),
 });
 
-export const collections = { home, blog, privacy, articles, resume, works, person };
+export const collections = {
+  home,
+  blog,
+  privacy,
+  articles,
+  resume,
+  works,
+  personalProjects,
+  person,
+};
