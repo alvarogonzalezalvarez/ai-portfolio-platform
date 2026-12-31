@@ -8,9 +8,16 @@ import { test } from "./giscus.ts";
 const HOMES = LOCALES.map((locale) => PAGES.home[locale]);
 const ARTICLES = ARTICLE_IDS.flatMap((id) => LOCALES.map((locale) => PAGES[id][locale]));
 /** The sections that the menu leads to. */
-const MENU_SECTIONS = ["#about", "#resume", "#portfolio", "#contact"];
+const MENU_SECTIONS = ["#about", "#personal-projects", "#resume", "#portfolio", "#contact"];
 /** Every section with its title at the side on a wide window. */
-const SECTIONS = ["#about", "#latest-article", "#resume", "#portfolio", "#contact"];
+const SECTIONS = [
+  "#about",
+  "#personal-projects",
+  "#latest-article",
+  "#resume",
+  "#portfolio",
+  "#contact",
+];
 
 async function boxOf(locator: Locator) {
   const box = await locator.boundingBox();
@@ -46,10 +53,11 @@ async function pairs(page: Page) {
   return found;
 }
 
-async function workRows(page: Page): Promise<number[]> {
+/** How many of the elements each row has. */
+async function rowsOf(page: Page, selector: string): Promise<number[]> {
   const rows = new Map<number, number>();
-  for (const work of await page.locator("#portfolio li").all()) {
-    const { y } = await boxOf(work);
+  for (const item of await page.locator(selector).all()) {
+    const { y } = await boxOf(item);
     rows.set(Math.round(y), (rows.get(Math.round(y)) ?? 0) + 1);
   }
   return [...rows.values()];
@@ -63,7 +71,8 @@ for (const path of HOMES) {
       expect(label.right).toBeLessThanOrEqual(content.x);
       expect(label.y).toBeLessThan(content.bottom);
     }
-    expect(await workRows(page)).toEqual([2, 2, 2, 2]);
+    expect(await rowsOf(page, "#portfolio li")).toEqual([2, 2, 2, 2]);
+    expect(new Set(await rowsOf(page, "#personal-projects article"))).toEqual(new Set([1]));
   });
 
   test(`${path} uses one column on a phone`, async ({ page }) => {
@@ -72,7 +81,8 @@ for (const path of HOMES) {
     for (const [label, content] of await pairs(page)) {
       expect(label.bottom).toBeLessThanOrEqual(content.y);
     }
-    expect(await workRows(page)).toEqual(Array.from({ length: 8 }, () => 1));
+    expect(await rowsOf(page, "#portfolio li")).toEqual(Array.from({ length: 8 }, () => 1));
+    expect(new Set(await rowsOf(page, "#personal-projects article"))).toEqual(new Set([1]));
   });
 
   test(`${path} lets each work be opened from its whole panel`, async ({ page }) => {
@@ -105,8 +115,26 @@ for (const path of HOMES) {
 }
 
 for (const path of HOMES) {
-  // The narrowest phones need three lines of links.
-  for (const width of [320, 351, 352, 412, 1280]) {
+  for (const [width, most] of [
+    [320, 3],
+    [412, 2],
+    [704, 1],
+    [1280, 1],
+  ] as const) {
+    test(`${path} has at most ${most} lines in its menu at ${width} pixels`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(path);
+      await page.evaluate(() => document.fonts.ready);
+      const links = page.locator(".site-header nav:first-child li");
+      await expect(links).toHaveCount(MENU_SECTIONS.length + 2);
+      for (const link of await links.all()) await expect(link).toBeInViewport({ ratio: 1 });
+      const lines = await rowsOf(page, ".site-header nav:first-child li");
+      expect(lines.length).toBeLessThanOrEqual(most);
+    });
+  }
+
+  // The widths around each change of the height that the menu reserves.
+  for (const width of [320, 367, 368, 412, 703, 704, 1280]) {
     test(`${path} keeps the menu at hand at ${width} pixels`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);

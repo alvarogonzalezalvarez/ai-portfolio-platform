@@ -110,13 +110,13 @@
   --width-portrait: 9.5rem;
 }
 
-@media (width >= 22rem) {
+@media (width >= 23rem) {
   :root {
     --space-menu: 6rem;
   }
 }
 
-@media (width >= 40rem) {
+@media (width >= 44rem) {
   :root {
     --space-menu: 4rem;
   }
