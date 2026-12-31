@@ -245,9 +245,7 @@ describe.each(HOMES)("home page in $locale", (home) => {
       const labels = home.projectLinks;
       const expected = PERSONAL_PROJECTS.map((project) => {
         const name = project.name[home.locale] ?? project.name.en;
-        const expectedLinks: { text: string; href: string }[] = [
-          { text: labels.repository, href: project.repository },
-        ];
+        const expectedLinks: { text: string; href: string }[] = [];
         if (project.demo) {
           const text = project.demo.inSpanish ? labels.demo : labels.foreignDemo;
           expectedLinks.push({ text, href: project.demo.url });
@@ -255,6 +253,7 @@ describe.each(HOMES)("home page in $locale", (home) => {
         if (project.article) {
           expectedLinks.push({ text: labels.article, href: PAGES[project.article][home.locale] });
         }
+        expectedLinks.push({ text: labels.repository, href: project.repository });
         return {
           name,
           nameLanguage: project.name[home.locale] === undefined ? "en" : undefined,
@@ -270,23 +269,23 @@ describe.each(HOMES)("home page in $locale", (home) => {
       const project = shown.find(({ name }) => name === "Governed cache invalidation");
       expect(project?.nameLanguage).toBe(home.locale === "es" ? "en" : undefined);
       expect(project?.links.map(({ text, href }) => [text, href])).toEqual([
+        [home.projectLinks.foreignDemo, "https://cache-lab.alvarogonzalezalvarez.com/"],
         [
           home.projectLinks.repository,
           "https://github.com/alvarogonzalezalvarez/governed-cache-invalidation",
         ],
-        [home.projectLinks.foreignDemo, "https://cache-lab.alvarogonzalezalvarez.com/"],
       ]);
     });
 
     it("include this website, with an article and no demo", () => {
-      const name = home.locale === "es" ? "Esta web" : "This website";
-      const project = shown.find((candidate) => candidate.name === name);
+      const project = shown.find(({ name }) => name === "alvarogonzalezalvarez.com");
+      expect(project?.nameLanguage).toBeUndefined();
       expect(project?.links.map(({ text, href }) => [text, href])).toEqual([
+        [home.projectLinks.article, PAGES.repository[home.locale]],
         [
           home.projectLinks.repository,
           "https://github.com/alvarogonzalezalvarez/ai-portfolio-platform",
         ],
-        [home.projectLinks.article, PAGES.repository[home.locale]],
       ]);
     });
 

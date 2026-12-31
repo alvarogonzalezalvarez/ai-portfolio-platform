@@ -30,11 +30,12 @@ const resume = await getResume(locale);
 const personalProjects = (await getPersonalProjects()).map((project) => {
   const { repository, demo, article } = project;
   const labels = ui[locale].projectLinks;
-  const links = [{ href: repository, label: labels.repository }];
+  const links = [];
   if (demo) {
     links.push({ href: demo.url, label: demo.inSpanish ? labels.demo : labels.demoNotInSpanish });
   }
   if (article) links.push({ href: PAGES[article][locale], label: labels.article });
+  links.push({ href: repository, label: labels.repository });
   return {
     name: project.name[locale] ?? project.name.en,
     nameLanguage: project.name[locale] === undefined ? "en" : undefined,

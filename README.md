@@ -51,7 +51,7 @@ A wide table, a long line of code and a wide diagram scroll on their own. The bu
 
 ## Adding a personal project
 
-Add an entry to `content/personal-projects.json`. Both home pages show the projects in the order of the file, and the build fails if an entry is not complete.
+Add an entry to `content/personal-projects.json`. Both home pages show the projects in the order of the file, each with its links in the same order: demo, article and repository. The build fails if an entry is not complete.
 
 - **`id`:** a name for the entry, different from the others. The pages do not show it.
 - **`name`:** the name in `en`, and in `es` only if it has one in Spanish. Without it, the page in Spanish shows the English name and declares it as English.
