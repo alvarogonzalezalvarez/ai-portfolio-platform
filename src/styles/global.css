@@ -221,6 +221,11 @@ img {
   flex: none;
 }
 
+/* Closer than in other lists, so that the menu needs fewer lines on a narrow window. */
+.site-header .inline {
+  column-gap: var(--space-medium);
+}
+
 .site-header a {
   color: var(--color-text);
 }
@@ -243,7 +248,12 @@ img {
   font-weight: 600;
 }
 
-@media (width >= 40rem) {
+/* From here the longest menu fits in one line, with its usual gap and the languages side by side. */
+@media (width >= 44rem) {
+  .site-header .inline {
+    column-gap: var(--space-page);
+  }
+
   .languages {
     flex-direction: row;
   }
