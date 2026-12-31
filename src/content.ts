@@ -33,6 +33,12 @@ export async function getWorks() {
   return entries.map(({ data }) => data).toSorted((a, b) => a.order - b.order);
 }
 
+/** The personal projects, in the order of their file. */
+export async function getPersonalProjects() {
+  const entries = await getCollection("personalProjects");
+  return entries.map(({ data }) => data).toSorted((a, b) => a.order - b.order);
+}
+
 export async function getArticle(id: ArticleId, locale: Locale) {
   const entry = await getEntry("articles", `${id}/${locale}`);
   if (!entry) throw new Error(`Missing content/articles/${id}/${locale}.md`);

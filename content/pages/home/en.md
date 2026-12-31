@@ -6,6 +6,7 @@ introduction: "Software engineer with extensive experience designing high-scale 
 nav:
   home: "Home"
   about: "About"
+  personalProjects: "Projects"
   resume: "Resume"
   works: "Works"
   contact: "Contact"
@@ -17,6 +18,8 @@ about:
     - "Currently, in my day-to-day work, I design, use and optimize AI agents connected to MCP servers to accelerate development workflows, prevent incidents and rapidly diagnose complex issues in production."
     - "In addition, on my own, I apply Spec-Driven Development (SDD) with Claude Code in personal projects, such as this website, using a tool-agnostic approach and maintaining human control over specification approvals, architectural decisions and deployment."
     - "Deeply interested in exploring methodologies that allow teams to delegate code generation to agents without compromising quality, security or architectural governance."
+personalProjects:
+  heading: "Personal Projects"
 latest:
   heading: "Latest Article"
   all: "See all articles"

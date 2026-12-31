@@ -17,6 +17,14 @@ interface UiTexts {
   newTabNotice: string;
   /** What each area of an article that can scroll has inside. */
   areas: AreaLabels;
+  /** Names of the links of a personal project. */
+  projectLinks: {
+    repository: string;
+    demo: string;
+    /** A demo that is not in Spanish, which the page in Spanish warns about. */
+    demoNotInSpanish: string;
+    article: string;
+  };
   comments: {
     title: string;
     /** Where the comments are and what writing one needs. */
@@ -42,6 +50,12 @@ export const ui: Record<Locale, UiTexts> = {
     emailLabel: "e-mail",
     newTabNotice: "Opens in a new tab",
     areas: { table: "Table", code: "Code", diagram: "Diagram" },
+    projectLinks: {
+      repository: "Repository",
+      demo: "Demo",
+      demoNotInSpanish: "Demo",
+      article: "Article",
+    },
     comments: {
       title: "Comments",
       note: "Comments are stored in GitHub Discussions, so you need a GitHub account to write one.",
@@ -64,6 +78,12 @@ export const ui: Record<Locale, UiTexts> = {
     emailLabel: "e-mail",
     newTabNotice: "Se abre en una pestaña nueva",
     areas: { table: "Tabla", code: "Código", diagram: "Diagrama" },
+    projectLinks: {
+      repository: "Repositorio",
+      demo: "Demo",
+      demoNotInSpanish: "Demo (en inglés)",
+      article: "Artículo",
+    },
     comments: {
       title: "Comentarios",
       note: "Los comentarios se guardan en GitHub Discussions, así que para escribir uno necesitas una cuenta de GitHub.",

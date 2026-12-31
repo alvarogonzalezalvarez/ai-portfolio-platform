@@ -71,3 +71,24 @@ for (const { locale, path } of VERSIONS) {
     });
   });
 }
+
+for (const locale of LOCALES) {
+  const path = PAGES.home[locale];
+  const demo = { en: "Demo", es: "Demo (en inglés)" }[locale];
+
+  test(`${path} names each link of a personal project with its project`, async ({ page }) => {
+    await page.goto(path);
+    const section = page.locator("#personal-projects");
+    const names = [];
+    for (const project of await section.locator("article").all()) {
+      const heading = await project.locator("h3").innerText();
+      for (const link of await project.locator("a").all()) {
+        const name = `${await link.innerText()}: ${heading}`;
+        await expect(link).toHaveAccessibleName(name);
+        names.push(name);
+      }
+    }
+    expect(names).toContain(`${demo}: Governed cache invalidation`);
+    expect(new Set(names).size).toBe(names.length);
+  });
+}

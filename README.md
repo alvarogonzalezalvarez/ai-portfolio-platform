@@ -49,6 +49,18 @@ The text is Markdown, with HTML for what Markdown lacks:
 
 A wide table, a long line of code and a wide diagram scroll on their own. The build fails if a table or a diagram has no caption.
 
+## Adding a personal project
+
+Add an entry to `content/personal-projects.json`. Both home pages show the projects in the order of the file, and the build fails if an entry is not complete.
+
+- **`id`:** a name for the entry, different from the others. The pages do not show it.
+- **`name`:** the name in `en`, and in `es` only if it has one in Spanish. Without it, the page in Spanish shows the English name and declares it as English.
+- **`text`:** one or two sentences, in `en` and `es`.
+- **`keywords`:** a few technologies or practices, the same for both languages.
+- **`repository`:** the address of its repository.
+- **`demo`:** only if it has one: its address in `url`, and `inSpanish`, which is `true` or `false`. When it is `false`, the link of the page in Spanish says "Demo (en inglés)".
+- **`article`:** only if this site has an article about it: its identifier in `ARTICLE_IDS`, in `src/domain/routes.ts`.
+
 ## Publishing
 
 One build goes through the pipeline in `.github/workflows/ci.yml`: checks, preview (pull requests from this repository and `main`) and, for `main` only, production after approval in GitHub. The HTTP contract runs on each published address, and after production also on the domain. To go back to an earlier version, redeploy it.

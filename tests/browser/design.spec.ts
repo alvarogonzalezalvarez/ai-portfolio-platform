@@ -156,6 +156,7 @@ for (const path of HOMES) {
       await page.goto(path);
       const plain = await backgroundOf(page, "body");
       expect(await backgroundOf(page, "#about")).toBe(plain);
+      expect(await backgroundOf(page, "#personal-projects")).toBe(plain);
       expect(await backgroundOf(page, "#latest-article")).toBe(plain);
       expect(await backgroundOf(page, "#resume")).toBe(plain);
       expect([plain, DEEP]).not.toContain(await backgroundOf(page, "#portfolio"));

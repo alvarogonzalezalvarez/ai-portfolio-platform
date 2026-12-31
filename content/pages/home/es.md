@@ -6,6 +6,7 @@ introduction: "Ingeniero de software con amplia experiencia en el diseño de apl
 nav:
   home: "Inicio"
   about: "Sobre mí"
+  personalProjects: "Proyectos"
   resume: "CV"
   works: "Trabajos"
   contact: "Contacto"
@@ -17,6 +18,8 @@ about:
     - "Actualmente, en el día a día de mi trabajo, diseño, uso y optimizo agentes de IA conectados a servidores MCP para acelerar flujos de desarrollo, prevenir incidencias y diagnosticar con rapidez problemas complejos en producción."
     - "Además, por mi cuenta, aplico Spec-Driven Development (SDD) con Claude Code en proyectos personales que mantengo para investigación y pruebas, como esta web, implementando siempre un enfoque agnóstico a la herramienta y siendo yo el responsable de la aprobación de especificaciones, decisiones de arquitectura y despliegue."
     - "Muy interesado en explorar metodologías que permitan a los equipos delegar la escritura de código en agentes sin comprometer la calidad, la seguridad ni el gobierno de la arquitectura."
+personalProjects:
+  heading: "Proyectos personales"
 latest:
   heading: "Último Artículo"
   all: "Ver todos los artículos"

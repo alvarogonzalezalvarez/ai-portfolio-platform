@@ -4,7 +4,14 @@ import Masthead from "../components/Masthead.astro";
 import ProfileLinks from "../components/ProfileLinks.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
-import { getArticles, getAuthor, getHomeTexts, getResume, getWorks } from "../content.ts";
+import {
+  getArticles,
+  getAuthor,
+  getHomeTexts,
+  getPersonalProjects,
+  getResume,
+  getWorks,
+} from "../content.ts";
 import { formatDate } from "../domain/dates.ts";
 import { profilePageGraph, serializeJsonLd } from "../domain/jsonld.ts";
 import { linkAttributes } from "../domain/links.ts";
@@ -20,6 +27,22 @@ interface Props {
 const { locale } = Astro.props;
 const texts = await getHomeTexts(locale);
 const resume = await getResume(locale);
+const personalProjects = (await getPersonalProjects()).map((project) => {
+  const { repository, demo, article } = project;
+  const labels = ui[locale].projectLinks;
+  const links = [{ href: repository, label: labels.repository }];
+  if (demo) {
+    links.push({ href: demo.url, label: demo.inSpanish ? labels.demo : labels.demoNotInSpanish });
+  }
+  if (article) links.push({ href: PAGES[article][locale], label: labels.article });
+  return {
+    name: project.name[locale] ?? project.name.en,
+    nameLanguage: project.name[locale] === undefined ? "en" : undefined,
+    text: project.text[locale],
+    keywords: project.keywords,
+    links,
+  };
+});
 const works = await getWorks();
 const author = await getAuthor();
 // The first one of the list that the blog page shows.
@@ -37,6 +60,7 @@ const jsonLd = profilePageGraph({
 const links = [
   { href: "#home", label: nav.home },
   { href: "#about", label: nav.about },
+  { href: "#personal-projects", label: nav.personalProjects },
   { href: "#resume", label: nav.resume },
   { href: "#portfolio", label: nav.works },
   { href: "#contact", label: nav.contact },
@@ -64,6 +88,33 @@ const seo = {
       <div class="area-content text">
         {texts.about.paragraphs.map((paragraph) => (
           <p>{paragraph}</p>
+        ))}
+      </div>
+    </section>
+
+    <section id="personal-projects" class="area split ruled">
+      <h2>{texts.personalProjects.heading}</h2>
+      <div class="area-content text">
+        {personalProjects.map((project) => (
+          <article class="project">
+            <h3 lang={project.nameLanguage}>{project.name}</h3>
+            <p>{project.text}</p>
+            <ul class="tags">
+              {project.keywords.map((keyword) => (
+                <li>{keyword}</li>
+              ))}
+            </ul>
+            <ul class="inline">
+              {project.links.map(({ href, label }) => (
+                <li>
+                  {/* The name of the project tells apart the links with the same text. */}
+                  <a href={href} aria-label={`${label}: ${project.name}`} {...linkAttributes(href)}>
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </article>
         ))}
       </div>
     </section>
