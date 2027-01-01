@@ -26,7 +26,7 @@ const HOMES = [
     headings: [
       "About Me",
       "Personal Projects",
-      "Latest Article",
+      "Latest Articles",
       "Resume",
       "Check out some of the websites I've worked on",
       "Get In Touch",
@@ -53,7 +53,7 @@ const HOMES = [
     headings: [
       "Sobre Mí",
       "Proyectos personales",
-      "Último Artículo",
+      "Últimos Artículos",
       "CV",
       "Echa un vistazo a algunas de las webs en las que he trabajado",
       "Cómo Contactar",
@@ -303,26 +303,29 @@ describe.each(HOMES)("home page in $locale", (home) => {
     });
   });
 
-  describe("latest article", () => {
+  describe("latest articles", () => {
     const section = root.querySelector("#latest-article");
-    const first = document(home.blogFile).querySelector("article");
+    const newest = document(home.blogFile).querySelectorAll("article").slice(0, 2);
 
-    it("is the first one of the blog page, and only that one", () => {
-      expect(section?.querySelectorAll("article")).toHaveLength(1);
-      const expected = summaryOf(first, ".summary");
-      expect(Object.values(expected)).not.toContain("");
-      expect(expected.href).toBeDefined();
-      expect(summaryOf(section?.querySelector("article"), "h3 + p")).toEqual(expected);
+    it("are the first two of the blog page, in the same order, and only those two", () => {
+      const expected = newest.map((article) => summaryOf(article, ".summary"));
+      expect(expected).toHaveLength(2);
+      for (const summary of expected) {
+        expect(Object.values(summary)).not.toContain("");
+        expect(summary.href).toBeDefined();
+      }
+      const shown = section?.querySelectorAll("article") ?? [];
+      expect(shown.map((article) => summaryOf(article, "h3 + p"))).toEqual(expected);
     });
 
-    it("is followed by a link to the blog page", () => {
-      const after = section?.querySelectorAll("article ~ p a") ?? [];
+    it("are followed by a link to the blog page", () => {
+      const after = section?.querySelectorAll("article + article ~ p a") ?? [];
       expect(after.map((a) => [a.text.trim(), a.getAttribute("href")])).toEqual([
         [home.allArticles, home.blog],
       ]);
     });
 
-    it("has no image and no tags", () => {
+    it("have no image and no tags", () => {
       expect(section).not.toBeNull();
       expect(section?.querySelectorAll("img, picture, svg, .tags")).toEqual([]);
     });
