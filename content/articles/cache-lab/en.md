@@ -114,7 +114,7 @@ Then, the eval, which takes that request and adds the expected answer:
 
 The reference is a fact written in advance, not the opinion of another model. The judge works out which objects `product:108` reaches and compares them with the ones that the plan of the agent reaches. If the agent proposes other tags that reach those same three objects, it is right. If it misses one or adds one too many, it fails, however convincing its explanation sounds.
 
-The first development round passed 55 of the 60 runs, and the five failures came from the same case: a VAT change that affects every price in Spanish (in three of them, the agent went through all the steps without ever proposing a plan). When I reviewed the reference, I found that it was wrong: it left out the product pages and the category listings, which also show prices and therefore have to be invalidated too. One of the answers marked as an error was, in fact, the correct one.
+The first development round passed 55 of the 60 runs, and the five failures came from the same case: a VAT change that affects every price in Spanish (in three of them, the agent ran out of steps without proposing a plan). When I reviewed the reference, I found that it was wrong: it left out the product pages and the category listings, which also show prices and therefore have to be invalidated too. One of the answers marked as an error was, in fact, the correct one.
 
 I corrected the reference and ran it again with the same instructions: 55 of 60 once more. This time the failure was the agent's: it proposed purging only the prices, because nobody had told it what each kind of object shows. I changed a single thing in the instructions (saying what each object contains), and the next two rounds were 60 of 60.
 
