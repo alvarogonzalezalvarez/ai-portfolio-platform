@@ -1,6 +1,6 @@
 ---
 title: "How Far Do You Trust an AI Agent? MCP, Policies and Evals"
-description: "You do not need an infallible agent, but to know that it will do no harm and how often it fails. I measured it on cache invalidation: MCP, policies and evals."
+description: "You need no infallible agent, only to know it does no harm and how often it fails. I measured it by governing cache invalidation with MCP, policies and evals."
 published: "2027-01-01T00:00:00Z"
 tags: ["ai-agents", "mcp", "evals", "web-architecture"]
 image:
