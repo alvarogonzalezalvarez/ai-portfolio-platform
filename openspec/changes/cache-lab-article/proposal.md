@@ -9,7 +9,7 @@ The first demo of the author, governed cache invalidation, is live and listed on
 - **A new article**, `cache-lab`, in English and Spanish, with its cover and a diagram in each language. It becomes the newest one, so the home pages show it as the latest article.
 - **Two new tags**, "MCP" and "Evals", which the filter of the blog also offers.
 - **A link to the article** from the project "Governed cache invalidation" of the home pages.
-- **The capital letter of an article** may have an opening question mark before it, as the Spanish text has. See "To approve".
+- **The capital letter of an article** may have an opening question mark before it, as the Spanish text has. See "Approved by the author".
 
 Not included: changes in the texts of the article, in its pictures or in the design of the site.
 
@@ -44,13 +44,15 @@ None.
 
 The author has reviewed both texts. They are published as they are, and with them the facts that they state about the author. A mistake found later is reported, not fixed.
 
-## To approve
+## Approved by the author
+
+The author approved the proposal, with everything below, on 2027-01-01, and corrected both texts after the review of their figures.
 
 ### 1. Capital letter after an opening question mark
 
 The Spanish text starts with "¿Cuánta". Browsers draw the sign together with the capital letter, and its tail goes down to a fourth line, so four lines start at the right of it. It looks right, but the specification allows only three, and its browser test fails. `pnpm verify` does not run that test; CI does.
 
-**Proposed:** the specification accepts four lines only when the text starts with "¿", and the test checks exactly that. Every other article keeps three. The alternatives are another first sentence in Spanish, or new styles for the sign.
+**Approved:** the specification accepts four lines only when the text starts with "¿", and the test checks exactly that. Every other article keeps three. The alternatives were another first sentence in Spanish, or new styles for the sign.
 
 ### 2. Assumptions
 
