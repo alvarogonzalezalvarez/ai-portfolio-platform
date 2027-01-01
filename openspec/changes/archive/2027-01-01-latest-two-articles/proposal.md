@@ -31,7 +31,9 @@ None.
 - **Tests:** `tests/contract/home.test.ts`.
 - **URLs, dependencies and decision records:** none.
 
-## Assumptions to approve
+## Approved by the author
+
+The author gave the go-ahead to implement on 2027-01-01.
 
 1. The section always shows the two newest articles. It does not name these two, so it needs no edit when another is published.
 2. The English heading is "Latest Articles".

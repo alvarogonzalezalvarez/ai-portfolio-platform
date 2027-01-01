@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Defines what a visitor finds on the home pages: who the author is, their personal projects, their latest article, their work history, their works for clients and how to contact them.
+Defines what a visitor finds on the home pages: who the author is, their personal projects, their latest articles, their work history, their works for clients and how to contact them.
 
 ## Requirements
 
@@ -14,7 +14,7 @@ Each home page SHALL have a visible link to the blog page in its own language.
 - **THEN** its navigation has a link to `/blog/` or `/es/blog/`, respectively
 
 ### Requirement: Home page sections
-Each home page SHALL have, in this order, the sections about, personal projects, latest article, resume, works and contact. The resume SHALL cover work, certifications, courses, education and skills.
+Each home page SHALL have, in this order, the sections about, personal projects, latest articles, resume, works and contact. The resume SHALL cover work, certifications, courses, education and skills.
 
 #### Scenario: Sections present
 - **WHEN** a home page is built
@@ -98,21 +98,6 @@ The home pages SHALL show no contact data of the author other than the contact e
 - **WHEN** a home page is built
 - **THEN** the only email address in it is `contact@alvarogonzalezalvarez.com`, and it has no telephone link
 
-### Requirement: Latest article
-Each home page SHALL show the newest article in its own language, and only that one, with its date, its title as a link to it and its description, followed by a link to the blog page in the same language.
-
-#### Scenario: Same article as the blog page
-- **WHEN** a home page and the blog page in the same language are built
-- **THEN** the latest article section has one article, whose title, link, date and description are those of the first article of the blog page
-
-#### Scenario: Link to all the articles
-- **WHEN** a home page is built
-- **THEN** its latest article section has, after the article, a link to `/blog/` in English or to `/es/blog/` in Spanish
-
-#### Scenario: Brief section
-- **WHEN** a home page is built
-- **THEN** its latest article section has no image and no tags
-
 ### Requirement: Personal projects
 Each home page SHALL show the personal projects of the author, in the order of their content file, each with its name, a text, its technologies or practices and a link to its repository. A project SHALL have a link to a demo or to an article only if it has one. The section SHALL have no images.
 
@@ -151,3 +136,22 @@ Each home page SHALL show the personal projects of the author, in the order of t
 #### Scenario: No images
 - **WHEN** a home page is built
 - **THEN** its personal projects section has no image
+
+### Requirement: Latest articles
+Each home page SHALL show the two newest articles in its own language, newest first, and only those two, each with its date, its title as a link to it and its description, followed by one link to the blog page in the same language.
+
+#### Scenario: Same articles as the blog page
+- **WHEN** a home page and the blog page in the same language are built
+- **THEN** the latest articles section has two articles, whose titles, links, dates and descriptions are those of the first two articles of the blog page, in the same order
+
+#### Scenario: Heading of the latest articles
+- **WHEN** a home page is built
+- **THEN** the heading of its latest articles section is "Latest Articles" in English and "Últimos Artículos" in Spanish
+
+#### Scenario: Link to all the articles
+- **WHEN** a home page is built
+- **THEN** its latest articles section has, after the two articles, a link to `/blog/` in English or to `/es/blog/` in Spanish
+
+#### Scenario: Brief section
+- **WHEN** a home page is built
+- **THEN** its latest articles section has no image and no tags
