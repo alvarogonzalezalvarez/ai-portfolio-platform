@@ -38,7 +38,7 @@ The picture of the page headers, the LinkedIn cover and the pictures of the link
 3. Add the URLs of the article to `PAGES` and its identifier to `ARTICLE_IDS`, in `src/domain/routes.ts`, and its texts to `src/pages/llms.txt.ts`. In `public/_redirects`, `public/_headers`, `Caddyfile` and `tests/contract/redirect-cases.ts`, repeat what the other articles have.
 4. Run `pnpm exec node scripts/article-images.ts`, which writes the WebP copies of the images, and commit them with the originals.
 
-The article with the newest publication date appears on the home pages by itself, without editing them.
+The two articles with the newest publication dates appear on the home pages by themselves, without editing them.
 
 The text is Markdown, with HTML for what Markdown lacks:
 
