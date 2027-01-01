@@ -511,7 +511,8 @@ article > .masthead {
 }
 
 .entry + .entry,
-.project + .project {
+.project + .project,
+.recent + .recent {
   margin-block-start: var(--space-large);
   padding-block-start: var(--space-large);
   border-block-start: 1px solid var(--color-line);

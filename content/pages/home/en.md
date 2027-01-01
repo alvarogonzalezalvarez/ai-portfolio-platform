@@ -21,7 +21,7 @@ about:
 personalProjects:
   heading: "Personal Projects"
 latest:
-  heading: "Latest Article"
+  heading: "Latest Articles"
   all: "See all articles"
 resume:
   heading: "Resume"

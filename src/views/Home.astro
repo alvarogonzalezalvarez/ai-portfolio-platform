@@ -46,10 +46,9 @@ const personalProjects = (await getPersonalProjects()).map((project) => {
 });
 const works = await getWorks();
 const author = await getAuthor();
-// The first one of the list that the blog page shows.
-const [latest] = await getArticles(locale);
-if (!latest) throw new Error("There is no article for the home page");
-const { data: article } = latest.entry;
+// The first two of the list that the blog page shows.
+const latest = (await getArticles(locale)).slice(0, 2);
+if (latest.length < 2) throw new Error("The home page needs two articles");
 const { title, description, nav } = texts;
 const jsonLd = profilePageGraph({
   author,
@@ -123,17 +122,19 @@ const seo = {
     <section id="latest-article" class="area split ruled">
       <h2>{texts.latest.heading}</h2>
       <div class="area-content text">
-        <article>
-          <p class="byline">
-            <time datetime={article.published.toISOString()}>
-              {formatDate(article.published, locale)}
-            </time>
-          </p>
-          <h3>
-            <a href={PAGES[latest.id][locale]}>{article.title}</a>
-          </h3>
-          <p>{article.description}</p>
-        </article>
+        {latest.map(({ id, entry: { data: article } }) => (
+          <article class="recent">
+            <p class="byline">
+              <time datetime={article.published.toISOString()}>
+                {formatDate(article.published, locale)}
+              </time>
+            </p>
+            <h3>
+              <a href={PAGES[id][locale]}>{article.title}</a>
+            </h3>
+            <p>{article.description}</p>
+          </article>
+        ))}
         <p>
           <a href={PAGES.blog[locale]}>{texts.latest.all}</a>
         </p>

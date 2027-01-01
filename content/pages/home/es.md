@@ -21,7 +21,7 @@ about:
 personalProjects:
   heading: "Proyectos personales"
 latest:
-  heading: "Último Artículo"
+  heading: "Últimos Artículos"
   all: "Ver todos los artículos"
 resume:
   heading: "CV"
