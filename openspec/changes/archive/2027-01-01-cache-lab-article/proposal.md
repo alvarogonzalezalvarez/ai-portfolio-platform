@@ -32,6 +32,7 @@ None.
 - **Code:** `src/domain/routes.ts` and `src/pages/llms.txt.ts`.
 - **Hosting:** 4 redirects and 2 header rules, repeated in `Caddyfile`, which serves the local container.
 - **Tests:** `blog.test.ts`, `home.test.ts` and `redirect-cases.ts` in `tests/contract/`, and `tests/browser/capital.spec.ts`.
+- **Header drawing on phones:** `swell-code-phone.webp` goes from 17 to 13 kB, with no visible change. With a third cover in the list, the blog page took 1201 ms to show its largest element, over the limit of 1200 of `page-quality`, because that drawing needed one more round trip.
 - **Dependencies and decision records:** none.
 
 ## Decided by the author
