@@ -122,7 +122,7 @@ Each home page SHALL show the personal projects of the author, in the order of t
 
 #### Scenario: First projects
 - **WHEN** a home page is built
-- **THEN** its personal projects include "Governed cache invalidation", with that name on both pages and links to its repository and its demo and none to an article, and this website, with links to its repository and its article and none to a demo
+- **THEN** its personal projects include "Governed cache invalidation", with that name on both pages and links to its demo, to the article on governed cache invalidation in the language of the page and to its repository, in that order, and this website, with links to its repository and its article and none to a demo
 
 #### Scenario: Name in English
 - **WHEN** a personal project has its name only in English

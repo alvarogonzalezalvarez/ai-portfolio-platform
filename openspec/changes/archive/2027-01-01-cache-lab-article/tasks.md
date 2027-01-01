@@ -14,9 +14,9 @@ The decisions are in `proposal.md`. The texts and the pictures of the article ar
 
 ## 3. Integration
 
-- [ ] 3.1 Run `pnpm verify`, `pnpm test:container`, `pnpm test:worker`, `pnpm test:browser` and `pnpm test:lighthouse`. Check: all pass. If a test fails that this file does not name, find out why before changing it.
+- [x] 3.1 Run `pnpm verify`, `pnpm test:container`, `pnpm test:worker`, `pnpm test:browser` and `pnpm test:lighthouse`. Check: all pass. If a test fails that this file does not name, find out why before changing it.
 - [x] 3.2 Look at both versions, the blog page and the home pages at 412 and 1280 pixels, in light and dark. Check: the screenshots exist, nothing is cut, and the author has their paths.
-- [ ] 3.3 Ask the author for the publication date, set it in both versions and run `pnpm verify` again. Check: it passes, and the page, the feed and the JSON-LD show that date.
+- [x] 3.3 Ask the author for the publication date, set it in both versions and run `pnpm verify` again. Check: it passes, and the page, the feed and the JSON-LD show that date.
 
 ## Workflow follow-up
 
