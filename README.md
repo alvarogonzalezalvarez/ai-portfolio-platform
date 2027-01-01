@@ -33,7 +33,7 @@ The picture of the page headers, the LinkedIn cover and the pictures of the link
 
 ## Adding an article
 
-1. Write `content/articles/<id>/en.md` and `es.md`. The YAML block has the title, the description, which is also the introduction below the title, the publication date, the tags and the cover: a PNG or JPEG image in `public/blog/img/`, with its size and at least as wide as 16:9. The first paragraph starts with a capital letter of three lines, so it needs at least four lines on a wide window.
+1. Write `content/articles/<id>/en.md` and `es.md`. The YAML block has the title, the description, which is also the introduction below the title, the publication date, the tags and the cover: a PNG or JPEG image in `public/blog/img/`, with its size and at least as wide as 16:9. The first paragraph starts with a capital letter of three lines, so it needs at least four lines on a wide window, or five if it starts with "¿".
 2. Choose from one to five tags of `content/tags.json`, the same ones and in the same order in both languages. A new tag is a new entry in that file, with its name in each language. The filter of the blog and the feeds take it from there.
 3. Add the URLs of the article to `PAGES` and its identifier to `ARTICLE_IDS`, in `src/domain/routes.ts`, and its texts to `src/pages/llms.txt.ts`. In `public/_redirects`, `public/_headers`, `Caddyfile` and `tests/contract/redirect-cases.ts`, repeat what the other articles have.
 4. Run `pnpm exec node scripts/article-images.ts`, which writes the WebP copies of the images, and commit them with the originals.
