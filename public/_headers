@@ -20,6 +20,12 @@ https://:worker.:subdomain.workers.dev/*
 /es/blog/index.md
   Content-Type: text/markdown; charset=utf-8
   Link: <https://alvarogonzalezalvarez.com/es/blog/>; rel="canonical"
+/blog/how-far-do-you-trust-an-ai-agent-mcp-policies-and-evals/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://alvarogonzalezalvarez.com/blog/how-far-do-you-trust-an-ai-agent-mcp-policies-and-evals/>; rel="canonical"
+/es/blog/cuanto-te-fias-de-un-agente-de-ia-mcp-politicas-y-evals/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://alvarogonzalezalvarez.com/es/blog/cuanto-te-fias-de-un-agente-de-ia-mcp-politicas-y-evals/>; rel="canonical"
 /blog/governing-ai-agents-with-spec-driven-development/index.md
   Content-Type: text/markdown; charset=utf-8
   Link: <https://alvarogonzalezalvarez.com/blog/governing-ai-agents-with-spec-driven-development/>; rel="canonical"

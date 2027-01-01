@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- Cover of the article on governed cache invalidation: a decision engine weighs several plans,
+       and the chosen one has to pass a limit before it reaches one object of each cache layer.
+       public/blog/img/cache-lab-cover.png is made from this file. -->
+  <defs>
+    <radialGradient id="paper" cx="0.24" cy="0.5" r="0.9"><stop offset="0" stop-color="#f4faf9" /><stop offset="1" stop-color="#cfe6e5" /></radialGradient>
+    <radialGradient id="glow"><stop offset="0.25" stop-color="#f6c566" /><stop offset="0.62" stop-color="#f8d38c" stop-opacity="0.75" /><stop offset="1" stop-color="#f8d38c" stop-opacity="0" /></radialGradient>
+    <radialGradient id="core"><stop offset="0" stop-color="#fff" /><stop offset="1" stop-color="#fbdc9b" /></radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#paper)" />
+  <!-- The rings around the decision engine -->
+  <circle cx="285" cy="315" r="196" fill="none" stroke="#a9c9c7" stroke-width="4" stroke-dasharray="12 11" />
+  <path d="M507 396A236 236 0 0 1 366 537" fill="none" stroke="#a9c9c7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M204 537A236 236 0 0 1 63 396" fill="none" stroke="#a9c9c7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M63 234A236 236 0 0 1 204 93" fill="none" stroke="#a9c9c7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M366 93A236 236 0 0 1 507 234" fill="none" stroke="#a9c9c7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- The plans that the agent discards -->
+  <path d="M435 275C500 275 485 137 550 137H597" fill="none" stroke="#6fa9a8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="12 11" />
+  <circle cx="613" cy="137" r="13" fill="#f4faf9" stroke="#6fa9a8" stroke-width="5" />
+  <path d="M435 355C500 355 485 493 550 493H597" fill="none" stroke="#6fa9a8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="12 11" />
+  <circle cx="613" cy="493" r="13" fill="#f4faf9" stroke="#6fa9a8" stroke-width="5" />
+  <!-- The chosen plan goes through the limit and reaches one object of each layer -->
+  <path d="M285 315H1000M690 315C770 315 745 145 830 145H1000M690 315C770 315 745 485 830 485H1000" fill="none" stroke="#eeb04f" stroke-width="38" stroke-linecap="round" stroke-linejoin="round" opacity="0.42" />
+  <path d="M285 315H1000M690 315C770 315 745 145 830 145H1000M690 315C770 315 745 485 830 485H1000" fill="none" stroke="#0b6b74" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- The decision engine -->
+  <circle cx="285" cy="315" r="168" fill="url(#glow)" />
+  <ellipse cx="285" cy="315" rx="150" ry="62" fill="none" stroke="#0b6b74" stroke-width="4.5" transform="rotate(0 285 315)" />
+  <ellipse cx="285" cy="315" rx="150" ry="62" fill="none" stroke="#0b6b74" stroke-width="4.5" transform="rotate(45 285 315)" />
+  <ellipse cx="285" cy="315" rx="150" ry="62" fill="none" stroke="#0b6b74" stroke-width="4.5" transform="rotate(90 285 315)" />
+  <ellipse cx="285" cy="315" rx="150" ry="62" fill="none" stroke="#0b6b74" stroke-width="4.5" transform="rotate(135 285 315)" />
+  <circle cx="285" cy="315" r="93" fill="none" stroke="#eeb04f" stroke-width="6" />
+  <polygon points="328,340 285,365 242,340 242,290 285,265 328,290" fill="url(#core)" stroke="#fff" stroke-width="7" stroke-linejoin="round" />
+  <circle cx="435" cy="315" r="15" fill="#fff3d6" stroke="#eeb04f" stroke-width="6" />
+  <circle cx="391" cy="421" r="12" fill="#0b6b74" />
+  <circle cx="285" cy="465" r="15" fill="#fff3d6" stroke="#eeb04f" stroke-width="6" />
+  <circle cx="179" cy="421" r="12" fill="#0b6b74" />
+  <circle cx="135" cy="315" r="15" fill="#fff3d6" stroke="#eeb04f" stroke-width="6" />
+  <circle cx="179" cy="209" r="12" fill="#0b6b74" />
+  <circle cx="285" cy="165" r="15" fill="#fff3d6" stroke="#eeb04f" stroke-width="6" />
+  <circle cx="391" cy="209" r="12" fill="#0b6b74" />
+  <circle cx="371" cy="351" r="8" fill="#0a4a52" />
+  <circle cx="321" cy="401" r="8" fill="#0a4a52" />
+  <circle cx="249" cy="401" r="8" fill="#0a4a52" />
+  <circle cx="199" cy="351" r="8" fill="#0a4a52" />
+  <circle cx="199" cy="279" r="8" fill="#0a4a52" />
+  <circle cx="249" cy="229" r="8" fill="#0a4a52" />
+  <circle cx="321" cy="229" r="8" fill="#0a4a52" />
+  <circle cx="371" cy="279" r="8" fill="#0a4a52" />
+  <path d="M285 487L285 547" fill="none" stroke="#0a4a52" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 10" />
+  <circle cx="285" cy="547" r="11" fill="#dd5f3c" />
+  <path d="M285 143L285 83" fill="none" stroke="#0a4a52" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 10" />
+  <circle cx="285" cy="83" r="11" fill="#dd5f3c" />
+  <path d="M113 315H53" fill="none" stroke="#0a4a52" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 10" />
+  <circle cx="53" cy="315" r="11" fill="#dd5f3c" />
+  <!-- What the agent reads: the request and the report of the inspection -->
+  <rect x="38" y="44" width="150" height="122" rx="12" fill="#fbfdfd" stroke="#6fa9a8" stroke-width="5" />
+  <path d="M38 74v-18a12 12 0 0 1 12-12h126a12 12 0 0 1 12 12v18z" fill="#a9c9c7" stroke="#6fa9a8" stroke-width="5" stroke-linejoin="round" />
+  <circle cx="56" cy="59" r="4.5" fill="#0a4a52" />
+  <circle cx="71" cy="59" r="4.5" fill="#0a4a52" />
+  <circle cx="86" cy="59" r="4.5" fill="#0a4a52" />
+  <path d="M58 98H168M58 120H168M58 142H122" fill="none" stroke="#6fa9a8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="38" y="464" width="150" height="122" rx="12" fill="#fbfdfd" stroke="#6fa9a8" stroke-width="5" />
+  <path d="M38 494v-18a12 12 0 0 1 12-12h126a12 12 0 0 1 12 12v18z" fill="#a9c9c7" stroke="#6fa9a8" stroke-width="5" stroke-linejoin="round" />
+  <circle cx="56" cy="479" r="4.5" fill="#0a4a52" />
+  <circle cx="71" cy="479" r="4.5" fill="#0a4a52" />
+  <circle cx="86" cy="479" r="4.5" fill="#0a4a52" />
+  <rect x="62" y="538" width="17" height="34" rx="3" fill="#6fa9a8" />
+  <rect x="90" y="516" width="17" height="56" rx="3" fill="#0b6b74" />
+  <rect x="118" y="550" width="17" height="22" rx="3" fill="#dd5f3c" />
+  <rect x="146" y="526" width="17" height="46" rx="3" fill="#6fa9a8" />
+  <!-- The limit: a policy and a person -->
+  <g transform="translate(640 307)"><path d="M0-118L96-82V8C96 72 54 112 0 138C-54 112-96 72-96 8V-82Z" fill="#f4faf9" stroke="#0a4a52" stroke-width="9" stroke-linejoin="round" /><path d="M0-118L96-82V8C96 72 54 112 0 138C-54 112-96 72-96 8V-82Z" transform="translate(0 2) scale(0.8)" fill="#0a4a52" /><path d="M-36 6L-9 33L40-26" fill="none" stroke="#fff3d6" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" /></g>
+  <!-- The three cache layers -->
+  <rect x="850" y="83" width="302" height="124" rx="18" fill="#fbfdfd" stroke="#0a4a52" stroke-width="7" />
+  <rect x="876" y="119" width="52" height="52" rx="9" fill="#cfe6e5" stroke="#6fa9a8" stroke-width="4" />
+  <rect x="933" y="110" width="70" height="70" rx="15" fill="#eeb04f" opacity="0.45" />
+  <rect x="942" y="119" width="52" height="52" rx="9" fill="#dd5f3c" />
+  <rect x="1008" y="119" width="52" height="52" rx="9" fill="#cfe6e5" stroke="#6fa9a8" stroke-width="4" />
+  <rect x="1074" y="119" width="52" height="52" rx="9" fill="#cfe6e5" stroke="#6fa9a8" stroke-width="4" />
+  <circle cx="850" cy="145" r="11" fill="#fff3d6" stroke="#eeb04f" stroke-width="6" />
+  <rect x="850" y="253" width="302" height="124" rx="18" fill="#fbfdfd" stroke="#0a4a52" stroke-width="7" />
+  <rect x="876" y="289" width="52" height="52" rx="9" fill="#cfe6e5" stroke="#6fa9a8" stroke-width="4" />
+  <rect x="933" y="280" width="70" height="70" rx="15" fill="#eeb04f" opacity="0.45" />
+  <rect x="942" y="289" width="52" height="52" rx="9" fill="#dd5f3c" />
+  <rect x="1008" y="289" width="52" height="52" rx="9" fill="#cfe6e5" stroke="#6fa9a8" stroke-width="4" />
+  <rect x="1074" y="289" width="52" height="52" rx="9" fill="#cfe6e5" stroke="#6fa9a8" stroke-width="4" />
+  <circle cx="850" cy="315" r="11" fill="#fff3d6" stroke="#eeb04f" stroke-width="6" />
+  <rect x="850" y="423" width="302" height="124" rx="18" fill="#fbfdfd" stroke="#0a4a52" stroke-width="7" />
+  <rect x="876" y="459" width="52" height="52" rx="9" fill="#cfe6e5" stroke="#6fa9a8" stroke-width="4" />
+  <rect x="933" y="450" width="70" height="70" rx="15" fill="#eeb04f" opacity="0.45" />
+  <rect x="942" y="459" width="52" height="52" rx="9" fill="#dd5f3c" />
+  <rect x="1008" y="459" width="52" height="52" rx="9" fill="#cfe6e5" stroke="#6fa9a8" stroke-width="4" />
+  <rect x="1074" y="459" width="52" height="52" rx="9" fill="#cfe6e5" stroke="#6fa9a8" stroke-width="4" />
+  <circle cx="850" cy="485" r="11" fill="#fff3d6" stroke="#eeb04f" stroke-width="6" />
+</svg>

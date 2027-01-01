@@ -265,11 +265,12 @@ describe.each(HOMES)("home page in $locale", (home) => {
       expect(shown).toEqual(expected);
     });
 
-    it("include governed cache invalidation, with a demo and no article", () => {
+    it("include governed cache invalidation, with a demo and its article", () => {
       const project = shown.find(({ name }) => name === "Governed cache invalidation");
       expect(project?.nameLanguage).toBe(home.locale === "es" ? "en" : undefined);
       expect(project?.links.map(({ text, href }) => [text, href])).toEqual([
         [home.projectLinks.foreignDemo, "https://cache-lab.alvarogonzalezalvarez.com/"],
+        [home.projectLinks.article, PAGES["cache-lab"][home.locale]],
         [
           home.projectLinks.repository,
           "https://github.com/alvarogonzalezalvarez/governed-cache-invalidation",

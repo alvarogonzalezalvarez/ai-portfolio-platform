@@ -13,6 +13,22 @@ export const REDIRECTS = [
   ["/es/blog", "/es/blog/"],
   ["/es/blog/index.html", "/es/blog/"],
   [
+    "/blog/how-far-do-you-trust-an-ai-agent-mcp-policies-and-evals",
+    "/blog/how-far-do-you-trust-an-ai-agent-mcp-policies-and-evals/",
+  ],
+  [
+    "/blog/how-far-do-you-trust-an-ai-agent-mcp-policies-and-evals/index.html",
+    "/blog/how-far-do-you-trust-an-ai-agent-mcp-policies-and-evals/",
+  ],
+  [
+    "/es/blog/cuanto-te-fias-de-un-agente-de-ia-mcp-politicas-y-evals",
+    "/es/blog/cuanto-te-fias-de-un-agente-de-ia-mcp-politicas-y-evals/",
+  ],
+  [
+    "/es/blog/cuanto-te-fias-de-un-agente-de-ia-mcp-politicas-y-evals/index.html",
+    "/es/blog/cuanto-te-fias-de-un-agente-de-ia-mcp-politicas-y-evals/",
+  ],
+  [
     "/blog/governing-ai-agents-with-spec-driven-development",
     "/blog/governing-ai-agents-with-spec-driven-development/",
   ],

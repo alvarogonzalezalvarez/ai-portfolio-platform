@@ -7,7 +7,10 @@ import { test } from "./giscus.ts";
 const BLANK = 5;
 const ARTICLES = ARTICLE_IDS.flatMap((id) => LOCALES.map((locale) => PAGES[id][locale]));
 
-/** The first letter of the text, and where each line of its paragraph starts after it. */
+/**
+ * The first letter of the text, with the "¿" before it if there is one, and where each line of its
+ * paragraph starts after it.
+ */
 function opening(page: Page) {
   return page
     .locator(".prose > p")
@@ -16,15 +19,24 @@ function opening(page: Page) {
       const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
       const range = document.createRange();
       const lines: { top: number; bottom: number; left: number }[] = [];
-      let letter = { left: 0, right: 0, height: 0 };
+      const sign = paragraph.textContent.startsWith("¿");
+      const size = sign ? 2 : 1;
+      let letter = { left: 0, right: 0 };
+      let parts: { top: number; height: number }[] = [];
       for (let first = true; walker.nextNode(); first = false) {
         range.selectNodeContents(walker.currentNode);
         if (first) {
-          range.setEnd(walker.currentNode, 1);
-          const { left, right, height } = range.getBoundingClientRect();
-          letter = { left, right, height };
+          range.setEnd(walker.currentNode, size);
+          const { left, right } = range.getBoundingClientRect();
+          letter = { left, right };
+          parts = Array.from({ length: size }, (_, index) => {
+            range.setStart(walker.currentNode, index);
+            range.setEnd(walker.currentNode, index + 1);
+            const { top, height } = range.getBoundingClientRect();
+            return { top, height };
+          });
           range.selectNodeContents(walker.currentNode);
-          range.setStart(walker.currentNode, 1);
+          range.setStart(walker.currentNode, size);
         }
         for (const { top, bottom, left } of range.getClientRects()) {
           const middle = (top + bottom) / 2;
@@ -34,7 +46,7 @@ function opening(page: Page) {
         }
       }
       const starts = lines.toSorted((a, b) => a.top - b.top).map(({ left }) => left);
-      return { letter, starts, edge: paragraph.getBoundingClientRect().left };
+      return { sign, letter, parts, starts, edge: paragraph.getBoundingClientRect().left };
     });
 }
 
@@ -44,12 +56,17 @@ for (const path of ARTICLES) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);
       await page.evaluate(() => document.fonts.ready);
-      const { letter, starts, edge } = await opening(page);
+      const { sign, letter, parts, starts, edge } = await opening(page);
+      // The tail of a "¿" goes down to a fourth line.
+      const beside = sign ? 4 : 3;
+      // Both are drawn as one: a sign apart would have the height of the text.
+      expect(parts.filter((part) => part.height !== parts[0]?.height)).toEqual([]);
+      expect(parts.filter((part) => part.top !== parts[0]?.top)).toEqual([]);
       expect(Math.abs(letter.left - edge), `letter at ${width}`).toBeLessThanOrEqual(BLANK);
-      expect(starts.length).toBeGreaterThan(3);
+      expect(starts.length).toBeGreaterThan(beside);
       for (const [index, start] of starts.entries()) {
         const name = `line ${index + 1} at ${width}`;
-        if (index < 3) expect(start, name).toBeGreaterThanOrEqual(letter.right);
+        if (index < beside) expect(start, name).toBeGreaterThanOrEqual(letter.right);
         else expect(Math.abs(start - edge), name).toBeLessThanOrEqual(BLANK);
       }
     }

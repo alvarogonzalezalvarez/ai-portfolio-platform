@@ -26,6 +26,7 @@ async function linksIn(locale: Locale) {
     home: await getHomeTexts(locale),
     blog: await getBlogTexts(locale),
     privacy: await getPrivacy(locale),
+    "cache-lab": (await getArticle("cache-lab", locale)).data,
     repository: (await getArticle("repository", locale)).data,
     "epic-win": (await getArticle("epic-win", locale)).data,
   };

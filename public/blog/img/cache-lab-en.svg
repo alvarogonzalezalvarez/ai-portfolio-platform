@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="640" viewBox="0 0 360 640">
+  <style>
+    rect { fill: #f3f7f6; stroke: #0b6b74; stroke-width: 2 }
+    .key { fill: #0a4a52 }
+    .reach { fill: #d9ebe9; stroke-dasharray: 7 5 }
+    path { fill: none; stroke: #56635f; stroke-width: 2 }
+    text { fill: #17201f; font: 600 16px system-ui, sans-serif; text-anchor: middle }
+    .note { fill: #56635f; font-weight: 400; font-size: 14px }
+    .limit { font-size: 14px }
+    .on-key { fill: #fff }
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #1a2422; stroke: #56cfd2 }
+      .key { fill: #8fe3e2 }
+      .reach { fill: #21413f }
+      path { stroke: #a3b1ad }
+      text { fill: #e8eeec }
+      .note { fill: #a3b1ad }
+      .on-key { fill: #111817 }
+    }
+  </style>
+  <rect class="reach" x="10" y="174" width="340" height="128" rx="8" />
+  <path d="M180 66v23m-6-8l6 8 6-8M180 148v37m-6-8l6 8 6-8M180 302v23m-6-8l6 8 6-8M180 384v23m-6-8l6 8 6-8M180 466v23m-6-8l6 8 6-8M180 548v23m-6-8l6 8 6-8" />
+  <rect x="10" y="10" width="340" height="56" rx="8" />
+  <text x="180" y="34">Request</text>
+  <text class="note" x="180" y="53">what changed, or what looks wrong</text>
+  <rect x="10" y="92" width="340" height="56" rx="8" />
+  <text x="180" y="116">Inspection</text>
+  <text class="note" x="180" y="135">code, if the request names a page</text>
+  <rect x="22" y="188" width="316" height="56" rx="8" />
+  <text x="180" y="212">Plan of the agent</text>
+  <text class="note" x="180" y="231">proposes the tags and the layer order</text>
+  <text class="limit" x="180" y="268">Four read-only MCP tools</text>
+  <text class="limit" x="180" y="288">It cannot inspect, approve or purge</text>
+  <rect x="10" y="328" width="340" height="56" rx="8" />
+  <text x="180" y="352">Policy</text>
+  <text class="note" x="180" y="371">code: if it rejects the plan, no purge</text>
+  <rect class="key" x="10" y="410" width="340" height="56" rx="8" />
+  <text class="on-key" x="180" y="434">Approval</text>
+  <text class="note on-key" x="180" y="453">a person sees what would be purged</text>
+  <rect x="10" y="492" width="340" height="56" rx="8" />
+  <text x="180" y="516">Purge</text>
+  <text class="note" x="180" y="535">code: layer by layer, in order</text>
+  <rect x="10" y="574" width="340" height="56" rx="8" />
+  <text x="180" y="598">Verification</text>
+  <text class="note" x="180" y="617">code: is any object still stale?</text>
+</svg>
