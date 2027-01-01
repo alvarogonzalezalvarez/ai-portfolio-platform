@@ -26,7 +26,7 @@ Every page SHALL have a header with the deep turquoise background, which holds i
 
 #### Scenario: Reading areas
 - **WHEN** a home page is opened
-- **THEN** the about, personal projects, latest article and resume sections have the plain background of the page, and the works section a different one
+- **THEN** the about, personal projects, latest articles and resume sections have the plain background of the page, and the works section a different one
 
 ### Requirement: Own fonts
 Headings and the capital letter of an article SHALL use a serif font, and the rest of the text a sans-serif one. The site SHALL serve both itself, and the text SHALL be visible while they load.
