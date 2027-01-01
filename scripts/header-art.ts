@@ -202,13 +202,13 @@ async function draw(canvas: Canvas, content: string, density: number): Promise<B
 }
 
 /** Writes a picture of the code from its transparency, which has the whole drawing. */
-async function writeCode(name: string, alpha: Buffer): Promise<void> {
+async function writeCode(name: string, alpha: Buffer, alphaQuality = 20): Promise<void> {
   const { width, height } = await sharp(alpha).metadata();
   // The colour is the same everywhere, so only the transparency needs quality. `exact` keeps
   // the flat colour where nothing shows.
   const webp = await sharp({ create: { width, height, channels: 3, background: COLOUR } })
     .joinChannel(alpha)
-    .webp({ quality: 1, alphaQuality: 20, effort: 6, exact: true })
+    .webp({ quality: 1, alphaQuality, effort: 6, exact: true })
     .toBuffer();
   writeFileSync(root(`src/assets/art/${name}`), webp);
 }
@@ -238,7 +238,9 @@ try {
     .extractChannel(0)
     .png()
     .toBuffer();
-  await writeCode("swell-code-phone.webp", visible);
+  // It is the largest element of the first screen of the blog on a phone. Under 14 kB it arrives in
+  // the first 10 packets of a connection, without another round trip.
+  await writeCode("swell-code-phone.webp", visible, 12);
 
   const background = `<path fill="${DEEP}" d="M0 0h${coverCanvas.width}v${coverCanvas.height}H0z"/>`;
   const cover = background + linesOf(coverCanvas) + codeOf(coverCanvas);
