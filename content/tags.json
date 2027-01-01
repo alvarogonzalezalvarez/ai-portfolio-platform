@@ -7,6 +7,14 @@
     "en": "Spec-Driven Development",
     "es": "Spec-Driven Development"
   },
+  "mcp": {
+    "en": "MCP",
+    "es": "MCP"
+  },
+  "evals": {
+    "en": "Evals",
+    "es": "Evals"
+  },
   "web-architecture": {
     "en": "Web Architecture",
     "es": "Arquitectura Web"

@@ -11,6 +11,10 @@
 /blog/index.html                                                       /blog/                                                       301
 /es/blog                                                               /es/blog/                                                    301
 /es/blog/index.html                                                    /es/blog/                                                    301
+/blog/how-far-do-you-trust-an-ai-agent-mcp-policies-and-evals                           /blog/how-far-do-you-trust-an-ai-agent-mcp-policies-and-evals/  301
+/blog/how-far-do-you-trust-an-ai-agent-mcp-policies-and-evals/index.html                /blog/how-far-do-you-trust-an-ai-agent-mcp-policies-and-evals/  301
+/es/blog/cuanto-te-fias-de-un-agente-de-ia-mcp-politicas-y-evals                        /es/blog/cuanto-te-fias-de-un-agente-de-ia-mcp-politicas-y-evals/  301
+/es/blog/cuanto-te-fias-de-un-agente-de-ia-mcp-politicas-y-evals/index.html             /es/blog/cuanto-te-fias-de-un-agente-de-ia-mcp-politicas-y-evals/  301
 /blog/governing-ai-agents-with-spec-driven-development                                  /blog/governing-ai-agents-with-spec-driven-development/  301
 /blog/governing-ai-agents-with-spec-driven-development/index.html                       /blog/governing-ai-agents-with-spec-driven-development/  301
 /es/blog/gobernar-agentes-de-ia-con-spec-driven-development                             /es/blog/gobernar-agentes-de-ia-con-spec-driven-development/  301

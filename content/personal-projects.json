@@ -8,7 +8,8 @@
     },
     "keywords": ["MCP", "Claude API", "Evals", "TypeScript"],
     "repository": "https://github.com/alvarogonzalezalvarez/governed-cache-invalidation",
-    "demo": { "url": "https://cache-lab.alvarogonzalezalvarez.com/", "inSpanish": false }
+    "demo": { "url": "https://cache-lab.alvarogonzalezalvarez.com/", "inSpanish": false },
+    "article": "cache-lab"
   },
   {
     "id": "this-website",

@@ -391,7 +391,7 @@ describe.each(ARTICLE_IDS)("both versions of the article %s", (id) => {
   });
 });
 
-const REPOSITORY = "https://github.com/alvarogonzalezalvarez/ai-portfolio-platform";
+const GITHUB = "https://github.com/alvarogonzalezalvarez";
 
 describe.each([
   ["/blog/", "/blog/governing-ai-agents-with-spec-driven-development/"],
@@ -414,6 +414,25 @@ describe.each([
     expect(languages.length).toBeGreaterThanOrEqual(4);
     expect(languages.filter((language) => !language || language === "plaintext")).toEqual([]);
   });
+});
+
+it.each([
+  [PAGES.blog.en, PAGES["cache-lab"].en, PAGES.repository.en],
+  [PAGES.blog.es, PAGES["cache-lab"].es, PAGES.repository.es],
+])("lists in %s the article %s before %s", (list, path, older) => {
+  const listed = attributes(page(list), "main article h3 a", "href");
+  expect(listed).toContain(path);
+  expect(listed).toContain(older);
+  expect(listed.indexOf(path)).toBeLessThan(listed.indexOf(older));
+});
+
+describe.each(
+  LOCALES.flatMap((locale) => [
+    { path: PAGES["cache-lab"][locale], repository: `${GITHUB}/governed-cache-invalidation` },
+    { path: PAGES.repository[locale], repository: `${GITHUB}/ai-portfolio-platform` },
+  ]),
+)("article $path", ({ path, repository }) => {
+  const text = articleOf(path);
 
   it("has a title and a description that fit in a search result", () => {
     const title = page(path).querySelector("title")?.text ?? "";
@@ -429,13 +448,13 @@ describe.each([
     // that ends at a full commit.
     const files = links.filter(
       (href) =>
-        href.startsWith(`${REPOSITORY}/`) &&
-        !href.startsWith(`${REPOSITORY}/commit/`) &&
-        !/^\/commits\/[0-9a-f]{40}$/.test(href.slice(REPOSITORY.length)),
+        href.startsWith(`${repository}/`) &&
+        !href.startsWith(`${repository}/commit/`) &&
+        !/^\/commits\/[0-9a-f]{40}$/.test(href.slice(repository.length)),
     );
     expect(files.length).toBeGreaterThan(0);
     for (const file of files) {
-      expect(file.slice(REPOSITORY.length)).toMatch(/^\/(blob|tree)\/[0-9a-f]{40}\/./);
+      expect(file.slice(repository.length)).toMatch(/^\/(blob|tree)\/[0-9a-f]{40}\/./);
     }
   });
 });
